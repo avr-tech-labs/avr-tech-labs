@@ -1,0 +1,387 @@
+(function () {
+  const style = document.createElement('style');
+  style.textContent = `
+    #avr3dOverlay {
+      position: fixed;
+      inset: 0;
+      background: #03060d;
+      color: #f8fafc;
+      z-index: 10000;
+      display: none;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    #avr3dOverlay.open { display: block; animation: a3dFade 0.35s ease; }
+    @keyframes a3dFade { from { opacity: 0; } to { opacity: 1; } }
+
+    .a3d-progress-track {
+      position: fixed; top: 0; left: 0; width: 100%; height: 2px;
+      background: rgba(255,255,255,0.06); z-index: 30;
+    }
+    #a3dProgressFill {
+      height: 100%; width: 16.6%;
+      background: linear-gradient(90deg, #00E1D9, #38BDF8);
+      transition: width 0.3s ease;
+    }
+
+    #a3dGlow {
+      position: fixed; top: 50%; left: 50%;
+      width: 620px; height: 620px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 225, 217, 0.16), transparent 68%);
+      filter: blur(70px);
+      pointer-events: none;
+      transition: background 0.6s ease;
+    }
+
+    #avr3dOverlay::before {
+      content: "";
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 68px 68px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+      -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+      pointer-events: none;
+    }
+
+    .a3d-top {
+      position: fixed; top: 0; left: 0; width: 100%;
+      padding: 18px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 25;
+    }
+    .a3d-brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .a3d-logo-3d {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: conic-gradient(from 0deg, #00E1D9, #1e40af, #38BDF8, #00E1D9);
+      padding: 2px; display: grid; place-items: center;
+      box-shadow: 0 0 22px rgba(0, 225, 217, 0.35);
+      animation: a3dSpin 8s linear infinite;
+    }
+    @keyframes a3dSpin {
+      0% { transform: perspective(400px) rotateY(-12deg); }
+      50% { transform: perspective(400px) rotateY(12deg); }
+      100% { transform: perspective(400px) rotateY(-12deg); }
+    }
+    .a3d-logo-inner {
+      width: 100%; height: 100%; border-radius: 10px;
+      background: #ffffff; display: grid; place-items: center;
+      overflow: hidden; padding: 3px;
+    }
+    .a3d-logo-inner img { width: 100%; height: 100%; object-fit: contain; }
+    .a3d-brand-text strong { display: block; font-size: 14px; font-weight: 800; letter-spacing: 0.6px; }
+    .a3d-brand-text small { display: block; font-size: 9px; color: #00E1D9; letter-spacing: 1.4px; font-weight: 700; }
+
+    .a3d-counter {
+      font-size: 12px; font-weight: 700; letter-spacing: 2.5px; color: #cbd5e1;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.03);
+    }
+    .a3d-top-actions { display: flex; gap: 8px; }
+    .a3d-menu-btn, .a3d-close {
+      padding: 9px 18px; border-radius: 999px;
+      font-weight: 700; font-size: 12.5px; cursor: pointer;
+    }
+    .a3d-menu-btn { background: #00E1D9; color: #040812; border: none; text-decoration: none; display: inline-flex; align-items: center; }
+    .a3d-close { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+
+    .a3d-watermark {
+      position: fixed; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(90px, 22vw, 220px);
+      font-weight: 900; color: rgba(255,255,255,0.02);
+      letter-spacing: 18px; pointer-events: none; z-index: 1;
+    }
+
+    .a3d-dots {
+      position: fixed; right: 20px; top: 50%;
+      transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 10px; z-index: 25;
+    }
+    .a3d-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(255,255,255,0.2); border: none; padding: 0; cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .a3d-dot.active {
+      height: 22px; border-radius: 999px;
+      background: #00E1D9; box-shadow: 0 0 12px rgba(0, 225, 217, 0.7);
+    }
+
+    .a3d-stage {
+      position: fixed; inset: 0;
+      perspective: 1200px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: grab; z-index: 5;
+    }
+    .a3d-stage:active { cursor: grabbing; }
+    .a3d-carousel {
+      position: relative; width: 325px; height: 220px;
+      transform-style: preserve-3d;
+    }
+    .a3d-card {
+      position: absolute; inset: 0;
+      border-radius: 22px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      color: #f8fafc; text-decoration: none;
+      background: rgba(10, 18, 36, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.75);
+      overflow: hidden;
+      transition: border-color 0.3s ease;
+    }
+    .a3d-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--accent, #00E1D9);
+    }
+    .a3d-card.is-active { border-color: var(--accent, #00E1D9); }
+    .a3d-card-top { display: flex; justify-content: space-between; align-items: center; }
+    .a3d-badge {
+      font-size: 9.5px; font-weight: 800; letter-spacing: 1px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--accent, #00E1D9);
+    }
+    .a3d-num { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.35); }
+    .a3d-card h2 { font-size: 20px; font-weight: 800; margin: 0 0 6px 0; }
+    .a3d-card p { font-size: 12.5px; color: #94a3b8; margin: 0; line-height: 1.45; }
+    .a3d-open { font-size: 12px; font-weight: 700; color: #f8fafc; display: inline-flex; align-items: center; gap: 6px; }
+    .a3d-open span { color: var(--accent, #00E1D9); font-size: 14px; }
+
+    .a3d-controls-wrap {
+      position: fixed; bottom: 82px; left: 50%;
+      transform: translateX(-50%); text-align: center; z-index: 25;
+    }
+    .a3d-controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 8px; }
+    .a3d-ctrl {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(15, 23, 42, 0.72); color: #f8fafc;
+      font-size: 15px; cursor: pointer; backdrop-filter: blur(10px);
+    }
+    .a3d-ctrl:hover { border-color: #00E1D9; color: #00E1D9; }
+    .a3d-hint { font-size: 9.5px; letter-spacing: 2.2px; color: #64748b; margin: 0; }
+
+    .a3d-bottom {
+      position: fixed; bottom: 18px; left: 24px; right: 24px;
+      display: flex; justify-content: space-between; align-items: center; z-index: 25;
+      font-size: 11px; color: #64748b; font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .a3d-dots, .a3d-counter { display: none; }
+      .a3d-carousel { width: 285px; height: 205px; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  const overlay = document.createElement('div');
+  overlay.id = 'avr3dOverlay';
+  overlay.innerHTML = `
+    <div class="a3d-progress-track"><div id="a3dProgressFill"></div></div>
+    <div id="a3dGlow"></div>
+    <div class="a3d-watermark">AVR</div>
+
+    <div class="a3d-top">
+      <div class="a3d-brand-wrap">
+        <div class="a3d-logo-3d">
+          <div class="a3d-logo-inner">
+            <img src="avr-logo.png" alt="AVR Tech Labs" />
+          </div>
+        </div>
+        <div class="a3d-brand-text">
+          <strong>AVR TECH LABS</strong>
+          <small>DIGITAL ENGINEERING</small>
+        </div>
+      </div>
+      <div class="a3d-counter" id="a3dCounter">01 / 06</div>
+      <div class="a3d-top-actions">
+        <button class="a3d-menu-btn" id="a3dFullSiteBtn">Full Site ↗</button>
+        <button class="a3d-close" id="a3dCloseBtn">✕</button>
+      </div>
+    </div>
+
+    <div class="a3d-dots" id="a3dDots"></div>
+
+    <div class="a3d-stage" id="a3dStage">
+      <div class="a3d-carousel" id="a3dCarousel"></div>
+    </div>
+
+    <div class="a3d-controls-wrap">
+      <div class="a3d-controls">
+        <button class="a3d-ctrl" id="a3dPrev">↑</button>
+        <button class="a3d-ctrl" id="a3dPause">⏸</button>
+        <button class="a3d-ctrl" id="a3dNext">↓</button>
+      </div>
+      <p class="a3d-hint">SCROLL • DRAG • ARROW KEYS</p>
+    </div>
+
+    <div class="a3d-bottom">
+      <span>contact@avrtechlabs.com</span>
+      <span>© 2026 AVR TECH LABS</span>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  const items = [
+    { badge: "WEB ENGINEERING", title: "Full-Stack Web Apps", desc: "React.js SPAs, Node.js REST APIs, MongoDB & cloud-native architectures.", accent: "#00E1D9", glow: "rgba(0,225,217,0.2)", link: "services.html#web" },
+    { badge: "MOBILE APPS", title: "Cross-Platform Mobile", desc: "Single-codebase Android & iOS apps built with React Native & Expo CLI.", accent: "#38BDF8", glow: "rgba(56,189,248,0.2)", link: "services.html#mobile" },
+    { badge: "INSTITUTIONAL ERP", title: "School & ERP Portals", desc: "Student lifecycles, fee ledgers, attendance analytics & PDF reporting.", accent: "#A855F7", glow: "rgba(168,85,247,0.2)", link: "services.html#erp" },
+    { badge: "UI/UX DESIGN", title: "UI/UX Re-Engineering", desc: "Dual dark/light themes, glassmorphism & high-conversion interfaces.", accent: "#10B981", glow: "rgba(16,185,129,0.2)", link: "services.html#uiux" },
+    { badge: "INTERACTIVE", title: "AI Stack Advisor", desc: "Preview recommended engineering stacks & cloud deployment topologies.", accent: "#F59E0B", glow: "rgba(245,158,11,0.2)", link: "index.html#advisor" },
+    { badge: "ESTIMATOR", title: "Project Cost Estimator", desc: "Generate an instant ballpark timeline & budget quote for your build.", accent: "#F43F5E", glow: "rgba(244,63,94,0.2)", link: "index.html#estimator" }
+  ];
+
+  const carousel = document.getElementById('a3dCarousel');
+  const stage = document.getElementById('a3dStage');
+  const counterEl = document.getElementById('a3dCounter');
+  const glowEl = document.getElementById('a3dGlow');
+  const progressFill = document.getElementById('a3dProgressFill');
+  const dotsWrap = document.getElementById('a3dDots');
+
+  let progress = 0, target = 0, isPaused = false, isDragging = false, startY = 0, animId = null, lastIdx = -1;
+  const dots = [];
+
+  const cards = items.map((item, i) => {
+    const el = document.createElement('a');
+    el.className = 'a3d-card';
+    el.href = item.link;
+    el.style.setProperty('--accent', item.accent);
+    el.innerHTML = `
+      <div class="a3d-card-top">
+        <span class="a3d-badge">${item.badge}</span>
+        <span class="a3d-num">${String(i + 1).padStart(2, '0')}</span>
+      </div>
+      <div>
+        <h2>${item.title}</h2>
+        <p>${item.desc}</p>
+      </div>
+      <span class="a3d-open">Inspect Capability <span>↗</span></span>
+    `;
+    el.addEventListener('click', (e) => {
+      const total = items.length;
+      const activeIdx = ((Math.round(progress) % total) + total) % total;
+      if (i !== activeIdx) {
+        e.preventDefault();
+        let diff = i - activeIdx;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+        target = Math.round(progress) + diff;
+      } else {
+        close3D();
+      }
+    });
+    carousel.appendChild(el);
+
+    const dot = document.createElement('button');
+    dot.className = 'a3d-dot';
+    dot.addEventListener('click', () => {
+      const total = items.length;
+      const activeIdx = ((Math.round(progress) % total) + total) % total;
+      let diff = i - activeIdx;
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+      target = Math.round(progress) + diff;
+    });
+    dotsWrap.appendChild(dot);
+    dots.push(dot);
+    return el;
+  });
+
+  function updateSpiral() {
+    if (!isPaused && !isDragging) target += 0.0028;
+    progress += (target - progress) * 0.085;
+    const total = cards.length;
+    const radius = window.innerWidth < 600 ? 225 : 340;
+    const yStep = 148;
+
+    const activeIdx = ((Math.round(progress) % total) + total) % total;
+    if (activeIdx !== lastIdx) {
+      lastIdx = activeIdx;
+      counterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      glowEl.style.background = `radial-gradient(circle, ${items[activeIdx].glow}, transparent 68%)`;
+      progressFill.style.width = `${((activeIdx + 1) / total) * 100}%`;
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === activeIdx));
+      cards.forEach((c, idx) => c.classList.toggle('is-active', idx === activeIdx));
+    }
+
+    cards.forEach((card, i) => {
+      let offset = (i - progress) % total;
+      if (offset > total / 2) offset -= total;
+      if (offset < -total / 2) offset += total;
+
+      const angle = offset * 0.72;
+      const x = Math.sin(angle) * radius * 0.72;
+      const z = Math.cos(angle) * radius - radius;
+      const y = offset * yStep;
+      const rotY = -angle * (180 / Math.PI) * 0.62;
+      const dist = Math.abs(offset);
+
+      card.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${rotY}deg) scale(${Math.max(0.58, 1.07 - dist * 0.22)})`;
+      card.style.filter = `blur(${Math.max(0, (dist - 0.35) * 3.5)}px)`;
+      card.style.opacity = Math.max(0.14, 1 - dist * 0.34);
+      card.style.zIndex = Math.round(100 - dist * 20);
+    });
+    animId = requestAnimationFrame(updateSpiral);
+  }
+
+  function open3D() { overlay.classList.add('open'); if (!animId) updateSpiral(); }
+  function close3D() { overlay.classList.remove('open'); if (animId) { cancelAnimationFrame(animId); animId = null; } }
+
+  // Direct Auto-Open on Home Page Load (No Launch Button Needed)
+  if (!window.location.hash && (window.location.pathname.endsWith('index.html') || window.location.pathname.endsWith('/') || !window.location.pathname.includes('services.html'))) {
+    open3D();
+  }
+
+  document.getElementById('a3dCloseBtn').addEventListener('click', close3D);
+  document.getElementById('a3dFullSiteBtn').addEventListener('click', close3D);
+
+  overlay.addEventListener('wheel', (e) => { target += e.deltaY * 0.0025; });
+  stage.addEventListener('pointerdown', (e) => { isDragging = true; startY = e.clientY; });
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    target += (startY - e.clientY) * 0.006;
+    startY = e.clientY;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    target = Math.round(target);
+  });
+
+  const pauseBtn = document.getElementById('a3dPause');
+  document.getElementById('a3dPrev').addEventListener('click', () => target = Math.round(target) - 1);
+  document.getElementById('a3dNext').addEventListener('click', () => target = Math.round(target) + 1);
+  pauseBtn.addEventListener('click', () => { isPaused = !isPaused; pauseBtn.textContent = isPaused ? '▶' : '⏸'; });
+
+  window.addEventListener('keydown', (e) => {
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') target = Math.round(target) + 1;
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') target = Math.round(target) - 1;
+    else if (e.key === ' ') { e.preventDefault(); isPaused = !isPaused; pauseBtn.textContent = isPaused ? '▶' : '⏸'; }
+    else if (e.key === 'Escape') close3D();
+  });
+
+  // Subtle 3D Mouse Tilt on 2D Cards
+  const tiltTargets = document.querySelectorAll('.service-box, .why-card, .project-showcase-card, .process-card, .matrix-item');
+  tiltTargets.forEach((el) => {
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      el.style.transform = `perspective(900px) rotateX(${y * -6}deg) rotateY(${x * 6}deg) translateY(-6px)`;
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = '';
+    });
+  });
+})();
