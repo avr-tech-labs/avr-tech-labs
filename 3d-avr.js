@@ -16,25 +16,33 @@
     #avr3dOverlay.open { display: block; animation: a3dFade 0.35s ease; }
     @keyframes a3dFade { from { opacity: 0; } to { opacity: 1; } }
 
+    #a3dParticles {
+      position: fixed; inset: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none; z-index: 1;
+      opacity: 0.55;
+    }
+
     .a3d-progress-track {
       position: fixed; top: 0; left: 0; width: 100%; height: 2px;
       background: rgba(255,255,255,0.06); z-index: 30;
     }
     #a3dProgressFill {
       height: 100%; width: 16.6%;
-      background: linear-gradient(90deg, #00E1D9, #38BDF8);
+      background: linear-gradient(90deg, #00E1D9, #38BDF8, #A855F7);
       transition: width 0.3s ease;
     }
 
     #a3dGlow {
       position: fixed; top: 50%; left: 50%;
-      width: 620px; height: 620px;
+      width: 650px; height: 650px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
       background: radial-gradient(circle, rgba(0, 225, 217, 0.16), transparent 68%);
-      filter: blur(70px);
+      filter: blur(75px);
       pointer-events: none;
       transition: background 0.6s ease;
+      z-index: 0;
     }
 
     #avr3dOverlay::before {
@@ -47,6 +55,7 @@
       mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
       -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
       pointer-events: none;
+      z-index: 1;
     }
 
     .a3d-top {
@@ -64,9 +73,9 @@
       animation: a3dSpin 8s linear infinite;
     }
     @keyframes a3dSpin {
-      0% { transform: perspective(400px) rotateY(-12deg); }
-      50% { transform: perspective(400px) rotateY(12deg); }
-      100% { transform: perspective(400px) rotateY(-12deg); }
+      0% { transform: perspective(400px) rotateY(-14deg); }
+      50% { transform: perspective(400px) rotateY(14deg); }
+      100% { transform: perspective(400px) rotateY(-14deg); }
     }
     .a3d-logo-inner {
       width: 100%; height: 100%; border-radius: 10px;
@@ -84,11 +93,18 @@
       background: rgba(255,255,255,0.03);
     }
     .a3d-top-actions { display: flex; gap: 8px; }
-    .a3d-menu-btn, .a3d-close {
-      padding: 9px 18px; border-radius: 999px;
-      font-weight: 700; font-size: 12.5px; cursor: pointer;
+    .a3d-menu-btn, .a3d-quote-btn, .a3d-close {
+      padding: 9px 16px; border-radius: 999px;
+      font-weight: 700; font-size: 12px; cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .a3d-menu-btn { background: #00E1D9; color: #040812; border: none; text-decoration: none; display: inline-flex; align-items: center; }
+    .a3d-menu-btn { background: #00E1D9; color: #040812; border: none; }
+    .a3d-menu-btn:hover { background: #5eead4; }
+    .a3d-quote-btn {
+      background: rgba(37, 211, 102, 0.14); color: #4ade80;
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
     .a3d-close { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
 
     .a3d-watermark {
@@ -122,7 +138,7 @@
     }
     .a3d-stage:active { cursor: grabbing; }
     .a3d-carousel {
-      position: relative; width: 325px; height: 220px;
+      position: relative; width: 335px; height: 230px;
       transform-style: preserve-3d;
     }
     .a3d-card {
@@ -130,9 +146,9 @@
       border-radius: 22px; padding: 24px;
       display: flex; flex-direction: column; justify-content: space-between;
       color: #f8fafc; text-decoration: none;
-      background: rgba(10, 18, 36, 0.85);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(10, 18, 36, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255,255,255,0.12);
       box-shadow: 0 28px 70px rgba(0,0,0,0.75);
       overflow: hidden;
@@ -154,8 +170,15 @@
     .a3d-num { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.35); }
     .a3d-card h2 { font-size: 20px; font-weight: 800; margin: 0 0 6px 0; }
     .a3d-card p { font-size: 12.5px; color: #94a3b8; margin: 0; line-height: 1.45; }
-    .a3d-open { font-size: 12px; font-weight: 700; color: #f8fafc; display: inline-flex; align-items: center; gap: 6px; }
-    .a3d-open span { color: var(--accent, #00E1D9); font-size: 14px; }
+    .a3d-card-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .a3d-metric {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px; color: var(--accent, #00E1D9); font-weight: 700;
+    }
+    .a3d-open { font-size: 12px; font-weight: 700; color: #f8fafc; display: inline-flex; align-items: center; gap: 5px; }
 
     .a3d-controls-wrap {
       position: fixed; bottom: 82px; left: 50%;
@@ -177,9 +200,27 @@
       font-size: 11px; color: #64748b; font-weight: 600;
     }
 
-    @media (max-width: 600px) {
-      .a3d-dots, .a3d-counter { display: none; }
-      .a3d-carousel { width: 285px; height: 205px; }
+    /* Clean Navbar 3D Switch Pill (inside 2D Site) */
+    .nav-3d-pill {
+      background: rgba(0, 225, 217, 0.14);
+      color: #00E1D9;
+      border: 1px solid rgba(0, 225, 217, 0.45);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease;
+    }
+    .nav-3d-pill:hover {
+      background: #00E1D9;
+      color: #040812;
+    }
+
+    @media (max-width: 640px) {
+      .a3d-dots, .a3d-counter, .a3d-quote-btn { display: none; }
+      .a3d-carousel { width: 288px; height: 215px; }
     }
   `;
   document.head.appendChild(style);
@@ -187,6 +228,7 @@
   const overlay = document.createElement('div');
   overlay.id = 'avr3dOverlay';
   overlay.innerHTML = `
+    <canvas id="a3dParticles"></canvas>
     <div class="a3d-progress-track"><div id="a3dProgressFill"></div></div>
     <div id="a3dGlow"></div>
     <div class="a3d-watermark">AVR</div>
@@ -205,6 +247,7 @@
       </div>
       <div class="a3d-counter" id="a3dCounter">01 / 06</div>
       <div class="a3d-top-actions">
+        <a href="https://wa.me/9030025364?text=Hello%20AVR%20Tech%20Labs,%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" class="a3d-quote-btn">Get Quote ↗</a>
         <button class="a3d-menu-btn" id="a3dFullSiteBtn">Full Site ↗</button>
         <button class="a3d-close" id="a3dCloseBtn">✕</button>
       </div>
@@ -232,13 +275,56 @@
   `;
   document.body.appendChild(overlay);
 
+  // Add subtle 3D switcher pill inside the 2D Navbar
+  const navActions = document.querySelector('.nav-actions');
+  if (navActions) {
+    const nav3dBtn = document.createElement('button');
+    nav3dBtn.className = 'nav-3d-pill';
+    nav3dBtn.textContent = '3D';
+    nav3dBtn.title = 'Open 3D Showcase';
+    nav3dBtn.addEventListener('click', open3D);
+    navActions.prepend(nav3dBtn);
+  }
+
+  // Lightweight Floating Particles inside 3D Overlay
+  const pCanvas = document.getElementById('a3dParticles');
+  const pCtx = pCanvas.getContext('2d');
+  let particles = [];
+  function resizeParticles() {
+    pCanvas.width = window.innerWidth;
+    pCanvas.height = window.innerHeight;
+  }
+  resizeParticles();
+  window.addEventListener('resize', resizeParticles);
+  for (let i = 0; i < 42; i++) {
+    particles.push({
+      x: Math.random() * pCanvas.width,
+      y: Math.random() * pCanvas.height,
+      r: Math.random() * 1.6 + 0.4,
+      dx: (Math.random() - 0.5) * 0.35,
+      dy: (Math.random() - 0.5) * 0.35
+    });
+  }
+  function drawParticles() {
+    pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+    pCtx.fillStyle = 'rgba(0, 225, 217, 0.55)';
+    particles.forEach((p) => {
+      p.x += p.dx; p.y += p.dy;
+      if (p.x < 0 || p.x > pCanvas.width) p.dx *= -1;
+      if (p.y < 0 || p.y > pCanvas.height) p.dy *= -1;
+      pCtx.beginPath();
+      pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      pCtx.fill();
+    });
+  }
+
   const items = [
-    { badge: "WEB ENGINEERING", title: "Full-Stack Web Apps", desc: "React.js SPAs, Node.js REST APIs, MongoDB & cloud-native architectures.", accent: "#00E1D9", glow: "rgba(0,225,217,0.2)", link: "services.html#web" },
-    { badge: "MOBILE APPS", title: "Cross-Platform Mobile", desc: "Single-codebase Android & iOS apps built with React Native & Expo CLI.", accent: "#38BDF8", glow: "rgba(56,189,248,0.2)", link: "services.html#mobile" },
-    { badge: "INSTITUTIONAL ERP", title: "School & ERP Portals", desc: "Student lifecycles, fee ledgers, attendance analytics & PDF reporting.", accent: "#A855F7", glow: "rgba(168,85,247,0.2)", link: "services.html#erp" },
-    { badge: "UI/UX DESIGN", title: "UI/UX Re-Engineering", desc: "Dual dark/light themes, glassmorphism & high-conversion interfaces.", accent: "#10B981", glow: "rgba(16,185,129,0.2)", link: "services.html#uiux" },
-    { badge: "INTERACTIVE", title: "AI Stack Advisor", desc: "Preview recommended engineering stacks & cloud deployment topologies.", accent: "#F59E0B", glow: "rgba(245,158,11,0.2)", link: "index.html#advisor" },
-    { badge: "ESTIMATOR", title: "Project Cost Estimator", desc: "Generate an instant ballpark timeline & budget quote for your build.", accent: "#F43F5E", glow: "rgba(244,63,94,0.2)", link: "index.html#estimator" }
+    { badge: "WEB ENGINEERING", title: "Full-Stack Web Apps", desc: "React.js SPAs, Node.js REST APIs, MongoDB & cloud-native architectures.", metric: "2–3 Weeks • 99.9%", accent: "#00E1D9", glow: "rgba(0,225,217,0.22)", link: "services.html#web" },
+    { badge: "MOBILE APPS", title: "Cross-Platform Mobile", desc: "Single-codebase Android & iOS apps built with React Native & Expo CLI.", metric: "60 FPS • Offline-First", accent: "#38BDF8", glow: "rgba(56,189,248,0.22)", link: "services.html#mobile" },
+    { badge: "INSTITUTIONAL ERP", title: "School & ERP Portals", desc: "Student lifecycles, fee ledgers, attendance analytics & PDF reporting.", metric: "RBAC • Automated PDF", accent: "#A855F7", glow: "rgba(168,85,247,0.22)", link: "services.html#erp" },
+    { badge: "UI/UX DESIGN", title: "UI/UX Re-Engineering", desc: "Dual dark/light themes, glassmorphism & high-conversion interfaces.", metric: "1–2 Weeks • Modern UI", accent: "#10B981", glow: "rgba(16,185,129,0.22)", link: "services.html#uiux" },
+    { badge: "INTERACTIVE", title: "AI Stack Advisor", desc: "Preview recommended engineering stacks & cloud deployment topologies.", metric: "Live Terminal", accent: "#F59E0B", glow: "rgba(245,158,11,0.22)", link: "index.html#advisor" },
+    { badge: "ESTIMATOR", title: "Project Cost Estimator", desc: "Generate an instant ballpark timeline & budget quote for your build.", metric: "Instant Quote", accent: "#F43F5E", glow: "rgba(244,63,94,0.22)", link: "index.html#estimator" }
   ];
 
   const carousel = document.getElementById('a3dCarousel');
@@ -265,7 +351,10 @@
         <h2>${item.title}</h2>
         <p>${item.desc}</p>
       </div>
-      <span class="a3d-open">Inspect Capability <span>↗</span></span>
+      <div class="a3d-card-foot">
+        <span class="a3d-metric">${item.metric}</span>
+        <span class="a3d-open">Inspect ↗</span>
+      </div>
     `;
     el.addEventListener('click', (e) => {
       const total = items.length;
@@ -298,10 +387,11 @@
   });
 
   function updateSpiral() {
+    drawParticles();
     if (!isPaused && !isDragging) target += 0.0028;
     progress += (target - progress) * 0.085;
     const total = cards.length;
-    const radius = window.innerWidth < 600 ? 225 : 340;
+    const radius = window.innerWidth < 600 ? 225 : 345;
     const yStep = 148;
 
     const activeIdx = ((Math.round(progress) % total) + total) % total;
@@ -337,7 +427,6 @@
   function open3D() { overlay.classList.add('open'); if (!animId) updateSpiral(); }
   function close3D() { overlay.classList.remove('open'); if (animId) { cancelAnimationFrame(animId); animId = null; } }
 
-  // Direct Auto-Open on Home Page Load (No Launch Button Needed)
   if (!window.location.hash && (window.location.pathname.endsWith('index.html') || window.location.pathname.endsWith('/') || !window.location.pathname.includes('services.html'))) {
     open3D();
   }
@@ -371,8 +460,8 @@
     else if (e.key === 'Escape') close3D();
   });
 
-  // Subtle 3D Mouse Tilt on 2D Cards
-  const tiltTargets = document.querySelectorAll('.service-box, .why-card, .project-showcase-card, .process-card, .matrix-item');
+  // Subtle 3D Mouse Tilt on All 2D Cards
+  const tiltTargets = document.querySelectorAll('.service-box, .why-card, .project-showcase-card, .process-card, .matrix-item, .insight-card, .testimonial-card');
   tiltTargets.forEach((el) => {
     el.addEventListener('mousemove', (e) => {
       const rect = el.getBoundingClientRect();
