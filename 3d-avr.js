@@ -246,6 +246,7 @@
       box-shadow: 0 28px 70px rgba(0,0,0,0.75);
       overflow: hidden;
       transition: border-color 0.3s ease;
+      cursor: pointer;
     }
     .a3d-card::before {
       content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
@@ -439,7 +440,7 @@
   const progressFill = document.getElementById('a3dProgressFill');
   const dotsWrap = document.getElementById('a3dDots');
 
-  let progress = 0, target = 0, isPaused = false, isDragging = false, startY = 0, animId = null, lastIdx = -1;
+  let progress = 0, target = 0, isPaused = false, isDragging = false, moved = false, startY = 0, animId = null, lastIdx = -1;
   const dots = [];
 
   const cards = items.map((item, i) => {
@@ -461,18 +462,14 @@
         <span class="a3d-open">Inspect ↗</span>
       </div>
     `;
+
+    // Click anywhere on ANY card to open directly (ignores drags)
     el.addEventListener('click', (e) => {
-      const total = items.length;
-      const activeIdx = ((Math.round(progress) % total) + total) % total;
-      if (i !== activeIdx) {
+      if (moved) {
         e.preventDefault();
-        let diff = i - activeIdx;
-        if (diff > total / 2) diff -= total;
-        if (diff < -total / 2) diff += total;
-        target = Math.round(progress) + diff;
-      } else {
-        close3D();
+        return;
       }
+      close3D();
     });
     carousel.appendChild(el);
 
@@ -549,9 +546,10 @@
   document.getElementById('a3dFullSiteBtn').addEventListener('click', close3D);
 
   overlay.addEventListener('wheel', (e) => { target += e.deltaY * 0.0025; });
-  stage.addEventListener('pointerdown', (e) => { isDragging = true; startY = e.clientY; });
+  stage.addEventListener('pointerdown', (e) => { isDragging = true; moved = false; startY = e.clientY; });
   window.addEventListener('pointermove', (e) => {
     if (!isDragging) return;
+    if (Math.abs(startY - e.clientY) > 6) moved = true;
     target += (startY - e.clientY) * 0.006;
     startY = e.clientY;
   });
