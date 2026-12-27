@@ -1,6 +1,96 @@
 (function () {
   const style = document.createElement('style');
   style.textContent = `
+    /* 1. Branded Welcome Splash Screen */
+    #avrWelcomeSplash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #091326 0%, #03060d 70%);
+      z-index: 12000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #avrWelcomeSplash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .ws-logo-ring {
+      width: 92px; height: 92px;
+      border-radius: 24px;
+      background: conic-gradient(from 0deg, #00E1D9, #1e40af, #38BDF8, #00E1D9);
+      padding: 3px;
+      display: grid; place-items: center;
+      box-shadow: 0 0 45px rgba(0, 225, 217, 0.45);
+      margin-bottom: 22px;
+      animation: wsPulse 2s ease-in-out infinite;
+    }
+    @keyframes wsPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .ws-logo-inner {
+      width: 100%; height: 100%;
+      border-radius: 21px;
+      background: #ffffff;
+      display: grid; place-items: center;
+      padding: 8px; overflow: hidden;
+    }
+    .ws-logo-inner img { width: 100%; height: 100%; object-fit: contain; }
+    .ws-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 3.5px;
+      color: #00E1D9;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .ws-title {
+      font-size: clamp(1.9rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 30%, #00E1D9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .ws-sub {
+      font-size: 0.96rem;
+      color: #94a3b8;
+      max-width: 480px;
+      margin-bottom: 28px;
+    }
+    .ws-bar {
+      width: 220px; height: 3px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px; overflow: hidden;
+    }
+    .ws-bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #00E1D9, #38BDF8);
+      animation: wsLoad 2.1s ease forwards;
+    }
+    @keyframes wsLoad { to { width: 100%; } }
+    .ws-skip {
+      margin-top: 20px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #cbd5e1;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    /* 2. Full-Screen 3D Spiral Overlay */
     #avr3dOverlay {
       position: fixed;
       inset: 0;
@@ -86,12 +176,15 @@
     .a3d-brand-text strong { display: block; font-size: 14px; font-weight: 800; letter-spacing: 0.6px; }
     .a3d-brand-text small { display: block; font-size: 9px; color: #00E1D9; letter-spacing: 1.4px; font-weight: 700; }
 
-    .a3d-counter {
-      font-size: 12px; font-weight: 700; letter-spacing: 2.5px; color: #cbd5e1;
-      padding: 6px 14px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.1);
-      background: rgba(255,255,255,0.03);
+    .a3d-welcome-pill {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.8px; color: #cbd5e1;
+      padding: 6px 16px; border-radius: 999px;
+      border: 1px solid rgba(0, 225, 217, 0.25);
+      background: rgba(0, 225, 217, 0.06);
     }
+    .a3d-welcome-pill b { color: #00E1D9; }
+
     .a3d-top-actions { display: flex; gap: 8px; }
     .a3d-menu-btn, .a3d-quote-btn, .a3d-close {
       padding: 9px 16px; border-radius: 999px;
@@ -200,7 +293,6 @@
       font-size: 11px; color: #64748b; font-weight: 600;
     }
 
-    /* Clean Navbar 3D Switch Pill (inside 2D Site) */
     .nav-3d-pill {
       background: rgba(0, 225, 217, 0.14);
       color: #00E1D9;
@@ -213,18 +305,36 @@
       letter-spacing: 0.5px;
       transition: all 0.2s ease;
     }
-    .nav-3d-pill:hover {
-      background: #00E1D9;
-      color: #040812;
-    }
+    .nav-3d-pill:hover { background: #00E1D9; color: #040812; }
 
-    @media (max-width: 640px) {
-      .a3d-dots, .a3d-counter, .a3d-quote-btn { display: none; }
+    @media (max-width: 720px) {
+      .a3d-dots, .a3d-welcome-pill, .a3d-quote-btn { display: none; }
       .a3d-carousel { width: 288px; height: 215px; }
     }
   `;
   document.head.appendChild(style);
 
+  // Build Welcome Splash Screen (Home Page only)
+  const isHome = !window.location.hash && (window.location.pathname.endsWith('index.html') || window.location.pathname.endsWith('/') || !window.location.pathname.includes('services.html'));
+
+  let splash = null;
+  if (isHome) {
+    splash = document.createElement('div');
+    splash.id = 'avrWelcomeSplash';
+    splash.innerHTML = `
+      <div class="ws-logo-ring">
+        <div class="ws-logo-inner"><img src="avr-logo.png" alt="AVR Tech Labs" /></div>
+      </div>
+      <div class="ws-kicker">INITIALIZING EXPERIENCE</div>
+      <h1 class="ws-title">Welcome to AVR Tech Labs</h1>
+      <p class="ws-sub">Architecting High-Performance Digital Ecosystems • Scalable Web & Mobile Engineering</p>
+      <div class="ws-bar"><div class="ws-bar-fill"></div></div>
+      <button class="ws-skip" id="wsSkipBtn">Skip Intro →</button>
+    `;
+    document.body.appendChild(splash);
+  }
+
+  // Build 3D Spiral Overlay
   const overlay = document.createElement('div');
   overlay.id = 'avr3dOverlay';
   overlay.innerHTML = `
@@ -245,7 +355,7 @@
           <small>DIGITAL ENGINEERING</small>
         </div>
       </div>
-      <div class="a3d-counter" id="a3dCounter">01 / 06</div>
+      <div class="a3d-welcome-pill">WELCOME TO <b>AVR TECH LABS</b> &nbsp;|&nbsp; <span id="a3dCounter">01 / 06</span></div>
       <div class="a3d-top-actions">
         <a href="https://wa.me/9030025364?text=Hello%20AVR%20Tech%20Labs,%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" class="a3d-quote-btn">Get Quote ↗</a>
         <button class="a3d-menu-btn" id="a3dFullSiteBtn">Full Site ↗</button>
@@ -275,7 +385,7 @@
   `;
   document.body.appendChild(overlay);
 
-  // Add subtle 3D switcher pill inside the 2D Navbar
+  // Add subtle 3D pill in 2D Navbar
   const navActions = document.querySelector('.nav-actions');
   if (navActions) {
     const nav3dBtn = document.createElement('button');
@@ -286,14 +396,11 @@
     navActions.prepend(nav3dBtn);
   }
 
-  // Lightweight Floating Particles inside 3D Overlay
+  // Particles
   const pCanvas = document.getElementById('a3dParticles');
   const pCtx = pCanvas.getContext('2d');
   let particles = [];
-  function resizeParticles() {
-    pCanvas.width = window.innerWidth;
-    pCanvas.height = window.innerHeight;
-  }
+  function resizeParticles() { pCanvas.width = window.innerWidth; pCanvas.height = window.innerHeight; }
   resizeParticles();
   window.addEventListener('resize', resizeParticles);
   for (let i = 0; i < 42; i++) {
@@ -312,9 +419,7 @@
       p.x += p.dx; p.y += p.dy;
       if (p.x < 0 || p.x > pCanvas.width) p.dx *= -1;
       if (p.y < 0 || p.y > pCanvas.height) p.dy *= -1;
-      pCtx.beginPath();
-      pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      pCtx.fill();
+      pCtx.beginPath(); pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); pCtx.fill();
     });
   }
 
@@ -427,8 +532,17 @@
   function open3D() { overlay.classList.add('open'); if (!animId) updateSpiral(); }
   function close3D() { overlay.classList.remove('open'); if (animId) { cancelAnimationFrame(animId); animId = null; } }
 
-  if (!window.location.hash && (window.location.pathname.endsWith('index.html') || window.location.pathname.endsWith('/') || !window.location.pathname.includes('services.html'))) {
-    open3D();
+  // Splash Screen Transition -> 3D Spiral
+  if (splash) {
+    const finishSplash = () => {
+      splash.classList.add('hide');
+      open3D();
+    };
+    const splashTimer = setTimeout(finishSplash, 2200);
+    document.getElementById('wsSkipBtn').addEventListener('click', () => {
+      clearTimeout(splashTimer);
+      finishSplash();
+    });
   }
 
   document.getElementById('a3dCloseBtn').addEventListener('click', close3D);
