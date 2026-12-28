@@ -114,7 +114,6 @@
       background: radial-gradient(circle, rgba(255, 255, 255, 0.06), transparent 68%);
       filter: blur(80px);
       pointer-events: none;
-      transition: background 0.6s ease;
       z-index: 0;
     }
 
@@ -123,8 +122,8 @@
       content: "";
       position: fixed; inset: 0;
       background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+        linear-gradient(rgba(255,255,255,0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.032) 1px, transparent 1px);
       background-size: 56px 56px;
       mask-image: radial-gradient(circle at center, black 45%, transparent 92%);
       -webkit-mask-image: radial-gradient(circle at center, black 45%, transparent 92%);
@@ -137,28 +136,49 @@
       position: fixed; top: 0; left: 0; width: 100%;
       padding: 16px 18px;
       display: flex; justify-content: space-between; align-items: center;
-      z-index: 25;
+      z-index: 200;
     }
 
-    /* Realistic 3D Glossy Mood Orb (6 Moods, No Sound) */
+    /* Live Realistic Moving 3D Mood Orb (6 Moods, No Sound) */
     .a3d-brand-wrap {
       display: flex; align-items: center; gap: 10px;
       position: relative;
     }
     .a3d-mood-orb {
-      width: 52px; height: 52px;
+      width: 54px; height: 54px;
       border-radius: 50%;
       display: grid; place-items: center;
       cursor: pointer;
       position: relative;
       z-index: 2;
-      transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease;
       overflow: hidden;
-      background: radial-gradient(circle at 32% 26%, #eaffd0 0%, #22c55e 42%, #052e16 95%);
+      background: radial-gradient(circle at 32% 26%, #dcfce7 0%, #22c55e 42%, #052e16 95%);
       box-shadow:
-        0 10px 26px rgba(34, 197, 94, 0.45),
-        inset 0 4px 10px rgba(255,255,255,0.7),
+        0 10px 28px rgba(34, 197, 94, 0.5),
+        inset 0 4px 10px rgba(255,255,255,0.72),
         inset 0 -8px 14px rgba(0,0,0,0.55);
+      /* Continuous Realistic Float + Tilt Motion */
+      animation: orbFloat 3.4s ease-in-out infinite;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0px) rotate(-6deg) scale(1); }
+      25% { transform: translateY(-4px) rotate(4deg) scale(1.04); }
+      50% { transform: translateY(1px) rotate(8deg) scale(0.98); }
+      75% { transform: translateY(-3px) rotate(-4deg) scale(1.03); }
+    }
+    /* Moving Glossy Light Reflection Sweep */
+    .a3d-mood-orb::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,0.45) 50%, transparent 65%);
+      animation: orbShine 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes orbShine {
+      0% { transform: translateX(-80%) rotate(10deg); }
+      50%, 100% { transform: translateX(80%) rotate(10deg); }
     }
     .a3d-mood-orb::after {
       content: "";
@@ -171,59 +191,51 @@
       transform: rotate(-20deg);
       pointer-events: none;
     }
-    .a3d-mood-orb:active { transform: scale(0.9); }
+    .a3d-mood-orb:active { transform: scale(0.9) !important; }
 
     /* 6 Orb Mood Styles */
     .a3d-mood-orb.mood-0 {
       background: radial-gradient(circle at 32% 26%, #dcfce7 0%, #22c55e 42%, #052e16 95%);
-      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.5), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
+      box-shadow: 0 10px 28px rgba(34, 197, 94, 0.55), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
     }
     .a3d-mood-orb.mood-1 {
       background: radial-gradient(circle at 32% 26%, #fee2e2 0%, #ef4444 45%, #450a0a 95%);
-      box-shadow: 0 10px 28px rgba(239, 68, 68, 0.6), inset 0 4px 10px rgba(255,255,255,0.6), inset 0 -8px 14px rgba(0,0,0,0.55);
-      animation: orbShake 0.4s ease;
+      box-shadow: 0 10px 30px rgba(239, 68, 68, 0.65), inset 0 4px 10px rgba(255,255,255,0.6), inset 0 -8px 14px rgba(0,0,0,0.55);
     }
     .a3d-mood-orb.mood-2 {
       background: radial-gradient(circle at 32% 26%, #fce7f3 0%, #ec4899 45%, #500724 95%);
-      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.6), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.5);
-      animation: orbPop 0.45s ease;
+      box-shadow: 0 10px 30px rgba(236, 72, 153, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.5);
     }
     .a3d-mood-orb.mood-3 {
       background: radial-gradient(circle at 32% 26%, #cffafe 0%, #06b6d4 45%, #083344 95%);
-      box-shadow: 0 10px 28px rgba(6, 182, 212, 0.6), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
-      animation: orbPop 0.35s ease;
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
     }
     .a3d-mood-orb.mood-4 {
       background: radial-gradient(circle at 32% 26%, #fef3c7 0%, #f59e0b 45%, #451a03 95%);
-      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.55), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
-      animation: orbPop 0.35s ease;
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.6), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
     }
     .a3d-mood-orb.mood-5 {
       background: radial-gradient(circle at 32% 26%, #ede9fe 0%, #8b5cf6 45%, #2e1065 95%);
-      box-shadow: 0 10px 28px rgba(139, 92, 246, 0.6), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
-      animation: orbShake 0.35s ease;
-    }
-    @keyframes orbShake {
-      0%, 100% { transform: translateX(0) rotate(0deg); }
-      25% { transform: translateX(-4px) rotate(-6deg); }
-      50% { transform: translateX(4px) rotate(6deg); }
-      75% { transform: translateX(-2px) rotate(-3deg); }
-    }
-    @keyframes orbPop {
-      0% { transform: scale(1); }
-      45% { transform: scale(1.16); }
-      100% { transform: scale(1); }
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
     }
 
+    /* Animated inner face slightly shifting inside the orb */
     .a3d-mood-svg {
       width: 34px; height: 34px;
       pointer-events: none;
       filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35));
+      animation: faceLook 4.2s ease-in-out infinite;
+    }
+    @keyframes faceLook {
+      0%, 100% { transform: translate(0px, 0px); }
+      25% { transform: translate(2.5px, -1.5px); }
+      50% { transform: translate(0px, 1.5px); }
+      75% { transform: translate(-2.5px, -1px); }
     }
 
     .a3d-click-bubble {
       position: absolute;
-      top: 60px;
+      top: 62px;
       left: 0;
       background: #bef264;
       color: #052e16;
@@ -272,9 +284,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .a3d-menu-btn:hover { background: #ffffff; transform: scale(1.03); }
     .a3d-close {
       background: rgba(255,255,255,0.08);
       color: #f8fafc;
@@ -286,18 +296,17 @@
       display: grid; place-items: center;
     }
 
-    /* 3D Spiral Stage & Clean Non-Clipping Cards */
+    /* Clean Non-Slicing Spiral Stage (NO preserve-3d on parent so z-index strictly works!) */
     .a3d-stage {
       position: fixed; inset: 0;
-      perspective: 1150px;
       display: flex; align-items: center; justify-content: center;
       cursor: grab; z-index: 5;
+      overflow: hidden;
     }
     .a3d-stage:active { cursor: grabbing; }
     .a3d-carousel {
       position: relative;
-      width: 320px; height: 195px;
-      transform-style: preserve-3d;
+      width: 310px; height: 192px;
     }
     .a3d-card {
       position: absolute; inset: 0;
@@ -307,12 +316,11 @@
       color: #f8fafc; text-decoration: none;
       background: #141517;
       border: 1px solid rgba(255,255,255,0.14);
-      box-shadow: 0 22px 50px rgba(0,0,0,0.85);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.88);
       overflow: hidden;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
       cursor: pointer;
-      transition: border-color 0.3s ease;
+      will-change: transform, opacity;
+      transition: border-color 0.25s ease, background 0.25s ease;
     }
     .a3d-card::before {
       content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2.5px;
@@ -320,9 +328,9 @@
       opacity: 0.9;
     }
     .a3d-card.is-active {
-      background: #181a1e;
-      border-color: rgba(255,255,255,0.28);
-      box-shadow: 0 28px 65px rgba(0,0,0,0.92);
+      background: #181a1f;
+      border-color: rgba(255,255,255,0.3);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.95);
     }
     .a3d-card-top { display: flex; justify-content: space-between; align-items: center; }
     .a3d-badge {
@@ -332,7 +340,7 @@
       color: var(--accent, #00E1D9);
     }
     .a3d-num { font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,0.38); }
-    .a3d-card h2 { font-size: 19px; font-weight: 800; margin: 0 0 5px 0; letter-spacing: -0.2px; }
+    .a3d-card h2 { font-size: 18.5px; font-weight: 800; margin: 0 0 5px 0; letter-spacing: -0.2px; }
     .a3d-card p { font-size: 12px; color: #a1a1aa; margin: 0; line-height: 1.42; }
     .a3d-card-foot {
       display: flex; justify-content: space-between; align-items: center;
@@ -346,21 +354,21 @@
 
     /* Bottom Controls & Minimal Bio */
     .a3d-controls-wrap {
-      position: fixed; bottom: 78px; left: 50%;
-      transform: translateX(-50%); text-align: center; z-index: 25;
+      position: fixed; bottom: 76px; left: 50%;
+      transform: translateX(-50%); text-align: center; z-index: 200;
     }
     .a3d-controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 8px; }
     .a3d-ctrl {
       width: 38px; height: 38px; border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(20, 20, 22, 0.78); color: #f8fafc;
+      background: rgba(20, 20, 22, 0.8); color: #f8fafc;
       font-size: 14px; cursor: pointer; backdrop-filter: blur(10px);
     }
     .a3d-hint { font-size: 9px; letter-spacing: 2px; color: rgba(255,255,255,0.45); margin: 0; }
 
     .a3d-bottom {
       position: fixed; bottom: 18px; left: 18px; right: 18px;
-      display: flex; justify-content: space-between; align-items: center; z-index: 25;
+      display: flex; justify-content: space-between; align-items: center; z-index: 200;
     }
     .a3d-bio { display: flex; align-items: center; gap: 10px; }
     .a3d-bio img {
@@ -384,7 +392,7 @@
 
     @media (max-width: 720px) {
       .a3d-top-center, .a3d-credit { display: none; }
-      .a3d-carousel { width: 78vw; max-width: 300px; height: 182px; }
+      .a3d-carousel { width: 78vw; max-width: 295px; height: 180px; }
     }
   `;
   document.head.appendChild(style);
@@ -454,7 +462,7 @@
   `;
   document.body.appendChild(overlay);
 
-  // 6 Realistic SVG Faces (No Sound)
+  // 6 Realistic Moving SVG Faces (No Sound)
   const moods = [
     {
       name: 'smile',
@@ -561,13 +569,9 @@
 
   function updateSpiral() {
     if (!isPaused && !isDragging) target += 0.0045;
-    progress += (target - progress) * 0.085;
+    progress += (target - progress) * 0.09;
     const total = cards.length;
     const isMobile = window.innerWidth < 720;
-
-    // Exact HardikVisuals spacing so cards never awkwardly clip into each other on mobile
-    const radius = isMobile ? 210 : 340;
-    const yStep = isMobile ? 168 : 155;
 
     const activeIdx = ((Math.round(progress) % total) + total) % total;
     if (activeIdx !== lastIdx) {
@@ -580,16 +584,20 @@
       if (offset > total / 2) offset -= total;
       if (offset < -total / 2) offset += total;
 
-      const angle = offset * 0.78;
-      const x = Math.sin(angle) * radius * (isMobile ? 0.68 : 0.78);
-      const z = Math.cos(angle) * radius - radius;
-      const y = offset * yStep;
-      const rotY = -angle * (180 / Math.PI) * 0.65;
       const dist = Math.abs(offset);
+      const angle = offset * 0.85;
+      const x = Math.sin(angle) * (isMobile ? 95 : 220);
+      const y = offset * (isMobile ? 168 : 165);
+      const rotY = -Math.sin(angle) * (isMobile ? 22 : 28);
+      const rotZ = offset * (isMobile ? 3.5 : 2.5);
+      const scale = Math.max(0.58, 1.05 - dist * 0.22);
 
-      card.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${rotY}deg) scale(${Math.max(0.62, 1.04 - dist * 0.2)})`;
-      card.style.opacity = Math.max(0.18, 1 - dist * 0.3);
+      // Perspective on each individual card avoids Z-buffer slicing completely!
+      card.style.transform = `perspective(950px) translate3d(${x}px, ${y}px, 0px) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
+      card.style.opacity = Math.max(0, 1 - dist * 0.34);
       card.style.zIndex = Math.round(100 - dist * 20);
+      card.style.filter = dist > 0.6 ? `blur(${Math.min(2.5, (dist - 0.6) * 1.6)}px)` : 'none';
+      card.style.pointerEvents = dist > 1.8 ? 'none' : 'auto';
     });
     animId = requestAnimationFrame(updateSpiral);
   }
