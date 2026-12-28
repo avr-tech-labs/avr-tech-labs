@@ -90,7 +90,7 @@
       cursor: pointer;
     }
 
-    /* 2. Full-Screen 3D Spiral Overlay (HardikVisuals Exact Layout) */
+    /* 2. Full-Screen 3D Spiral Overlay */
     #avr3dOverlay {
       position: fixed;
       inset: 0;
@@ -117,7 +117,6 @@
       z-index: 0;
     }
 
-    /* Subtle Dark Grid Background */
     #avr3dOverlay::before {
       content: "";
       position: fixed; inset: 0;
@@ -157,7 +156,6 @@
         0 10px 28px rgba(34, 197, 94, 0.5),
         inset 0 4px 10px rgba(255,255,255,0.72),
         inset 0 -8px 14px rgba(0,0,0,0.55);
-      /* Continuous Realistic Float + Tilt Motion */
       animation: orbFloat 3.4s ease-in-out infinite;
       transition: background 0.35s ease, box-shadow 0.35s ease;
     }
@@ -167,7 +165,6 @@
       50% { transform: translateY(1px) rotate(8deg) scale(0.98); }
       75% { transform: translateY(-3px) rotate(-4deg) scale(1.03); }
     }
-    /* Moving Glossy Light Reflection Sweep */
     .a3d-mood-orb::before {
       content: "";
       position: absolute;
@@ -193,7 +190,6 @@
     }
     .a3d-mood-orb:active { transform: scale(0.9) !important; }
 
-    /* 6 Orb Mood Styles */
     .a3d-mood-orb.mood-0 {
       background: radial-gradient(circle at 32% 26%, #dcfce7 0%, #22c55e 42%, #052e16 95%);
       box-shadow: 0 10px 28px rgba(34, 197, 94, 0.55), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
@@ -219,7 +215,6 @@
       box-shadow: 0 10px 30px rgba(139, 92, 246, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
     }
 
-    /* Animated inner face slightly shifting inside the orb */
     .a3d-mood-svg {
       width: 34px; height: 34px;
       pointer-events: none;
@@ -296,7 +291,7 @@
       display: grid; place-items: center;
     }
 
-    /* Clean Non-Slicing Spiral Stage (NO preserve-3d on parent so z-index strictly works!) */
+    /* Clean Non-Slicing Spiral Stage */
     .a3d-stage {
       position: fixed; inset: 0;
       display: flex; align-items: center; justify-content: center;
@@ -306,12 +301,13 @@
     .a3d-stage:active { cursor: grabbing; }
     .a3d-carousel {
       position: relative;
-      width: 310px; height: 192px;
+      width: 325px; height: 205px;
+      transform: translateY(-10px);
     }
     .a3d-card {
       position: absolute; inset: 0;
-      border-radius: 16px;
-      padding: 18px 20px;
+      border-radius: 18px;
+      padding: 20px 22px;
       display: flex; flex-direction: column; justify-content: space-between;
       color: #f8fafc; text-decoration: none;
       background: #141517;
@@ -340,31 +336,40 @@
       color: var(--accent, #00E1D9);
     }
     .a3d-num { font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,0.38); }
-    .a3d-card h2 { font-size: 18.5px; font-weight: 800; margin: 0 0 5px 0; letter-spacing: -0.2px; }
-    .a3d-card p { font-size: 12px; color: #a1a1aa; margin: 0; line-height: 1.42; }
+    .a3d-card h2 { font-size: 20px; font-weight: 800; margin: 0 0 6px 0; letter-spacing: -0.2px; }
+    .a3d-card p { font-size: 12.5px; color: #a1a1aa; margin: 0; line-height: 1.45; }
     .a3d-card-foot {
       display: flex; justify-content: space-between; align-items: center;
-      padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 9px; border-top: 1px solid rgba(255,255,255,0.08);
     }
     .a3d-metric {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px; color: var(--accent, #00E1D9); font-weight: 700;
+      font-size: 10.5px; color: var(--accent, #00E1D9); font-weight: 700;
     }
     .a3d-open { font-size: 11.5px; font-weight: 700; color: #f8fafc; }
 
-    /* Bottom Controls & Minimal Bio */
+    /* Bottom Controls (Clean Minimal White SVG Glass Buttons) */
     .a3d-controls-wrap {
-      position: fixed; bottom: 76px; left: 50%;
+      position: fixed; bottom: 74px; left: 50%;
       transform: translateX(-50%); text-align: center; z-index: 200;
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: rgba(6, 6, 6, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
-    .a3d-controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 8px; }
+    .a3d-controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 7px; }
     .a3d-ctrl {
       width: 38px; height: 38px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(20, 20, 22, 0.8); color: #f8fafc;
-      font-size: 14px; cursor: pointer; backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06); color: #f8fafc;
+      cursor: pointer;
+      display: grid; place-items: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
-    .a3d-hint { font-size: 9px; letter-spacing: 2px; color: rgba(255,255,255,0.45); margin: 0; }
+    .a3d-ctrl:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.4); }
+    .a3d-ctrl svg { width: 15px; height: 15px; stroke: #f8fafc; fill: none; }
+    .a3d-hint { font-size: 9px; letter-spacing: 2px; color: rgba(255,255,255,0.62); margin: 0; white-space: nowrap; }
 
     .a3d-bottom {
       position: fixed; bottom: 18px; left: 18px; right: 18px;
@@ -392,7 +397,7 @@
 
     @media (max-width: 720px) {
       .a3d-top-center, .a3d-credit { display: none; }
-      .a3d-carousel { width: 78vw; max-width: 295px; height: 180px; }
+      .a3d-carousel { width: 82vw; max-width: 315px; height: 190px; }
     }
   `;
   document.head.appendChild(style);
@@ -415,6 +420,9 @@
     `;
     document.body.appendChild(splash);
   }
+
+  const pauseIconSvg = `<svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>`;
+  const playIconSvg = `<svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round"><polygon points="8,5 19,12 8,19" fill="#f8fafc"/></svg>`;
 
   // 3D Spiral Overlay HTML
   const overlay = document.createElement('div');
@@ -442,9 +450,13 @@
 
     <div class="a3d-controls-wrap">
       <div class="a3d-controls">
-        <button class="a3d-ctrl" id="a3dPrev">↑</button>
-        <button class="a3d-ctrl" id="a3dPause">⏸</button>
-        <button class="a3d-ctrl" id="a3dNext">↓</button>
+        <button class="a3d-ctrl" id="a3dPrev" aria-label="Previous">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></svg>
+        </button>
+        <button class="a3d-ctrl" id="a3dPause" aria-label="Pause or Play">${pauseIconSvg}</button>
+        <button class="a3d-ctrl" id="a3dNext" aria-label="Next">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="18 13 12 19 6 13"/></svg>
+        </button>
       </div>
       <p class="a3d-hint">SCROLL OR DRAG TO EXPLORE</p>
     </div>
@@ -586,18 +598,18 @@
 
       const dist = Math.abs(offset);
       const angle = offset * 0.85;
-      const x = Math.sin(angle) * (isMobile ? 95 : 220);
-      const y = offset * (isMobile ? 168 : 165);
+      const x = Math.sin(angle) * (isMobile ? 92 : 225);
+      const y = offset * (isMobile ? 158 : 165);
       const rotY = -Math.sin(angle) * (isMobile ? 22 : 28);
-      const rotZ = offset * (isMobile ? 3.5 : 2.5);
-      const scale = Math.max(0.58, 1.05 - dist * 0.22);
+      const rotZ = offset * (isMobile ? 3.2 : 2.5);
+      const scale = Math.max(0.56, 1.06 - dist * 0.24);
 
-      // Perspective on each individual card avoids Z-buffer slicing completely!
       card.style.transform = `perspective(950px) translate3d(${x}px, ${y}px, 0px) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
-      card.style.opacity = Math.max(0, 1 - dist * 0.34);
+      // Keeps top-left orb & bottom controls clean without noisy overlapping text
+      card.style.opacity = dist > 1.35 ? 0 : Math.max(0, 1 - dist * 0.42);
       card.style.zIndex = Math.round(100 - dist * 20);
-      card.style.filter = dist > 0.6 ? `blur(${Math.min(2.5, (dist - 0.6) * 1.6)}px)` : 'none';
-      card.style.pointerEvents = dist > 1.8 ? 'none' : 'auto';
+      card.style.filter = dist > 0.5 ? `blur(${Math.min(2.8, (dist - 0.5) * 2)}px)` : 'none';
+      card.style.pointerEvents = dist > 1.2 ? 'none' : 'auto';
     });
     animId = requestAnimationFrame(updateSpiral);
   }
@@ -633,13 +645,20 @@
   const pauseBtn = document.getElementById('a3dPause');
   document.getElementById('a3dPrev').addEventListener('click', () => target = Math.round(target) - 1);
   document.getElementById('a3dNext').addEventListener('click', () => target = Math.round(target) + 1);
-  pauseBtn.addEventListener('click', () => { isPaused = !isPaused; pauseBtn.textContent = isPaused ? '▶' : '⏸'; });
+  pauseBtn.addEventListener('click', () => {
+    isPaused = !isPaused;
+    pauseBtn.innerHTML = isPaused ? playIconSvg : pauseIconSvg;
+  });
 
   window.addEventListener('keydown', (e) => {
     if (!overlay.classList.contains('open')) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowRight') target = Math.round(target) + 1;
     else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') target = Math.round(target) - 1;
-    else if (e.key === ' ') { e.preventDefault(); isPaused = !isPaused; pauseBtn.textContent = isPaused ? '▶' : '⏸'; }
+    else if (e.key === ' ') {
+      e.preventDefault();
+      isPaused = !isPaused;
+      pauseBtn.innerHTML = isPaused ? playIconSvg : pauseIconSvg;
+    }
     else if (e.key === 'Escape') close3D();
   });
 
