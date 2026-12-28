@@ -23,13 +23,13 @@
       pointer-events: none;
     }
     .ws-logo-ring {
-      width: 92px; height: 92px;
-      border-radius: 24px;
+      width: 88px; height: 88px;
+      border-radius: 22px;
       background: conic-gradient(from 0deg, #00E1D9, #1e40af, #38BDF8, #00E1D9);
       padding: 3px;
       display: grid; place-items: center;
-      box-shadow: 0 0 45px rgba(0, 225, 217, 0.45);
-      margin-bottom: 22px;
+      box-shadow: 0 0 40px rgba(0, 225, 217, 0.45);
+      margin-bottom: 20px;
       animation: wsPulse 2s ease-in-out infinite;
     }
     @keyframes wsPulse {
@@ -38,7 +38,7 @@
     }
     .ws-logo-inner {
       width: 100%; height: 100%;
-      border-radius: 21px;
+      border-radius: 19px;
       background: #ffffff;
       display: grid; place-items: center;
       padding: 8px; overflow: hidden;
@@ -46,43 +46,43 @@
     .ws-logo-inner img { width: 100%; height: 100%; object-fit: contain; }
     .ws-kicker {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 3.5px;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
       color: #00E1D9;
       text-transform: uppercase;
       margin-bottom: 8px;
       font-weight: 700;
     }
     .ws-title {
-      font-size: clamp(1.9rem, 5vw, 3.2rem);
+      font-size: clamp(1.8rem, 6vw, 3rem);
       font-weight: 900;
-      letter-spacing: -1px;
+      letter-spacing: -0.8px;
       margin-bottom: 10px;
       background: linear-gradient(135deg, #ffffff 30%, #00E1D9 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .ws-sub {
-      font-size: 0.96rem;
+      font-size: 0.9rem;
       color: #94a3b8;
-      max-width: 480px;
-      margin-bottom: 28px;
+      max-width: 440px;
+      margin-bottom: 26px;
     }
     .ws-bar {
-      width: 220px; height: 3px;
+      width: 210px; height: 3px;
       background: rgba(255,255,255,0.1);
       border-radius: 999px; overflow: hidden;
     }
     .ws-bar-fill {
       height: 100%; width: 0%;
       background: linear-gradient(90deg, #00E1D9, #38BDF8);
-      animation: wsLoad 2.1s ease forwards;
+      animation: wsLoad 1.9s ease forwards;
     }
     @keyframes wsLoad { to { width: 100%; } }
     .ws-skip {
-      margin-top: 20px;
+      margin-top: 18px;
       background: transparent;
-      border: 1px solid rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.2);
       color: #cbd5e1;
       padding: 6px 16px;
       border-radius: 999px;
@@ -103,14 +103,14 @@
       touch-action: none;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
-    #avr3dOverlay.open { display: block; animation: a3dFade 0.35s ease; }
+    #avr3dOverlay.open { display: block; animation: a3dFade 0.3s ease; }
     @keyframes a3dFade { from { opacity: 0; } to { opacity: 1; } }
 
     #a3dParticles {
       position: fixed; inset: 0;
       width: 100vw; height: 100vh;
       pointer-events: none; z-index: 1;
-      opacity: 0.55;
+      opacity: 0.5;
     }
 
     .a3d-progress-track {
@@ -125,11 +125,11 @@
 
     #a3dGlow {
       position: fixed; top: 50%; left: 50%;
-      width: 680px; height: 680px;
+      width: 560px; height: 560px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
       background: radial-gradient(circle, rgba(0, 225, 217, 0.18), transparent 68%);
-      filter: blur(75px);
+      filter: blur(70px);
       pointer-events: none;
       transition: background 0.6s ease;
       z-index: 0;
@@ -139,45 +139,92 @@
       content: "";
       position: fixed; inset: 0;
       background-image:
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 68px 68px;
-      mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
-      -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+        linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+      background-size: 62px 62px;
+      mask-image: radial-gradient(circle at center, black 45%, transparent 92%);
+      -webkit-mask-image: radial-gradient(circle at center, black 45%, transparent 92%);
       pointer-events: none;
       z-index: 1;
     }
 
     .a3d-top {
       position: fixed; top: 0; left: 0; width: 100%;
-      padding: 18px 24px;
+      padding: 16px 18px;
       display: flex; justify-content: space-between; align-items: center;
       z-index: 25;
     }
 
-    /* 3D Glowing Smiley Orb + Click Me Bubble */
+    /* Realistic 3D Interactive Mood Orb (Smile -> Angry -> Love) */
     .a3d-brand-wrap {
-      display: flex; align-items: center; gap: 12px;
+      display: flex; align-items: center; gap: 11px;
       position: relative;
     }
-    .a3d-smiley-orb {
-      width: 48px; height: 48px;
+    .a3d-mood-orb {
+      width: 50px; height: 50px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #86efac, #22c55e 45%, #052e16 100%);
+      background: radial-gradient(circle at 32% 28%, #bbf7d0, #22c55e 45%, #052e16 100%);
       display: grid; place-items: center;
-      font-size: 23px;
       cursor: pointer;
-      box-shadow: 0 0 24px rgba(34, 197, 94, 0.55), inset 0 2px 6px rgba(255,255,255,0.45);
-      animation: wsPulse 2.4s ease-in-out infinite;
-      border: 1.5px solid rgba(134, 239, 172, 0.65);
+      box-shadow:
+        0 8px 24px rgba(34, 197, 94, 0.5),
+        inset 0 3px 8px rgba(255,255,255,0.65),
+        inset 0 -6px 12px rgba(0,0,0,0.45);
+      border: 1.5px solid rgba(187, 247, 208, 0.7);
       position: relative;
       z-index: 2;
-      transition: transform 0.2s ease;
+      transition: background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+      overflow: hidden;
     }
-    .a3d-smiley-orb:active { transform: scale(0.92); }
+    .a3d-mood-orb::after {
+      content: "";
+      position: absolute;
+      top: 6px; left: 10px;
+      width: 18px; height: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.55);
+      filter: blur(1.5px);
+      transform: rotate(-22deg);
+      pointer-events: none;
+    }
+    .a3d-mood-orb:active { transform: scale(0.9); }
+
+    /* Mood States */
+    .a3d-mood-orb.mood-angry {
+      background: radial-gradient(circle at 32% 28%, #fecaca, #ef4444 48%, #450a0a 100%);
+      box-shadow: 0 8px 26px rgba(239, 68, 68, 0.65), inset 0 3px 8px rgba(255,255,255,0.55), inset 0 -6px 12px rgba(0,0,0,0.5);
+      border-color: rgba(252, 165, 165, 0.8);
+      animation: orbShake 0.4s ease;
+    }
+    .a3d-mood-orb.mood-love {
+      background: radial-gradient(circle at 32% 28%, #fbcfe8, #ec4899 48%, #500724 100%);
+      box-shadow: 0 8px 28px rgba(236, 72, 153, 0.65), inset 0 3px 8px rgba(255,255,255,0.65), inset 0 -6px 12px rgba(0,0,0,0.45);
+      border-color: rgba(249, 168, 212, 0.85);
+      animation: orbPop 0.45s ease;
+    }
+    @keyframes orbShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-4px) rotate(-6deg); }
+      50% { transform: translateX(4px) rotate(6deg); }
+      75% { transform: translateX(-2px) rotate(-3deg); }
+    }
+    @keyframes orbPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    .a3d-mood-face {
+      font-size: 26px;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+      transform: translateY(1px);
+      pointer-events: none;
+    }
+
     .a3d-click-bubble {
       position: absolute;
-      top: 56px;
+      top: 58px;
       left: 0;
       background: #bef264;
       color: #052e16;
@@ -205,73 +252,49 @@
       50% { transform: translateY(4px); }
     }
 
-    .a3d-toast {
-      position: fixed;
-      top: 86px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-10px);
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(0, 225, 217, 0.55);
-      color: #f8fafc;
-      padding: 9px 20px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.3s ease;
-      z-index: 40;
-      white-space: nowrap;
-    }
-    .a3d-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .a3d-brand-text strong { display: block; font-size: 14px; font-weight: 800; letter-spacing: 0.6px; }
-    .a3d-brand-text small { display: block; font-size: 9px; color: #00E1D9; letter-spacing: 1.4px; font-weight: 700; }
+    .a3d-brand-text strong { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: 0.5px; }
+    .a3d-brand-text small { display: block; font-size: 9px; color: #00E1D9; letter-spacing: 1.3px; font-weight: 700; }
 
     .a3d-welcome-pill {
       display: flex; align-items: center; gap: 10px;
-      font-size: 11px; font-weight: 700; letter-spacing: 1.8px; color: #cbd5e1;
-      padding: 6px 16px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.6px; color: #cbd5e1;
+      padding: 6px 15px; border-radius: 999px;
       border: 1px solid rgba(0, 225, 217, 0.25);
       background: rgba(0, 225, 217, 0.06);
     }
     .a3d-welcome-pill b { color: #00E1D9; }
 
-    .a3d-top-actions { display: flex; gap: 8px; }
+    .a3d-top-actions { display: flex; gap: 7px; }
     .a3d-menu-btn, .a3d-quote-btn, .a3d-close {
-      padding: 9px 16px; border-radius: 999px;
+      padding: 8px 15px; border-radius: 999px;
       font-weight: 700; font-size: 12px; cursor: pointer;
       transition: all 0.2s ease;
     }
-    .a3d-menu-btn { background: #00E1D9; color: #040812; border: none; }
-    .a3d-menu-btn:hover { background: #5eead4; }
+    .a3d-menu-btn { background: #f8fafc; color: #03060d; border: none; }
+    .a3d-menu-btn:hover { background: #00E1D9; }
     .a3d-quote-btn {
       background: rgba(37, 211, 102, 0.14); color: #4ade80;
       border: 1px solid rgba(37, 211, 102, 0.4);
       text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
     }
-    .a3d-close { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+    .a3d-close { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
 
     .a3d-watermark {
       position: fixed; top: 50%; left: 50%;
       transform: translate(-50%, -50%);
-      font-size: clamp(90px, 22vw, 220px);
+      font-size: clamp(90px, 24vw, 220px);
       font-weight: 900; color: rgba(255,255,255,0.02);
-      letter-spacing: 18px; pointer-events: none; z-index: 1;
+      letter-spacing: 16px; pointer-events: none; z-index: 1;
     }
 
     .a3d-dots {
-      position: fixed; right: 20px; top: 50%;
+      position: fixed; right: 16px; top: 50%;
       transform: translateY(-50%);
       display: flex; flex-direction: column; gap: 10px; z-index: 25;
     }
     .a3d-dot {
       width: 7px; height: 7px; border-radius: 50%;
-      background: rgba(255,255,255,0.2); border: none; padding: 0; cursor: pointer;
+      background: rgba(255,255,255,0.22); border: none; padding: 0; cursor: pointer;
       transition: all 0.3s ease;
     }
     .a3d-dot.active {
@@ -281,25 +304,26 @@
 
     .a3d-stage {
       position: fixed; inset: 0;
-      perspective: 1100px;
+      perspective: 980px;
       display: flex; align-items: center; justify-content: center;
       cursor: grab; z-index: 5;
     }
     .a3d-stage:active { cursor: grabbing; }
     .a3d-carousel {
-      position: relative; width: 350px; height: 235px;
+      position: relative;
+      width: 340px; height: 225px;
       transform-style: preserve-3d;
     }
     .a3d-card {
       position: absolute; inset: 0;
-      border-radius: 22px; padding: 24px;
+      border-radius: 22px; padding: 22px;
       display: flex; flex-direction: column; justify-content: space-between;
       color: #f8fafc; text-decoration: none;
-      background: rgba(12, 22, 42, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255,255,255,0.16);
-      box-shadow: 0 28px 70px rgba(0,0,0,0.75);
+      background: rgba(12, 22, 42, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.8);
       overflow: hidden;
       transition: border-color 0.3s ease;
       cursor: pointer;
@@ -310,17 +334,17 @@
     }
     .a3d-card.is-active {
       border-color: var(--accent, #00E1D9);
-      box-shadow: 0 30px 80px rgba(0,0,0,0.85), 0 0 26px rgba(0, 225, 217, 0.18);
+      box-shadow: 0 28px 75px rgba(0,0,0,0.88), 0 0 28px rgba(0, 225, 217, 0.2);
     }
     .a3d-card-top { display: flex; justify-content: space-between; align-items: center; }
     .a3d-badge {
       font-size: 9.5px; font-weight: 800; letter-spacing: 1px;
       padding: 4px 10px; border-radius: 999px;
-      background: rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.09);
       border: 1px solid rgba(255,255,255,0.16);
       color: var(--accent, #00E1D9);
     }
-    .a3d-num { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.45); }
+    .a3d-num { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.48); }
     .a3d-card h2 { font-size: 21px; font-weight: 800; margin: 0 0 6px 0; }
     .a3d-card p { font-size: 13px; color: #cbd5e1; margin: 0; line-height: 1.45; }
     .a3d-card-foot {
@@ -334,21 +358,21 @@
     .a3d-open { font-size: 12px; font-weight: 700; color: #f8fafc; display: inline-flex; align-items: center; gap: 5px; }
 
     .a3d-controls-wrap {
-      position: fixed; bottom: 82px; left: 50%;
+      position: fixed; bottom: 72px; left: 50%;
       transform: translateX(-50%); text-align: center; z-index: 25;
     }
-    .a3d-controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 8px; }
+    .a3d-controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 7px; }
     .a3d-ctrl {
       width: 42px; height: 42px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(15, 23, 42, 0.78); color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(15, 23, 42, 0.8); color: #f8fafc;
       font-size: 15px; cursor: pointer; backdrop-filter: blur(10px);
     }
     .a3d-ctrl:hover { border-color: #00E1D9; color: #00E1D9; }
-    .a3d-hint { font-size: 9.5px; letter-spacing: 2.2px; color: #94a3b8; margin: 0; }
+    .a3d-hint { font-size: 9.5px; letter-spacing: 2px; color: #94a3b8; margin: 0; }
 
     .a3d-bottom {
-      position: fixed; bottom: 18px; left: 24px; right: 24px;
+      position: fixed; bottom: 16px; left: 20px; right: 20px;
       display: flex; justify-content: space-between; align-items: center; z-index: 25;
       font-size: 11px; color: #64748b; font-weight: 600;
     }
@@ -369,8 +393,9 @@
 
     @media (max-width: 720px) {
       .a3d-dots, .a3d-welcome-pill, .a3d-quote-btn { display: none; }
-      .a3d-carousel { width: 315px; height: 215px; }
+      .a3d-carousel { width: 88vw; max-width: 345px; height: 220px; }
       .a3d-brand-text small { display: none; }
+      .a3d-controls-wrap { bottom: 64px; }
     }
   `;
   document.head.appendChild(style);
@@ -403,11 +428,12 @@
     <div class="a3d-progress-track"><div id="a3dProgressFill"></div></div>
     <div id="a3dGlow"></div>
     <div class="a3d-watermark">AVR</div>
-    <div class="a3d-toast" id="a3dToast">👋 Welcome to AVR Tech Labs!</div>
 
     <div class="a3d-top">
       <div class="a3d-brand-wrap">
-        <div class="a3d-smiley-orb" id="a3dSmileyBtn" title="Click me!">😊</div>
+        <div class="a3d-mood-orb" id="a3dMoodOrb" title="Click me!">
+          <span class="a3d-mood-face" id="a3dMoodFace">😊</span>
+        </div>
         <div class="a3d-click-bubble" id="a3dClickBubble">click me!</div>
         <div class="a3d-brand-text">
           <strong>AVR TECH LABS</strong>
@@ -417,7 +443,7 @@
       <div class="a3d-welcome-pill">WELCOME TO <b>AVR TECH LABS</b> &nbsp;|&nbsp; <span id="a3dCounter">01 / 06</span></div>
       <div class="a3d-top-actions">
         <a href="https://wa.me/9030025364?text=Hello%20AVR%20Tech%20Labs,%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" class="a3d-quote-btn">Get Quote ↗</a>
-        <button class="a3d-menu-btn" id="a3dFullSiteBtn">Full Site ↗</button>
+        <button class="a3d-menu-btn" id="a3dFullSiteBtn">menu •</button>
         <button class="a3d-close" id="a3dCloseBtn">✕</button>
       </div>
     </div>
@@ -434,7 +460,7 @@
         <button class="a3d-ctrl" id="a3dPause">⏸</button>
         <button class="a3d-ctrl" id="a3dNext">↓</button>
       </div>
-      <p class="a3d-hint">SCROLL • DRAG • ARROW KEYS</p>
+      <p class="a3d-hint">SCROLL OR DRAG TO EXPLORE</p>
     </div>
 
     <div class="a3d-bottom">
@@ -444,20 +470,24 @@
   `;
   document.body.appendChild(overlay);
 
-  // Smiley Orb Click -> Voice Greeting + Toast + Hide Bubble
-  const smileyBtn = document.getElementById('a3dSmileyBtn');
+  // Interactive 3D Mood Orb (No Sound): Smile -> Angry -> Love
+  const moods = [
+    { face: '😊', cls: '', bubble: 'smile!' },
+    { face: '😡', cls: 'mood-angry', bubble: 'angry!' },
+    { face: '😍', cls: 'mood-love', bubble: 'love!' }
+  ];
+  let moodIdx = 0;
+  const moodOrb = document.getElementById('a3dMoodOrb');
+  const moodFace = document.getElementById('a3dMoodFace');
   const clickBubble = document.getElementById('a3dClickBubble');
-  const toastEl = document.getElementById('a3dToast');
-  smileyBtn.addEventListener('click', () => {
-    if (clickBubble) clickBubble.style.display = 'none';
-    toastEl.classList.add('show');
-    setTimeout(() => toastEl.classList.remove('show'), 2800);
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance('Welcome to AVR Tech Labs!');
-      utter.rate = 0.98;
-      utter.pitch = 1.05;
-      window.speechSynthesis.speak(utter);
+
+  moodOrb.addEventListener('click', () => {
+    moodIdx = (moodIdx + 1) % moods.length;
+    const current = moods[moodIdx];
+    moodOrb.className = 'a3d-mood-orb' + (current.cls ? ' ' + current.cls : '');
+    moodFace.textContent = current.face;
+    if (clickBubble) {
+      clickBubble.textContent = current.bubble;
     }
   });
 
@@ -479,11 +509,11 @@
   function resizeParticles() { pCanvas.width = window.innerWidth; pCanvas.height = window.innerHeight; }
   resizeParticles();
   window.addEventListener('resize', resizeParticles);
-  for (let i = 0; i < 42; i++) {
+  for (let i = 0; i < 40; i++) {
     particles.push({
       x: Math.random() * pCanvas.width,
       y: Math.random() * pCanvas.height,
-      r: Math.random() * 1.6 + 0.4,
+      r: Math.random() * 1.5 + 0.4,
       dx: (Math.random() - 0.5) * 0.35,
       dy: (Math.random() - 0.5) * 0.35
     });
@@ -567,13 +597,14 @@
     if (!isPaused && !isDragging) target += 0.0075;
     progress += (target - progress) * 0.085;
     const total = cards.length;
-    const radius = window.innerWidth < 600 ? 175 : 320;
-    const yStep = window.innerWidth < 600 ? 118 : 145;
+    const isMobile = window.innerWidth < 720;
+    const radius = isMobile ? 140 : 310;
+    const yStep = isMobile ? 112 : 142;
 
     const activeIdx = ((Math.round(progress) % total) + total) % total;
     if (activeIdx !== lastIdx) {
       lastIdx = activeIdx;
-      counterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      if (counterEl) counterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
       glowEl.style.background = `radial-gradient(circle, ${items[activeIdx].glow}, transparent 68%)`;
       progressFill.style.width = `${((activeIdx + 1) / total) * 100}%`;
       dots.forEach((d, idx) => d.classList.toggle('active', idx === activeIdx));
@@ -585,16 +616,16 @@
       if (offset > total / 2) offset -= total;
       if (offset < -total / 2) offset += total;
 
-      const angle = offset * 0.72;
-      const x = Math.sin(angle) * radius * 0.72;
+      const angle = offset * 0.65;
+      const x = Math.sin(angle) * radius * (isMobile ? 0.6 : 0.72);
       const z = Math.cos(angle) * radius - radius;
       const y = offset * yStep;
-      const rotY = -angle * (180 / Math.PI) * 0.62;
+      const rotY = -angle * (180 / Math.PI) * 0.55;
       const dist = Math.abs(offset);
 
-      card.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${rotY}deg) scale(${Math.max(0.76, 1.15 - dist * 0.16)})`;
-      card.style.filter = `blur(${Math.max(0, (dist - 0.85) * 1.4)}px)`;
-      card.style.opacity = Math.max(0.35, 1 - dist * 0.22);
+      card.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${rotY}deg) scale(${Math.max(0.78, 1.08 - dist * 0.14)})`;
+      card.style.filter = `blur(${Math.max(0, (dist - 0.95) * 1.1)}px)`;
+      card.style.opacity = Math.max(0.42, 1 - dist * 0.2);
       card.style.zIndex = Math.round(100 - dist * 20);
     });
     animId = requestAnimationFrame(updateSpiral);
@@ -608,7 +639,7 @@
       splash.classList.add('hide');
       open3D();
     };
-    const splashTimer = setTimeout(finishSplash, 2200);
+    const splashTimer = setTimeout(finishSplash, 2000);
     document.getElementById('wsSkipBtn').addEventListener('click', () => {
       clearTimeout(splashTimer);
       finishSplash();
