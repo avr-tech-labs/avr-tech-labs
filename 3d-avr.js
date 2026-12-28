@@ -125,10 +125,10 @@
 
     #a3dGlow {
       position: fixed; top: 50%; left: 50%;
-      width: 650px; height: 650px;
+      width: 680px; height: 680px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 225, 217, 0.16), transparent 68%);
+      background: radial-gradient(circle, rgba(0, 225, 217, 0.18), transparent 68%);
       filter: blur(75px);
       pointer-events: none;
       transition: background 0.6s ease;
@@ -154,25 +154,81 @@
       display: flex; justify-content: space-between; align-items: center;
       z-index: 25;
     }
-    .a3d-brand-wrap { display: flex; align-items: center; gap: 12px; }
-    .a3d-logo-3d {
-      width: 46px; height: 46px; border-radius: 12px;
-      background: conic-gradient(from 0deg, #00E1D9, #1e40af, #38BDF8, #00E1D9);
-      padding: 2px; display: grid; place-items: center;
-      box-shadow: 0 0 22px rgba(0, 225, 217, 0.35);
-      animation: a3dSpin 8s linear infinite;
+
+    /* 3D Glowing Smiley Orb + Click Me Bubble */
+    .a3d-brand-wrap {
+      display: flex; align-items: center; gap: 12px;
+      position: relative;
     }
-    @keyframes a3dSpin {
-      0% { transform: perspective(400px) rotateY(-14deg); }
-      50% { transform: perspective(400px) rotateY(14deg); }
-      100% { transform: perspective(400px) rotateY(-14deg); }
+    .a3d-smiley-orb {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #86efac, #22c55e 45%, #052e16 100%);
+      display: grid; place-items: center;
+      font-size: 23px;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.55), inset 0 2px 6px rgba(255,255,255,0.45);
+      animation: wsPulse 2.4s ease-in-out infinite;
+      border: 1.5px solid rgba(134, 239, 172, 0.65);
+      position: relative;
+      z-index: 2;
+      transition: transform 0.2s ease;
     }
-    .a3d-logo-inner {
-      width: 100%; height: 100%; border-radius: 10px;
-      background: #ffffff; display: grid; place-items: center;
-      overflow: hidden; padding: 3px;
+    .a3d-smiley-orb:active { transform: scale(0.92); }
+    .a3d-click-bubble {
+      position: absolute;
+      top: 56px;
+      left: 0;
+      background: #bef264;
+      color: #052e16;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(190, 242, 100, 0.35);
+      animation: a3dBounce 1.8s ease-in-out infinite;
+      pointer-events: none;
     }
-    .a3d-logo-inner img { width: 100%; height: 100%; object-fit: contain; }
+    .a3d-click-bubble::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 18px;
+      width: 8px;
+      height: 8px;
+      background: #bef264;
+      transform: rotate(45deg);
+    }
+    @keyframes a3dBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    .a3d-toast {
+      position: fixed;
+      top: 86px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(0, 225, 217, 0.55);
+      color: #f8fafc;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 40;
+      white-space: nowrap;
+    }
+    .a3d-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     .a3d-brand-text strong { display: block; font-size: 14px; font-weight: 800; letter-spacing: 0.6px; }
     .a3d-brand-text small { display: block; font-size: 9px; color: #00E1D9; letter-spacing: 1.4px; font-weight: 700; }
 
@@ -225,13 +281,13 @@
 
     .a3d-stage {
       position: fixed; inset: 0;
-      perspective: 1200px;
+      perspective: 1100px;
       display: flex; align-items: center; justify-content: center;
       cursor: grab; z-index: 5;
     }
     .a3d-stage:active { cursor: grabbing; }
     .a3d-carousel {
-      position: relative; width: 335px; height: 230px;
+      position: relative; width: 350px; height: 235px;
       transform-style: preserve-3d;
     }
     .a3d-card {
@@ -239,34 +295,37 @@
       border-radius: 22px; padding: 24px;
       display: flex; flex-direction: column; justify-content: space-between;
       color: #f8fafc; text-decoration: none;
-      background: rgba(10, 18, 36, 0.86);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(12, 22, 42, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.16);
       box-shadow: 0 28px 70px rgba(0,0,0,0.75);
       overflow: hidden;
       transition: border-color 0.3s ease;
       cursor: pointer;
     }
     .a3d-card::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px;
       background: var(--accent, #00E1D9);
     }
-    .a3d-card.is-active { border-color: var(--accent, #00E1D9); }
+    .a3d-card.is-active {
+      border-color: var(--accent, #00E1D9);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.85), 0 0 26px rgba(0, 225, 217, 0.18);
+    }
     .a3d-card-top { display: flex; justify-content: space-between; align-items: center; }
     .a3d-badge {
       font-size: 9.5px; font-weight: 800; letter-spacing: 1px;
       padding: 4px 10px; border-radius: 999px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
       color: var(--accent, #00E1D9);
     }
-    .a3d-num { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.35); }
-    .a3d-card h2 { font-size: 20px; font-weight: 800; margin: 0 0 6px 0; }
-    .a3d-card p { font-size: 12.5px; color: #94a3b8; margin: 0; line-height: 1.45; }
+    .a3d-num { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.45); }
+    .a3d-card h2 { font-size: 21px; font-weight: 800; margin: 0 0 6px 0; }
+    .a3d-card p { font-size: 13px; color: #cbd5e1; margin: 0; line-height: 1.45; }
     .a3d-card-foot {
       display: flex; justify-content: space-between; align-items: center;
-      padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);
     }
     .a3d-metric {
       font-family: 'JetBrains Mono', monospace;
@@ -281,12 +340,12 @@
     .a3d-controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 8px; }
     .a3d-ctrl {
       width: 42px; height: 42px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(15, 23, 42, 0.72); color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(15, 23, 42, 0.78); color: #f8fafc;
       font-size: 15px; cursor: pointer; backdrop-filter: blur(10px);
     }
     .a3d-ctrl:hover { border-color: #00E1D9; color: #00E1D9; }
-    .a3d-hint { font-size: 9.5px; letter-spacing: 2.2px; color: #64748b; margin: 0; }
+    .a3d-hint { font-size: 9.5px; letter-spacing: 2.2px; color: #94a3b8; margin: 0; }
 
     .a3d-bottom {
       position: fixed; bottom: 18px; left: 24px; right: 24px;
@@ -310,7 +369,8 @@
 
     @media (max-width: 720px) {
       .a3d-dots, .a3d-welcome-pill, .a3d-quote-btn { display: none; }
-      .a3d-carousel { width: 288px; height: 215px; }
+      .a3d-carousel { width: 315px; height: 215px; }
+      .a3d-brand-text small { display: none; }
     }
   `;
   document.head.appendChild(style);
@@ -343,14 +403,12 @@
     <div class="a3d-progress-track"><div id="a3dProgressFill"></div></div>
     <div id="a3dGlow"></div>
     <div class="a3d-watermark">AVR</div>
+    <div class="a3d-toast" id="a3dToast">👋 Welcome to AVR Tech Labs!</div>
 
     <div class="a3d-top">
       <div class="a3d-brand-wrap">
-        <div class="a3d-logo-3d">
-          <div class="a3d-logo-inner">
-            <img src="avr-logo.png" alt="AVR Tech Labs" />
-          </div>
-        </div>
+        <div class="a3d-smiley-orb" id="a3dSmileyBtn" title="Click me!">😊</div>
+        <div class="a3d-click-bubble" id="a3dClickBubble">click me!</div>
         <div class="a3d-brand-text">
           <strong>AVR TECH LABS</strong>
           <small>DIGITAL ENGINEERING</small>
@@ -385,6 +443,23 @@
     </div>
   `;
   document.body.appendChild(overlay);
+
+  // Smiley Orb Click -> Voice Greeting + Toast + Hide Bubble
+  const smileyBtn = document.getElementById('a3dSmileyBtn');
+  const clickBubble = document.getElementById('a3dClickBubble');
+  const toastEl = document.getElementById('a3dToast');
+  smileyBtn.addEventListener('click', () => {
+    if (clickBubble) clickBubble.style.display = 'none';
+    toastEl.classList.add('show');
+    setTimeout(() => toastEl.classList.remove('show'), 2800);
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance('Welcome to AVR Tech Labs!');
+      utter.rate = 0.98;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+  });
 
   // Add subtle 3D pill in 2D Navbar
   const navActions = document.querySelector('.nav-actions');
@@ -463,7 +538,6 @@
       </div>
     `;
 
-    // Click anywhere on ANY card to open directly (ignores drags)
     el.addEventListener('click', (e) => {
       if (moved) {
         e.preventDefault();
@@ -490,11 +564,11 @@
 
   function updateSpiral() {
     drawParticles();
-    if (!isPaused && !isDragging) target += 0.0028;
+    if (!isPaused && !isDragging) target += 0.0075;
     progress += (target - progress) * 0.085;
     const total = cards.length;
-    const radius = window.innerWidth < 600 ? 225 : 345;
-    const yStep = 148;
+    const radius = window.innerWidth < 600 ? 175 : 320;
+    const yStep = window.innerWidth < 600 ? 118 : 145;
 
     const activeIdx = ((Math.round(progress) % total) + total) % total;
     if (activeIdx !== lastIdx) {
@@ -518,9 +592,9 @@
       const rotY = -angle * (180 / Math.PI) * 0.62;
       const dist = Math.abs(offset);
 
-      card.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${rotY}deg) scale(${Math.max(0.58, 1.07 - dist * 0.22)})`;
-      card.style.filter = `blur(${Math.max(0, (dist - 0.35) * 3.5)}px)`;
-      card.style.opacity = Math.max(0.14, 1 - dist * 0.34);
+      card.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${rotY}deg) scale(${Math.max(0.76, 1.15 - dist * 0.16)})`;
+      card.style.filter = `blur(${Math.max(0, (dist - 0.85) * 1.4)}px)`;
+      card.style.opacity = Math.max(0.35, 1 - dist * 0.22);
       card.style.zIndex = Math.round(100 - dist * 20);
     });
     animId = requestAnimationFrame(updateSpiral);
@@ -529,7 +603,6 @@
   function open3D() { overlay.classList.add('open'); if (!animId) updateSpiral(); }
   function close3D() { overlay.classList.remove('open'); if (animId) { cancelAnimationFrame(animId); animId = null; } }
 
-  // Splash Screen Transition -> 3D Spiral
   if (splash) {
     const finishSplash = () => {
       splash.classList.add('hide');
