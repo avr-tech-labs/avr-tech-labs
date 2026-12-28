@@ -121,8 +121,8 @@
       content: "";
       position: fixed; inset: 0;
       background-image:
-        linear-gradient(rgba(255,255,255,0.032) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.032) 1px, transparent 1px);
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
       background-size: 56px 56px;
       mask-image: radial-gradient(circle at center, black 45%, transparent 92%);
       -webkit-mask-image: radial-gradient(circle at center, black 45%, transparent 92%);
@@ -138,13 +138,13 @@
       z-index: 200;
     }
 
-    /* Live Realistic Moving 3D Mood Orb (6 Moods, No Sound) */
+    /* Live Moving 3D Mood Orb (6 Moods, No Sound) */
     .a3d-brand-wrap {
       display: flex; align-items: center; gap: 10px;
       position: relative;
     }
     .a3d-mood-orb {
-      width: 54px; height: 54px;
+      width: 52px; height: 52px;
       border-radius: 50%;
       display: grid; place-items: center;
       cursor: pointer;
@@ -153,7 +153,7 @@
       overflow: hidden;
       background: radial-gradient(circle at 32% 26%, #dcfce7 0%, #22c55e 42%, #052e16 95%);
       box-shadow:
-        0 10px 28px rgba(34, 197, 94, 0.5),
+        0 10px 26px rgba(34, 197, 94, 0.5),
         inset 0 4px 10px rgba(255,255,255,0.72),
         inset 0 -8px 14px rgba(0,0,0,0.55);
       animation: orbFloat 3.4s ease-in-out infinite;
@@ -192,31 +192,31 @@
 
     .a3d-mood-orb.mood-0 {
       background: radial-gradient(circle at 32% 26%, #dcfce7 0%, #22c55e 42%, #052e16 95%);
-      box-shadow: 0 10px 28px rgba(34, 197, 94, 0.55), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
+      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.55), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
     }
     .a3d-mood-orb.mood-1 {
       background: radial-gradient(circle at 32% 26%, #fee2e2 0%, #ef4444 45%, #450a0a 95%);
-      box-shadow: 0 10px 30px rgba(239, 68, 68, 0.65), inset 0 4px 10px rgba(255,255,255,0.6), inset 0 -8px 14px rgba(0,0,0,0.55);
+      box-shadow: 0 10px 28px rgba(239, 68, 68, 0.65), inset 0 4px 10px rgba(255,255,255,0.6), inset 0 -8px 14px rgba(0,0,0,0.55);
     }
     .a3d-mood-orb.mood-2 {
       background: radial-gradient(circle at 32% 26%, #fce7f3 0%, #ec4899 45%, #500724 95%);
-      box-shadow: 0 10px 30px rgba(236, 72, 153, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.5);
     }
     .a3d-mood-orb.mood-3 {
       background: radial-gradient(circle at 32% 26%, #cffafe 0%, #06b6d4 45%, #083344 95%);
-      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
+      box-shadow: 0 10px 28px rgba(6, 182, 212, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
     }
     .a3d-mood-orb.mood-4 {
       background: radial-gradient(circle at 32% 26%, #fef3c7 0%, #f59e0b 45%, #451a03 95%);
-      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.6), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.6), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
     }
     .a3d-mood-orb.mood-5 {
       background: radial-gradient(circle at 32% 26%, #ede9fe 0%, #8b5cf6 45%, #2e1065 95%);
-      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
+      box-shadow: 0 10px 28px rgba(139, 92, 246, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
     }
 
     .a3d-mood-svg {
-      width: 34px; height: 34px;
+      width: 32px; height: 32px;
       pointer-events: none;
       filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35));
       animation: faceLook 4.2s ease-in-out infinite;
@@ -230,11 +230,11 @@
 
     .a3d-click-bubble {
       position: absolute;
-      top: 62px;
+      top: 58px;
       left: 0;
       background: #bef264;
       color: #052e16;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
@@ -271,27 +271,24 @@
       background: #f5f2e9;
       color: #111111;
       border: none;
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
     .a3d-close {
       background: rgba(255,255,255,0.08);
       color: #f8fafc;
       border: 1px solid rgba(255,255,255,0.16);
-      width: 36px; height: 36px;
+      width: 34px; height: 34px;
       border-radius: 50%;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
       display: grid; place-items: center;
     }
 
-    /* Clean Non-Slicing Spiral Stage */
+    /* Helical Spiral Stage - 6 to 7 Cards Visible Simultaneously */
     .a3d-stage {
       position: fixed; inset: 0;
       display: flex; align-items: center; justify-content: center;
@@ -301,18 +298,17 @@
     .a3d-stage:active { cursor: grabbing; }
     .a3d-carousel {
       position: relative;
-      width: 325px; height: 205px;
-      transform: translateY(-10px);
+      width: 265px; height: 158px;
     }
     .a3d-card {
       position: absolute; inset: 0;
-      border-radius: 18px;
-      padding: 20px 22px;
+      border-radius: 15px;
+      padding: 15px 17px;
       display: flex; flex-direction: column; justify-content: space-between;
       color: #f8fafc; text-decoration: none;
       background: #141517;
-      border: 1px solid rgba(255,255,255,0.14);
-      box-shadow: 0 22px 50px rgba(0,0,0,0.88);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 18px 42px rgba(0,0,0,0.88);
       overflow: hidden;
       cursor: pointer;
       will-change: transform, opacity;
@@ -321,67 +317,64 @@
     .a3d-card::before {
       content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2.5px;
       background: var(--accent, #00E1D9);
-      opacity: 0.9;
     }
     .a3d-card.is-active {
-      background: #181a1f;
-      border-color: rgba(255,255,255,0.3);
-      box-shadow: 0 28px 70px rgba(0,0,0,0.95);
+      background: #191b20;
+      border-color: rgba(255,255,255,0.34);
+      box-shadow: 0 26px 65px rgba(0,0,0,0.95);
     }
     .a3d-card-top { display: flex; justify-content: space-between; align-items: center; }
     .a3d-badge {
-      font-size: 9px; font-weight: 800; letter-spacing: 0.9px;
-      padding: 3px 9px; border-radius: 999px;
+      font-size: 8px; font-weight: 800; letter-spacing: 0.8px;
+      padding: 2px 8px; border-radius: 999px;
       background: rgba(255,255,255,0.08);
       color: var(--accent, #00E1D9);
     }
-    .a3d-num { font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,0.38); }
-    .a3d-card h2 { font-size: 20px; font-weight: 800; margin: 0 0 6px 0; letter-spacing: -0.2px; }
-    .a3d-card p { font-size: 12.5px; color: #a1a1aa; margin: 0; line-height: 1.45; }
+    .a3d-num { font-size: 9.5px; font-weight: 700; color: rgba(255,255,255,0.4); }
+    .a3d-card h2 { font-size: 16.5px; font-weight: 800; margin: 0 0 4px 0; letter-spacing: -0.2px; }
+    .a3d-card p { font-size: 11px; color: #a1a1aa; margin: 0; line-height: 1.38; }
     .a3d-card-foot {
       display: flex; justify-content: space-between; align-items: center;
-      padding-top: 9px; border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 7px; border-top: 1px solid rgba(255,255,255,0.08);
     }
     .a3d-metric {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px; color: var(--accent, #00E1D9); font-weight: 700;
+      font-size: 9.5px; color: var(--accent, #00E1D9); font-weight: 700;
     }
-    .a3d-open { font-size: 11.5px; font-weight: 700; color: #f8fafc; }
+    .a3d-open { font-size: 10.5px; font-weight: 700; color: #f8fafc; }
 
-    /* Bottom Controls (Clean Minimal White SVG Glass Buttons) */
+    /* Bottom Controls (Clean White SVG Glass Buttons) */
     .a3d-controls-wrap {
-      position: fixed; bottom: 74px; left: 50%;
+      position: fixed; bottom: 72px; left: 50%;
       transform: translateX(-50%); text-align: center; z-index: 200;
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 20px;
-      background: rgba(6, 6, 6, 0.55);
+      background: rgba(6, 6, 6, 0.62);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
-    .a3d-controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 7px; }
+    .a3d-controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 6px; }
     .a3d-ctrl {
-      width: 38px; height: 38px; border-radius: 50%;
+      width: 36px; height: 36px; border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.06); color: #f8fafc;
+      background: rgba(255,255,255,0.08); color: #f8fafc;
       cursor: pointer;
       display: grid; place-items: center;
-      transition: background 0.2s ease, border-color 0.2s ease;
     }
-    .a3d-ctrl:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.4); }
-    .a3d-ctrl svg { width: 15px; height: 15px; stroke: #f8fafc; fill: none; }
-    .a3d-hint { font-size: 9px; letter-spacing: 2px; color: rgba(255,255,255,0.62); margin: 0; white-space: nowrap; }
+    .a3d-ctrl svg { width: 14px; height: 14px; stroke: #f8fafc; fill: none; }
+    .a3d-hint { font-size: 8.5px; letter-spacing: 2px; color: rgba(255,255,255,0.68); margin: 0; white-space: nowrap; }
 
     .a3d-bottom {
-      position: fixed; bottom: 18px; left: 18px; right: 18px;
+      position: fixed; bottom: 16px; left: 18px; right: 18px;
       display: flex; justify-content: space-between; align-items: center; z-index: 200;
     }
     .a3d-bio { display: flex; align-items: center; gap: 10px; }
     .a3d-bio img {
-      width: 36px; height: 36px; border-radius: 50%;
+      width: 34px; height: 34px; border-radius: 50%;
       object-fit: contain; background: #fff; padding: 3px;
     }
-    .a3d-bio small { display: block; font-size: 8.5px; color: #71717a; letter-spacing: 1px; font-weight: 700; }
-    .a3d-bio strong { display: block; font-size: 12px; color: #f4f4f5; }
+    .a3d-bio small { display: block; font-size: 8px; color: #71717a; letter-spacing: 1px; font-weight: 700; }
+    .a3d-bio strong { display: block; font-size: 11.5px; color: #f4f4f5; }
     .a3d-credit { font-size: 10px; color: #52525b; font-weight: 600; }
 
     .nav-3d-pill {
@@ -397,7 +390,7 @@
 
     @media (max-width: 720px) {
       .a3d-top-center, .a3d-credit { display: none; }
-      .a3d-carousel { width: 82vw; max-width: 315px; height: 190px; }
+      .a3d-carousel { width: 255px; height: 152px; }
     }
   `;
   document.head.appendChild(style);
@@ -476,36 +469,12 @@
 
   // 6 Realistic Moving SVG Faces (No Sound)
   const moods = [
-    {
-      name: 'smile',
-      bubbleBg: '#bef264', bubbleColor: '#052e16',
-      svg: `<circle cx="22" cy="26" r="4.5" fill="#052e16"/><circle cx="42" cy="26" r="4.5" fill="#052e16"/><path d="M16 38 Q32 54 48 38" stroke="#052e16" stroke-width="5.5" stroke-linecap="round" fill="none"/>`
-    },
-    {
-      name: 'angry',
-      bubbleBg: '#fca5a5', bubbleColor: '#450a0a',
-      svg: `<path d="M14 20 L28 26" stroke="#450a0a" stroke-width="5" stroke-linecap="round"/><path d="M50 20 L36 26" stroke="#450a0a" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="30" r="3.8" fill="#450a0a"/><circle cx="42" cy="30" r="3.8" fill="#450a0a"/><path d="M18 47 Q32 37 46 47" stroke="#450a0a" stroke-width="5" stroke-linecap="round" fill="none"/>`
-    },
-    {
-      name: 'love',
-      bubbleBg: '#fbcfe8', bubbleColor: '#500724',
-      svg: `<path d="M22 31 C22 25 14 21 14 16 C14 12 18 11 22 15 C26 11 30 12 30 16 C30 21 22 25 22 31 Z" fill="#881337"/><path d="M42 31 C42 25 34 21 34 16 C34 12 38 11 42 15 C46 11 50 12 50 16 C50 21 42 25 42 31 Z" fill="#881337"/><path d="M18 40 Q32 52 46 40" stroke="#500724" stroke-width="5" stroke-linecap="round" fill="none"/>`
-    },
-    {
-      name: 'cool',
-      bubbleBg: '#a5f3fc', bubbleColor: '#083344',
-      svg: `<rect x="11" y="21" width="18" height="12" rx="4" fill="#083344"/><rect x="35" y="21" width="18" height="12" rx="4" fill="#083344"/><line x1="29" y1="26" x2="35" y2="26" stroke="#083344" stroke-width="4"/><path d="M20 44 Q32 50 44 42" stroke="#083344" stroke-width="4.5" stroke-linecap="round" fill="none"/>`
-    },
-    {
-      name: 'wink',
-      bubbleBg: '#fde68a', bubbleColor: '#451a03',
-      svg: `<circle cx="22" cy="26" r="4.5" fill="#451a03"/><path d="M36 27 Q42 20 48 27" stroke="#451a03" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M18 40 Q32 52 46 40" stroke="#451a03" stroke-width="5" stroke-linecap="round" fill="none"/>`
-    },
-    {
-      name: 'shock',
-      bubbleBg: '#ddd6fe', bubbleColor: '#2e1065',
-      svg: `<circle cx="22" cy="25" r="5.5" fill="#2e1065"/><circle cx="42" cy="25" r="5.5" fill="#2e1065"/><ellipse cx="32" cy="44" rx="7" ry="9" fill="#2e1065"/>`
-    }
+    { name: 'smile', bubbleBg: '#bef264', bubbleColor: '#052e16', svg: `<circle cx="22" cy="26" r="4.5" fill="#052e16"/><circle cx="42" cy="26" r="4.5" fill="#052e16"/><path d="M16 38 Q32 54 48 38" stroke="#052e16" stroke-width="5.5" stroke-linecap="round" fill="none"/>` },
+    { name: 'angry', bubbleBg: '#fca5a5', bubbleColor: '#450a0a', svg: `<path d="M14 20 L28 26" stroke="#450a0a" stroke-width="5" stroke-linecap="round"/><path d="M50 20 L36 26" stroke="#450a0a" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="30" r="3.8" fill="#450a0a"/><circle cx="42" cy="30" r="3.8" fill="#450a0a"/><path d="M18 47 Q32 37 46 47" stroke="#450a0a" stroke-width="5" stroke-linecap="round" fill="none"/>` },
+    { name: 'love', bubbleBg: '#fbcfe8', bubbleColor: '#500724', svg: `<path d="M22 31 C22 25 14 21 14 16 C14 12 18 11 22 15 C26 11 30 12 30 16 C30 21 22 25 22 31 Z" fill="#881337"/><path d="M42 31 C42 25 34 21 34 16 C34 12 38 11 42 15 C46 11 50 12 50 16 C50 21 42 25 42 31 Z" fill="#881337"/><path d="M18 40 Q32 52 46 40" stroke="#500724" stroke-width="5" stroke-linecap="round" fill="none"/>` },
+    { name: 'cool', bubbleBg: '#a5f3fc', bubbleColor: '#083344', svg: `<rect x="11" y="21" width="18" height="12" rx="4" fill="#083344"/><rect x="35" y="21" width="18" height="12" rx="4" fill="#083344"/><line x1="29" y1="26" x2="35" y2="26" stroke="#083344" stroke-width="4"/><path d="M20 44 Q32 50 44 42" stroke="#083344" stroke-width="4.5" stroke-linecap="round" fill="none"/>` },
+    { name: 'wink', bubbleBg: '#fde68a', bubbleColor: '#451a03', svg: `<circle cx="22" cy="26" r="4.5" fill="#451a03"/><path d="M36 27 Q42 20 48 27" stroke="#451a03" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M18 40 Q32 52 46 40" stroke="#451a03" stroke-width="5" stroke-linecap="round" fill="none"/>` },
+    { name: 'shock', bubbleBg: '#ddd6fe', bubbleColor: '#2e1065', svg: `<circle cx="22" cy="25" r="5.5" fill="#2e1065"/><circle cx="42" cy="25" r="5.5" fill="#2e1065"/><ellipse cx="32" cy="44" rx="7" ry="9" fill="#2e1065"/>` }
   ];
 
   let moodIdx = 0;
@@ -522,7 +491,6 @@
     clickBubble.textContent = idx === 0 ? 'click me!' : m.name + '!';
   }
   applyMood(0);
-
   moodOrb.addEventListener('click', () => {
     moodIdx = (moodIdx + 1) % moods.length;
     applyMood(moodIdx);
@@ -539,13 +507,15 @@
     navActions.prepend(nav3dBtn);
   }
 
+  // 7 Items so the full helical spiral looks rich & populated
   const items = [
-    { badge: "WEB ENGINEERING", title: "Full-Stack Web Apps", desc: "React.js SPAs, Node.js REST APIs & MongoDB architectures.", metric: "2–3 Weeks", accent: "#00E1D9", link: "services.html#web" },
-    { badge: "MOBILE APPS", title: "Cross-Platform Mobile", desc: "Android & iOS apps built with React Native & Expo CLI.", metric: "60 FPS", accent: "#38BDF8", link: "services.html#mobile" },
-    { badge: "INSTITUTIONAL ERP", title: "School & ERP Portals", desc: "Attendance, fee ledgers, report cards & WhatsApp alerts.", metric: "RBAC Ready", accent: "#A855F7", link: "services.html#erp" },
-    { badge: "UI/UX DESIGN", title: "UI/UX Re-Engineering", desc: "Dual dark/light themes & high-conversion interfaces.", metric: "1–2 Weeks", accent: "#10B981", link: "services.html#uiux" },
-    { badge: "INTERACTIVE", title: "AI Stack Advisor", desc: "Recommended engineering stacks & deployment blueprints.", metric: "Live Tool", accent: "#F59E0B", link: "index.html#advisor" },
-    { badge: "ESTIMATOR", title: "Cost Estimator", desc: "Instant ballpark timeline & budget quote for your build.", metric: "Instant Quote", accent: "#F43F5E", link: "index.html#estimator" }
+    { badge: "WEB APPS", title: "Full-Stack Web Apps", desc: "React.js, Node.js APIs & MongoDB cloud portals.", metric: "2–3 Weeks", accent: "#00E1D9", link: "services.html#web" },
+    { badge: "MOBILE APPS", title: "React Native Mobile", desc: "Android & iOS apps built with Expo CLI.", metric: "60 FPS", accent: "#38BDF8", link: "services.html#mobile" },
+    { badge: "SCHOOL ERP", title: "Sri Bharathi ERP", desc: "Attendance, fees, report cards & WhatsApp alerts.", metric: "Live Portal", accent: "#A855F7", link: "https://sri-bharathi-em-school.netlify.app/" },
+    { badge: "CAREER HUB", title: "PSO Career Hub", desc: "Roadmaps, calculators & Firebase live updates.", metric: "Live Portal", accent: "#10B981", link: "https://avr-tech-labs.github.io/PSO-ORG/" },
+    { badge: "FINTECH", title: "FinCalc Hub", desc: "Zero-latency financial planning calculators.", metric: "Live Tool", accent: "#F59E0B", link: "https://avr-tech-labs.github.io/fincalc-hub/" },
+    { badge: "UI/UX DESIGN", title: "UI/UX Re-Engineering", desc: "Dual themes & high-conversion interfaces.", metric: "1–2 Weeks", accent: "#EC4899", link: "services.html#uiux" },
+    { badge: "ESTIMATOR", title: "Cost Estimator", desc: "Instant timeline & budget quote calculator.", metric: "Instant Quote", accent: "#F43F5E", link: "index.html#estimator" }
   ];
 
   const carousel = document.getElementById('a3dCarousel');
@@ -556,6 +526,7 @@
     const el = document.createElement('a');
     el.className = 'a3d-card';
     el.href = item.link;
+    if (item.link.startsWith('http')) { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
     el.style.setProperty('--accent', item.accent);
     el.innerHTML = `
       <div class="a3d-card-top">
@@ -568,19 +539,19 @@
       </div>
       <div class="a3d-card-foot">
         <span class="a3d-metric">${item.metric}</span>
-        <span class="a3d-open">Inspect ↗</span>
+        <span class="a3d-open">Open ↗</span>
       </div>
     `;
     el.addEventListener('click', (e) => {
       if (moved) { e.preventDefault(); return; }
-      close3D();
+      if (!item.link.startsWith('http')) close3D();
     });
     carousel.appendChild(el);
     return el;
   });
 
   function updateSpiral() {
-    if (!isPaused && !isDragging) target += 0.0045;
+    if (!isPaused && !isDragging) target += 0.0055;
     progress += (target - progress) * 0.09;
     const total = cards.length;
     const isMobile = window.innerWidth < 720;
@@ -597,19 +568,26 @@
       if (offset < -total / 2) offset += total;
 
       const dist = Math.abs(offset);
-      const angle = offset * 0.85;
-      const x = Math.sin(angle) * (isMobile ? 92 : 225);
-      const y = offset * (isMobile ? 158 : 165);
-      const rotY = -Math.sin(angle) * (isMobile ? 22 : 28);
-      const rotZ = offset * (isMobile ? 3.2 : 2.5);
-      const scale = Math.max(0.56, 1.06 - dist * 0.24);
+      // True helical spiral geometry: 6 to 7 cards wrap around smoothly!
+      const theta = offset * (isMobile ? 0.92 : 0.85);
+      const radiusX = isMobile ? 115 : 270;
+      const x = Math.sin(theta) * radiusX;
+      const depth = Math.cos(theta); // 1 = front center, -1 = far back
+      const y = offset * (isMobile ? 96 : 118);
 
-      card.style.transform = `perspective(950px) translate3d(${x}px, ${y}px, 0px) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
-      // Keeps top-left orb & bottom controls clean without noisy overlapping text
-      card.style.opacity = dist > 1.35 ? 0 : Math.max(0, 1 - dist * 0.42);
-      card.style.zIndex = Math.round(100 - dist * 20);
-      card.style.filter = dist > 0.5 ? `blur(${Math.min(2.8, (dist - 0.5) * 2)}px)` : 'none';
-      card.style.pointerEvents = dist > 1.2 ? 'none' : 'auto';
+      const scale = isMobile
+        ? 0.56 + (depth + 1) * 0.25   // range ~0.56 (back) to ~1.06 (front)
+        : 0.58 + (depth + 1) * 0.26;
+
+      const rotY = -Math.sin(theta) * (isMobile ? 34 : 38);
+      const rotZ = offset * (isMobile ? 3.2 : 2.2);
+
+      card.style.transform = `perspective(900px) translate3d(${x}px, ${y}px, 0px) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
+      // Keep ALL 6–7 cards visible around the spiral with depth fading
+      card.style.opacity = Math.max(0.26, 0.34 + (depth + 1) * 0.36);
+      card.style.zIndex = Math.round(50 + depth * 45);
+      card.style.filter = depth < 0.35 ? `blur(${Math.min(2.2, (0.35 - depth) * 2.2)}px)` : 'none';
+      card.style.pointerEvents = dist > 2.8 ? 'none' : 'auto';
     });
     animId = requestAnimationFrame(updateSpiral);
   }
@@ -633,7 +611,7 @@
   window.addEventListener('pointermove', (e) => {
     if (!isDragging) return;
     if (Math.abs(startY - e.clientY) > 6) moved = true;
-    target += (startY - e.clientY) * 0.0055;
+    target += (startY - e.clientY) * 0.006;
     startY = e.clientY;
   });
   window.addEventListener('pointerup', () => {
