@@ -94,7 +94,7 @@
     #avr3dOverlay {
       position: fixed;
       inset: 0;
-      background: #060606;
+      background: #050507;
       color: #f8fafc;
       z-index: 10000;
       display: none;
@@ -106,28 +106,47 @@
     #avr3dOverlay.open { display: block; animation: a3dFade 0.3s ease; }
     @keyframes a3dFade { from { opacity: 0; } to { opacity: 1; } }
 
-    #a3dGlow {
-      position: fixed; top: 50%; left: 50%;
-      width: 520px; height: 520px;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.06), transparent 68%);
-      filter: blur(80px);
+    /* New Live Starfield / Particle Canvas Background */
+    #a3dBgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
       pointer-events: none;
       z-index: 0;
+      opacity: 0.65;
     }
 
+    /* Moving Ambient Aurora Spotlight */
+    #a3dGlow {
+      position: fixed; top: 50%; left: 50%;
+      width: 540px; height: 540px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 225, 217, 0.14), rgba(56, 189, 248, 0.04) 45%, transparent 72%);
+      filter: blur(85px);
+      pointer-events: none;
+      z-index: 1;
+      animation: auroraDrift 11s ease-in-out infinite alternate;
+    }
+    @keyframes auroraDrift {
+      0% { transform: translate(-54%, -52%) scale(0.95); }
+      50% { transform: translate(-46%, -48%) scale(1.08); }
+      100% { transform: translate(-50%, -54%) scale(1); }
+    }
+
+    /* Subtle Dark Grid */
     #avr3dOverlay::before {
       content: "";
       position: fixed; inset: 0;
       background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+        linear-gradient(rgba(255,255,255,0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.032) 1px, transparent 1px);
       background-size: 56px 56px;
-      mask-image: radial-gradient(circle at center, black 45%, transparent 92%);
-      -webkit-mask-image: radial-gradient(circle at center, black 45%, transparent 92%);
+      mask-image: radial-gradient(circle at center, black 42%, transparent 92%);
+      -webkit-mask-image: radial-gradient(circle at center, black 42%, transparent 92%);
       pointer-events: none;
-      z-index: 1;
+      z-index: 2;
     }
 
     /* Top Header */
@@ -288,7 +307,7 @@
       display: grid; place-items: center;
     }
 
-    /* Helical Spiral Stage - 6 to 7 Cards Visible Simultaneously */
+    /* Helical Spiral Stage */
     .a3d-stage {
       position: fixed; inset: 0;
       display: flex; align-items: center; justify-content: center;
@@ -298,7 +317,7 @@
     .a3d-stage:active { cursor: grabbing; }
     .a3d-carousel {
       position: relative;
-      width: 265px; height: 158px;
+      width: 260px; height: 156px;
     }
     .a3d-card {
       position: absolute; inset: 0;
@@ -306,7 +325,7 @@
       padding: 15px 17px;
       display: flex; flex-direction: column; justify-content: space-between;
       color: #f8fafc; text-decoration: none;
-      background: #141517;
+      background: linear-gradient(155deg, rgba(26, 29, 36, 0.96), rgba(16, 17, 21, 0.96));
       border: 1px solid rgba(255,255,255,0.16);
       box-shadow: 0 18px 42px rgba(0,0,0,0.88);
       overflow: hidden;
@@ -319,7 +338,7 @@
       background: var(--accent, #00E1D9);
     }
     .a3d-card.is-active {
-      background: #191b20;
+      background: linear-gradient(155deg, rgba(31, 35, 44, 0.98), rgba(19, 21, 26, 0.98));
       border-color: rgba(255,255,255,0.34);
       box-shadow: 0 26px 65px rgba(0,0,0,0.95);
     }
@@ -390,7 +409,7 @@
 
     @media (max-width: 720px) {
       .a3d-top-center, .a3d-credit { display: none; }
-      .a3d-carousel { width: 255px; height: 152px; }
+      .a3d-carousel { width: 250px; height: 150px; }
     }
   `;
   document.head.appendChild(style);
@@ -421,6 +440,7 @@
   const overlay = document.createElement('div');
   overlay.id = 'avr3dOverlay';
   overlay.innerHTML = `
+    <canvas id="a3dBgCanvas"></canvas>
     <div id="a3dGlow"></div>
 
     <div class="a3d-top">
@@ -467,6 +487,49 @@
   `;
   document.body.appendChild(overlay);
 
+  // Live Ambient Starfield Background Canvas
+  const bgCanvas = document.getElementById('a3dBgCanvas');
+  const bgCtx = bgCanvas.getContext('2d');
+  let bgParticles = [];
+
+  function resizeBg() {
+    bgCanvas.width = window.innerWidth;
+    bgCanvas.height = window.innerHeight;
+  }
+  resizeBg();
+  window.addEventListener('resize', resizeBg);
+
+  const particleCount = window.innerWidth < 720 ? 34 : 58;
+  for (let i = 0; i < particleCount; i++) {
+    bgParticles.push({
+      x: Math.random() * bgCanvas.width,
+      y: Math.random() * bgCanvas.height,
+      r: Math.random() * 1.6 + 0.5,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: (Math.random() - 0.5) * 0.28,
+      alpha: Math.random() * 0.55 + 0.2,
+      color: i % 3 === 0 ? 'rgba(0, 225, 217,' : 'rgba(255, 255, 255,'
+    });
+  }
+
+  function renderBg() {
+    bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+    for (let i = 0; i < bgParticles.length; i++) {
+      const p = bgParticles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0) p.x = bgCanvas.width;
+      if (p.x > bgCanvas.width) p.x = 0;
+      if (p.y < 0) p.y = bgCanvas.height;
+      if (p.y > bgCanvas.height) p.y = 0;
+
+      bgCtx.beginPath();
+      bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      bgCtx.fillStyle = `${p.color} ${p.alpha})`;
+      bgCtx.fill();
+    }
+  }
+
   // 6 Realistic Moving SVG Faces (No Sound)
   const moods = [
     { name: 'smile', bubbleBg: '#bef264', bubbleColor: '#052e16', svg: `<circle cx="22" cy="26" r="4.5" fill="#052e16"/><circle cx="42" cy="26" r="4.5" fill="#052e16"/><path d="M16 38 Q32 54 48 38" stroke="#052e16" stroke-width="5.5" stroke-linecap="round" fill="none"/>` },
@@ -507,7 +570,7 @@
     navActions.prepend(nav3dBtn);
   }
 
-  // 7 Items so the full helical spiral looks rich & populated
+  // 7 Items for the full helical spiral
   const items = [
     { badge: "WEB APPS", title: "Full-Stack Web Apps", desc: "React.js, Node.js APIs & MongoDB cloud portals.", metric: "2–3 Weeks", accent: "#00E1D9", link: "services.html#web" },
     { badge: "MOBILE APPS", title: "React Native Mobile", desc: "Android & iOS apps built with Expo CLI.", metric: "60 FPS", accent: "#38BDF8", link: "services.html#mobile" },
@@ -551,6 +614,7 @@
   });
 
   function updateSpiral() {
+    renderBg();
     if (!isPaused && !isDragging) target += 0.0055;
     progress += (target - progress) * 0.09;
     const total = cards.length;
@@ -568,23 +632,21 @@
       if (offset < -total / 2) offset += total;
 
       const dist = Math.abs(offset);
-      // True helical spiral geometry: 6 to 7 cards wrap around smoothly!
       const theta = offset * (isMobile ? 0.92 : 0.85);
-      const radiusX = isMobile ? 115 : 270;
+      const radiusX = isMobile ? 142 : 290;
       const x = Math.sin(theta) * radiusX;
-      const depth = Math.cos(theta); // 1 = front center, -1 = far back
-      const y = offset * (isMobile ? 96 : 118);
+      const depth = Math.cos(theta);
+      const y = offset * (isMobile ? 118 : 132);
 
       const scale = isMobile
-        ? 0.56 + (depth + 1) * 0.25   // range ~0.56 (back) to ~1.06 (front)
-        : 0.58 + (depth + 1) * 0.26;
+        ? 0.48 + (depth + 1) * 0.24
+        : 0.52 + (depth + 1) * 0.25;
 
       const rotY = -Math.sin(theta) * (isMobile ? 34 : 38);
       const rotZ = offset * (isMobile ? 3.2 : 2.2);
 
       card.style.transform = `perspective(900px) translate3d(${x}px, ${y}px, 0px) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
-      // Keep ALL 6–7 cards visible around the spiral with depth fading
-      card.style.opacity = Math.max(0.26, 0.34 + (depth + 1) * 0.36);
+      card.style.opacity = Math.max(0.24, 0.34 + (depth + 1) * 0.35);
       card.style.zIndex = Math.round(50 + depth * 45);
       card.style.filter = depth < 0.35 ? `blur(${Math.min(2.2, (0.35 - depth) * 2.2)}px)` : 'none';
       card.style.pointerEvents = dist > 2.8 ? 'none' : 'auto';
