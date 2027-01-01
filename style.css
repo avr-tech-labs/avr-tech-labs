@@ -18,7 +18,7 @@
 
   --navbar-bg: rgba(4, 8, 18, 0.94);
   --grid-color: rgba(255, 255, 255, 0.02);
-  --logo-bg: #ffffff;
+  --logo-bg: transparent;
   --pill-bg: rgba(255, 255, 255, 0.04);
   --input-bg: rgba(4, 8, 18, 0.8);
   --modal-bg: #070F20;
@@ -42,7 +42,7 @@ body.light-theme {
 
   --navbar-bg: rgba(255, 255, 255, 0.96);
   --grid-color: rgba(15, 23, 42, 0.035);
-  --logo-bg: #ffffff;
+  --logo-bg: transparent;
   --pill-bg: rgba(15, 23, 42, 0.05);
   --input-bg: #FFFFFF;
   --modal-bg: #FFFFFF;
@@ -157,21 +157,22 @@ body.light-theme .ambient-glow { opacity: 0.15; }
   align-items: center;
 }
 
+/* UPDATED: Glowing Logo without White Box */
 .nav-logo {
-  height: 60px;
+  height: 52px;
   width: auto;
   object-fit: contain;
-  background-color: var(--logo-bg);
-  border-radius: 8px;
-  padding: 4px 8px;
-  border: 1px solid var(--border-highlight);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+  background: transparent;
+  border-radius: 10px;
+  padding: 2px;
+  border: 1px solid rgba(0, 225, 217, 0.35);
+  box-shadow: 0 0 18px rgba(0, 225, 217, 0.25);
   transition: all 0.3s ease;
 }
 
 .brand-logo:hover .nav-logo {
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 8px 24px var(--accent-glow);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 0 26px rgba(0, 225, 217, 0.55);
 }
 
 .nav-menu {
@@ -1831,11 +1832,11 @@ body.light-theme .matrix-filter-btn.active { color: #FFFFFF; }
   height: 70px;
   width: auto;
   object-fit: contain;
-  background-color: var(--logo-bg);
+  background: transparent;
   border-radius: 8px;
-  padding: 6px 10px;
+  padding: 4px;
   margin-bottom: 14px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(0, 225, 217, 0.25);
 }
 
 .footer-left p {
@@ -1936,7 +1937,7 @@ body.light-theme .matrix-filter-btn.active { color: #FFFFFF; }
 }
 
 /* =========================================================
-   RESPONSIVE DESIGN
+   RESPONSIVE DESIGN & MOBILE OVERLAP FIXES
    ========================================================= */
 @media (max-width: 992px) {
   .hero-metrics-strip { gap: 24px; }
@@ -1956,7 +1957,34 @@ body.light-theme .matrix-filter-btn.active { color: #FFFFFF; }
   .mobile-toggle { display: block; }
   .form-row { grid-template-columns: 1fr; }
   .form-btn-actions { grid-template-columns: 1fr; }
-  .calc-btn-group { grid-template-columns: 1fr; }
+
+  /* Compact Floating Buttons on Mobile (No Overlap) */
+  .floating-bar {
+    bottom: 14px;
+    right: 12px;
+    gap: 8px;
+  }
+
+  .float-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+
+  /* Estimator Box Mobile Padding & Neat 2-Column Buttons */
+  .estimator-box {
+    padding: 24px 18px 80px 18px;
+    gap: 28px;
+  }
+
+  .calc-btn-group {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .calc-btn-group .calc-choice:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
 
   .nav-menu {
     position: fixed;
