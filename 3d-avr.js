@@ -681,11 +681,6 @@
       kicker: "PROOF PROJECT 06", headline: "Memory Matching Game", subhead: "CSS 3D card flip game with move counter."
     },
     {
-      badge: "ARCADE GAME", title: "Bricks Game", desc: "Classic brick-breaker physics & live score tracking.",
-      metric: "Interactive", accent: "#F43F5E", link: "https://avr-tech-labs.github.io/bricks-game/",
-      kicker: "PROOF PROJECT 07", headline: "Bricks Arcade Game", subhead: "Smooth HTML5 game loop & collision physics."
-    },
-    {
       badge: "PDF & IMAGE", title: "Image & PDF Tools", desc: "Client-side image & PDF utility tools suite.",
       metric: "Live Suite", accent: "#06B6D4", link: "https://avr-tech-labs.github.io/image-and-pdf-tools/",
       kicker: "PROOF PROJECT 08", headline: "Image & PDF Tools", subhead: "Fast browser-based image & PDF utility hub."
