@@ -149,51 +149,54 @@
       z-index: 2;
     }
 
-    /* Dynamic Headline & Subheadline Glass Pill (Cleared below top corners) */
+    /* 1. Dynamic Headline & Subheadline -> Top-Right Box */
     .a3d-dynamic-head {
       position: fixed;
-      top: 126px;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
+      top: 76px;
+      right: 16px;
+      left: auto;
+      transform: none;
+      text-align: right;
       z-index: 230;
       pointer-events: none;
-      width: 92%;
-      max-width: 440px;
-      padding: 10px 16px;
+      width: 64%;
+      max-width: 280px;
+      padding: 10px 14px;
       border-radius: 16px;
-      background: rgba(5, 5, 10, 0.78);
+      background: rgba(5, 5, 10, 0.8);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .a3d-dynamic-head.swap {
       opacity: 0;
-      transform: translate(-50%, -6px);
+      transform: translateY(-6px);
     }
     .a3d-dh-kicker {
       display: inline-block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 9.5px;
+      font-size: 8.5px;
       font-weight: 800;
-      letter-spacing: 2px;
+      letter-spacing: 1.6px;
       color: #00E1D9;
       text-transform: uppercase;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .a3d-dh-title {
-      font-size: clamp(1.15rem, 3.8vw, 1.55rem);
+      font-size: clamp(1rem, 3.6vw, 1.35rem);
       font-weight: 900;
       color: #f8fafc;
       margin: 0 0 3px 0;
-      letter-spacing: -0.4px;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
     }
     .a3d-dh-sub {
-      font-size: 11px;
+      font-size: 10px;
       color: #94a3b8;
       margin: 0;
+      line-height: 1.3;
     }
 
     /* Top Header */
@@ -402,32 +405,33 @@
     }
     .a3d-open { font-size: 10.5px; font-weight: 700; color: #f8fafc; }
 
-    /* Controls -> Moved to Top-Right Corner (under menu & close) */
+    /* 2. Drag & Scroll Controls -> Bottom-Left Box */
     .a3d-controls-wrap {
       position: fixed;
-      top: 64px;
-      right: 16px;
-      left: auto;
-      bottom: auto;
+      bottom: 72px;
+      left: 16px;
+      right: auto;
+      top: auto;
       transform: none;
-      text-align: right;
+      text-align: left;
       z-index: 260;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(6, 6, 10, 0.72);
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: rgba(6, 6, 10, 0.78);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
     }
     .a3d-controls {
       display: flex;
-      gap: 6px;
-      justify-content: flex-end;
-      margin-bottom: 0;
+      gap: 8px;
+      justify-content: flex-start;
+      margin-bottom: 5px;
     }
     .a3d-ctrl {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.2);
       background: rgba(255,255,255,0.08);
@@ -438,21 +442,17 @@
     }
     .a3d-ctrl svg { width: 13px; height: 13px; stroke: #f8fafc; fill: none; }
 
-    /* Scroll/Drag Hint -> Moved to Top-Left Corner (under click me!) */
+    /* Hint Text inside Bottom-Left Controls Box */
     .a3d-hint {
-      position: fixed;
-      top: 98px;
-      left: 16px;
-      font-size: 8px;
-      letter-spacing: 1.4px;
+      position: static;
+      font-size: 7.5px;
+      letter-spacing: 1.2px;
       color: rgba(255, 255, 255, 0.78);
-      background: rgba(6, 6, 10, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 4px 10px;
-      border-radius: 999px;
+      background: transparent;
+      border: none;
+      padding: 0;
       margin: 0;
       white-space: nowrap;
-      z-index: 240;
       pointer-events: none;
     }
 
@@ -483,17 +483,15 @@
     @media (max-width: 720px) {
       .a3d-credit { display: none; }
       .a3d-dynamic-head {
-        top: 132px;
-        padding: 8px 14px;
+        top: 72px;
+        right: 14px;
+        width: 62%;
+        padding: 8px 12px;
       }
       .a3d-controls-wrap {
-        top: 62px;
-        right: 14px;
-      }
-      .a3d-hint {
-        top: 98px;
+        bottom: 68px;
         left: 14px;
-        font-size: 7.5px;
+        padding: 7px 10px;
       }
       .a3d-carousel { width: 250px; height: 150px; }
     }
@@ -529,8 +527,6 @@
     <canvas id="a3dBgCanvas"></canvas>
     <div id="a3dGlow"></div>
 
-    <p class="a3d-hint">SCROLL OR DRAG TO EXPLORE</p>
-
     <div class="a3d-dynamic-head" id="a3dDynamicHead">
       <span class="a3d-dh-kicker" id="a3dDhKicker">CORE CAPABILITY</span>
       <h2 class="a3d-dh-title" id="a3dDhTitle">Web Engineering</h2>
@@ -560,6 +556,7 @@
           <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="18 13 12 19 6 13"/></svg>
         </button>
       </div>
+      <p class="a3d-hint">SCROLL OR DRAG</p>
     </div>
 
     <div class="a3d-stage" id="a3dStage">
