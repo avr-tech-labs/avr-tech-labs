@@ -81,30 +81,32 @@
     @keyframes wsLoad { to { width: 100%; } }
     .ws-sound-row {
       display: flex;
-      gap: 10px;
-      margin-top: 18px;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 22px;
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
+      width: 100%;
     }
     .ws-sound-btn {
-      background: rgba(0, 225, 217, 0.14);
-      border: 1px solid rgba(0, 225, 217, 0.5);
+      background: rgba(0, 225, 217, 0.16);
+      border: 1.5px solid rgba(0, 225, 217, 0.65);
       color: #00E1D9;
-      padding: 7px 18px;
+      padding: 10px 24px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.88rem;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 8px;
       transition: all 0.2s ease;
     }
     .ws-sound-btn.playing {
       background: #00E1D9;
       color: #050507;
-      box-shadow: 0 0 16px rgba(0, 225, 217, 0.5);
+      box-shadow: 0 0 18px rgba(0, 225, 217, 0.55);
     }
     .ws-skip {
       background: transparent;
@@ -594,7 +596,7 @@
       <p class="ws-sub">Architecting High-Performance Digital Ecosystems • Scalable Web & Mobile Engineering</p>
       <div class="ws-bar"><div class="ws-bar-fill"></div></div>
       <div class="ws-sound-row">
-        <button class="ws-sound-btn" id="wsSoundBtn">🎵 Start with Music</button>
+        <button class="ws-sound-btn" id="wsSoundBtn">🎵 Start with Music • Click here</button>
         <button class="ws-skip" id="wsSkipBtn">Skip Intro →</button>
       </div>
     `;
@@ -679,6 +681,11 @@
       badge: "BROWSER GAME", title: "Memory Card Game", desc: "Smooth flip animations, move tracking & responsive UI.",
       metric: "Interactive", accent: "#00E1D9", link: "https://avr-tech-labs.github.io/Matching-card-game/",
       kicker: "PROOF PROJECT 06", headline: "Memory Matching Game", subhead: "CSS 3D card flip game with move counter."
+    },
+    {
+      badge: "ARCADE GAME", title: "Bricks Game", desc: "Classic brick-breaker physics & live score tracking.",
+      metric: "Interactive", accent: "#F43F5E", link: "https://avr-tech-labs.github.io/bricks-game/",
+      kicker: "PROOF PROJECT 07", headline: "Bricks Arcade Game", subhead: "Smooth HTML5 game loop & collision physics."
     },
     {
       badge: "PDF & IMAGE", title: "Image & PDF Tools", desc: "Client-side image & PDF utility tools suite.",
@@ -984,7 +991,7 @@
     }
   });
 
-  // Custom bgm.mp3 Loop Player (Welcome "Start with Music" + Auto-Play Fallback + Top-Right Toggle)
+  // Custom bgm.mp3 Loop Player (Centered "Start with Music • Click here" + Auto-Play Fallback + Top-Right Toggle)
   const bgmAudio = new Audio('bgm.mp3');
   bgmAudio.loop = true;
   bgmAudio.volume = 0.3;
@@ -1001,7 +1008,7 @@
     }
     if (wsSoundBtn) {
       wsSoundBtn.classList.toggle('playing', playing);
-      wsSoundBtn.textContent = playing ? '🔊 Music ON' : '🎵 Start with Music';
+      wsSoundBtn.textContent = playing ? '🔊 Music ON' : '🎵 Start with Music • Click here';
     }
   }
 
