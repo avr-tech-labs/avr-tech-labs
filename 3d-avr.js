@@ -152,18 +152,18 @@
     /* Dynamic Headline & Subheadline -> Top-Right Compact Box (Isolated Zone) */
     .a3d-dynamic-head {
       position: fixed;
-      top: 66px;
-      right: 14px;
+      top: 64px;
+      right: 16px;
       left: auto;
       transform: none;
       text-align: right;
       z-index: 260;
       pointer-events: none;
-      width: 64%;
+      width: 62%;
       max-width: 280px;
-      padding: 9px 13px;
+      padding: 8px 13px;
       border-radius: 14px;
-      background: rgba(5, 5, 10, 0.88);
+      background: rgba(5, 5, 10, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -182,21 +182,21 @@
       letter-spacing: 1.6px;
       color: #00E1D9;
       text-transform: uppercase;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .a3d-dh-title {
-      font-size: clamp(0.98rem, 3.4vw, 1.3rem);
+      font-size: clamp(0.95rem, 3.2vw, 1.3rem);
       font-weight: 900;
       color: #f8fafc;
-      margin: 0 0 3px 0;
+      margin: 0 0 2px 0;
       letter-spacing: -0.3px;
       line-height: 1.15;
     }
     .a3d-dh-sub {
-      font-size: 9.8px;
+      font-size: 9.5px;
       color: #94a3b8;
       margin: 0;
-      line-height: 1.3;
+      line-height: 1.28;
     }
 
     /* Top Header */
@@ -213,7 +213,7 @@
       position: relative;
     }
     .a3d-mood-orb {
-      width: 50px; height: 50px;
+      width: 48px; height: 48px;
       border-radius: 50%;
       display: grid; place-items: center;
       cursor: pointer;
@@ -267,7 +267,7 @@
     .a3d-mood-orb.mood-5 { background: radial-gradient(circle at 32% 26%, #ede9fe 0%, #8b5cf6 45%, #2e1065 95%); box-shadow: 0 10px 28px rgba(139, 92, 246, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55); }
 
     .a3d-mood-svg {
-      width: 30px; height: 30px;
+      width: 28px; height: 28px;
       pointer-events: none;
       filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35));
       animation: faceLook 4.2s ease-in-out infinite;
@@ -281,13 +281,13 @@
 
     .a3d-click-bubble {
       position: absolute;
-      top: 56px;
+      top: 54px;
       left: 0;
       background: #bef264;
       color: #052e16;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
       white-space: nowrap;
       box-shadow: 0 6px 18px rgba(190, 242, 100, 0.35);
@@ -299,7 +299,7 @@
       content: "";
       position: absolute;
       top: -4px;
-      left: 18px;
+      left: 16px;
       width: 8px;
       height: 8px;
       background: inherit;
@@ -332,11 +332,11 @@
       display: grid; place-items: center;
     }
 
-    /* 3D Orbit Circle Stage (Strictly Isolated Zone) */
+    /* 3D Orbit Circle Stage (Strictly Isolated Between Top & Bottom Zones) */
     .a3d-stage {
       position: fixed;
-      top: 136px;
-      bottom: 122px;
+      top: 148px;
+      bottom: 128px;
       left: 0;
       right: 0;
       display: flex;
@@ -351,19 +351,20 @@
     /* Center Full Glowing Ring Track */
     .a3d-orbit-ring {
       position: relative;
-      width: 500px;
-      height: 500px;
+      width: 480px;
+      height: 480px;
       border-radius: 50%;
       border: 1.5px dashed rgba(0, 225, 217, 0.35);
       box-shadow: 0 0 60px rgba(0, 225, 217, 0.08), inset 0 0 60px rgba(0, 225, 217, 0.06);
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
     .a3d-orbit-ring::before {
       content: "";
       position: absolute;
-      inset: 28px;
+      inset: 30px;
       border-radius: 50%;
       border: 1px solid rgba(56, 189, 248, 0.2);
       pointer-events: none;
@@ -372,8 +373,8 @@
     /* Center AVR TECH LABS Core Badge */
     .a3d-center-core {
       position: absolute;
-      width: 144px;
-      height: 144px;
+      width: 140px;
+      height: 140px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #0f1f3d 0%, #060b16 72%);
       border: 2px solid #00E1D9;
@@ -386,13 +387,13 @@
       justify-content: center;
       text-align: center;
       z-index: 120;
-      padding: 12px;
+      padding: 10px;
       pointer-events: none;
       animation: corePulse 3.2s ease-in-out infinite;
     }
     @keyframes corePulse {
-      0%, 100% { box-shadow: 0 0 34px rgba(0, 225, 217, 0.4), inset 0 0 20px rgba(0, 225, 217, 0.18); }
-      50% { box-shadow: 0 0 52px rgba(0, 225, 217, 0.68), inset 0 0 28px rgba(0, 225, 217, 0.32); }
+      0%, 100% { box-shadow: 0 0 32px rgba(0, 225, 217, 0.4), inset 0 0 18px rgba(0, 225, 217, 0.18); }
+      50% { box-shadow: 0 0 50px rgba(0, 225, 217, 0.68), inset 0 0 26px rgba(0, 225, 217, 0.32); }
     }
     .a3d-center-core img {
       width: 34px;
@@ -401,12 +402,12 @@
       background: #ffffff;
       border-radius: 8px;
       padding: 3px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .a3d-core-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 900;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       line-height: 1.1;
       background: linear-gradient(135deg, #ffffff 30%, #00E1D9 100%);
       -webkit-background-clip: text;
@@ -415,7 +416,7 @@
     }
     .a3d-core-sub {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 7.5px;
+      font-size: 7px;
       color: #94a3b8;
       letter-spacing: 1px;
       margin-top: 3px;
@@ -425,10 +426,10 @@
     /* Orbiting Cards around the Full Circle */
     .a3d-card {
       position: absolute;
-      width: 152px;
-      height: 102px;
-      border-radius: 14px;
-      padding: 10px 12px;
+      width: 146px;
+      height: 96px;
+      border-radius: 13px;
+      padding: 9px 11px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -456,37 +457,37 @@
     }
     .a3d-card-top { display: flex; justify-content: space-between; align-items: center; }
     .a3d-badge {
-      font-size: 7px; font-weight: 800; letter-spacing: 0.7px;
+      font-size: 6.8px; font-weight: 800; letter-spacing: 0.6px;
       padding: 2px 6px; border-radius: 999px;
       background: rgba(255,255,255,0.08);
       color: var(--accent, #00E1D9);
     }
-    .a3d-num { font-size: 8.5px; font-weight: 700; color: rgba(255,255,255,0.4); }
-    .a3d-card h2 { font-size: 12px; font-weight: 800; margin: 0 0 2px 0; line-height: 1.2; }
-    .a3d-card p { font-size: 8.5px; color: #94a3b8; margin: 0; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .a3d-num { font-size: 8px; font-weight: 700; color: rgba(255,255,255,0.4); }
+    .a3d-card h2 { font-size: 11.5px; font-weight: 800; margin: 0 0 2px 0; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .a3d-card p { font-size: 8.2px; color: #94a3b8; margin: 0; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .a3d-card-foot {
       display: flex; justify-content: space-between; align-items: center;
       padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.08);
     }
     .a3d-metric {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 8px; color: var(--accent, #00E1D9); font-weight: 700;
+      font-size: 7.5px; color: var(--accent, #00E1D9); font-weight: 700;
     }
-    .a3d-open { font-size: 8.5px; font-weight: 700; color: #f8fafc; }
+    .a3d-open { font-size: 8px; font-weight: 700; color: #f8fafc; }
 
     /* Bottom-Left Controls Box */
     .a3d-controls-wrap {
       position: fixed;
-      bottom: 64px;
+      bottom: 62px;
       left: 14px;
       right: auto;
       top: auto;
       transform: none;
       text-align: left;
       z-index: 260;
-      padding: 8px 12px;
-      border-radius: 16px;
-      background: rgba(6, 6, 10, 0.88);
+      padding: 7px 11px;
+      border-radius: 15px;
+      background: rgba(6, 6, 10, 0.9);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -494,13 +495,13 @@
     }
     .a3d-controls {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       justify-content: flex-start;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .a3d-ctrl {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.2);
       background: rgba(255,255,255,0.08);
@@ -509,11 +510,11 @@
       display: grid;
       place-items: center;
     }
-    .a3d-ctrl svg { width: 13px; height: 13px; stroke: #f8fafc; fill: none; }
+    .a3d-ctrl svg { width: 12px; height: 12px; stroke: #f8fafc; fill: none; }
     .a3d-hint {
       position: static;
-      font-size: 7.5px;
-      letter-spacing: 1.2px;
+      font-size: 7px;
+      letter-spacing: 1.1px;
       color: rgba(255, 255, 255, 0.78);
       background: transparent;
       border: none;
@@ -525,16 +526,16 @@
 
     /* Bottom Footer Info */
     .a3d-bottom {
-      position: fixed; bottom: 14px; left: 16px; right: 16px;
+      position: fixed; bottom: 12px; left: 16px; right: 16px;
       display: flex; justify-content: space-between; align-items: center; z-index: 200;
     }
     .a3d-bio { display: flex; align-items: center; gap: 10px; }
     .a3d-bio img {
-      width: 34px; height: 34px; border-radius: 50%;
+      width: 32px; height: 32px; border-radius: 50%;
       object-fit: contain; background: #fff; padding: 3px;
     }
-    .a3d-bio small { display: block; font-size: 8px; color: #71717a; letter-spacing: 1px; font-weight: 700; }
-    .a3d-bio strong { display: block; font-size: 11.5px; color: #f4f4f5; }
+    .a3d-bio small { display: block; font-size: 7.8px; color: #71717a; letter-spacing: 1px; font-weight: 700; }
+    .a3d-bio strong { display: block; font-size: 11px; color: #f4f4f5; }
     .a3d-credit { font-size: 10px; color: #52525b; font-weight: 600; }
 
     .nav-3d-pill {
@@ -548,50 +549,70 @@
       cursor: pointer;
     }
 
-    @media (max-width: 720px) {
+    /* Tablet & Medium Screens */
+    @media (max-width: 960px) {
+      .a3d-orbit-ring { width: 390px; height: 390px; }
+      .a3d-center-core { width: 122px; height: 122px; }
+      .a3d-card { width: 126px; height: 84px; padding: 8px 10px; }
+      .a3d-card h2 { font-size: 10.5px; }
+    }
+
+    /* Mobile Portrait: Compact, Zero Overlap Full Circle */
+    @media (max-width: 680px) {
       .a3d-credit { display: none; }
       .a3d-dynamic-head {
-        top: 66px;
+        top: 62px;
         right: 12px;
-        width: 63%;
-        padding: 8px 12px;
+        width: 64%;
+        padding: 7px 11px;
       }
+      .a3d-dh-title { font-size: 0.92rem; }
+      .a3d-dh-sub { font-size: 8.6px; }
       .a3d-stage {
-        top: 138px;
-        bottom: 124px;
+        top: 152px;
+        bottom: 128px;
       }
       .a3d-orbit-ring {
-        width: 280px;
-        height: 280px;
+        width: 268px;
+        height: 268px;
+      }
+      .a3d-orbit-ring::before {
+        inset: 18px;
       }
       .a3d-center-core {
-        width: 110px;
-        height: 110px;
-        padding: 8px;
+        width: 92px;
+        height: 92px;
+        padding: 6px;
       }
       .a3d-center-core img {
-        width: 26px;
-        height: 26px;
-        margin-bottom: 4px;
+        width: 22px;
+        height: 22px;
+        margin-bottom: 3px;
       }
       .a3d-core-title {
-        font-size: 10.5px;
+        font-size: 8.8px;
       }
       .a3d-core-sub {
-        font-size: 6.2px;
+        font-size: 5.5px;
+        margin-top: 2px;
       }
       .a3d-card {
-        width: 114px;
-        height: 78px;
-        padding: 7px 9px;
-        border-radius: 11px;
+        width: 96px;
+        height: 62px;
+        padding: 6px 7px;
+        border-radius: 10px;
       }
-      .a3d-card h2 { font-size: 9.8px; }
+      .a3d-badge { font-size: 5.8px; padding: 1px 5px; }
+      .a3d-num { font-size: 7px; }
+      .a3d-card h2 { font-size: 8.6px; margin: 0; }
       .a3d-card p { display: none; }
+      .a3d-card-foot { padding-top: 2px; }
+      .a3d-metric { font-size: 6.5px; }
+      .a3d-open { font-size: 6.8px; }
       .a3d-controls-wrap {
-        bottom: 60px;
+        bottom: 58px;
         left: 12px;
-        padding: 7px 10px;
+        padding: 6px 9px;
       }
     }
   `;
@@ -841,10 +862,15 @@
     if (!isPaused && !isDragging) target += 0.004;
     progress += (target - progress) * 0.09;
     const total = cards.length;
-    const isMobile = window.innerWidth < 720;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
 
-    // Responsive circle radius so FULL circle fits cleanly on screen
-    const radius = isMobile ? 132 : 230;
+    // Fully responsive radius based on viewport size (prevents overlaps & clipping)
+    const radius = w <= 680
+      ? Math.min(134, Math.max(114, (Math.min(w, h - 280)) / 2 - 18))
+      : w <= 960
+        ? 190
+        : 235;
 
     const activeIdx = ((Math.round(progress) % total) + total) % total;
     if (activeIdx !== lastIdx) {
@@ -876,12 +902,11 @@
       const x = Math.cos(angle) * radius;
       const y = Math.sin(angle) * radius;
 
-      // Active card is slightly larger at the top/front focus point
       let offset = (i - progress) % total;
       if (offset > total / 2) offset -= total;
       if (offset < -total / 2) offset += total;
       const isActive = Math.abs(offset) < 0.5;
-      const scale = isActive ? 1.12 : 0.96;
+      const scale = isActive ? (w <= 680 ? 1.08 : 1.12) : 0.96;
 
       card.style.left = '50%';
       card.style.top = '50%';
