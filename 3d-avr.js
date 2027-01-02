@@ -79,12 +79,38 @@
       animation: wsLoad 1.9s ease forwards;
     }
     @keyframes wsLoad { to { width: 100%; } }
-    .ws-skip {
+    .ws-sound-row {
+      display: flex;
+      gap: 10px;
       margin-top: 18px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .ws-sound-btn {
+      background: rgba(0, 225, 217, 0.14);
+      border: 1px solid rgba(0, 225, 217, 0.5);
+      color: #00E1D9;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .ws-sound-btn.playing {
+      background: #00E1D9;
+      color: #050507;
+      box-shadow: 0 0 16px rgba(0, 225, 217, 0.5);
+    }
+    .ws-skip {
       background: transparent;
       border: 1px solid rgba(255,255,255,0.2);
       color: #cbd5e1;
-      padding: 6px 16px;
+      padding: 7px 16px;
       border-radius: 999px;
       font-size: 0.75rem;
       cursor: pointer;
@@ -207,7 +233,7 @@
       z-index: 280;
     }
 
-    /* Live Moving 3D Mood Orb (6 Moods, No Sound) */
+    /* Live Moving 3D Mood Orb */
     .a3d-brand-wrap {
       display: flex; align-items: center; gap: 10px;
       position: relative;
@@ -567,7 +593,10 @@
       <h1 class="ws-title">Welcome to AVR Tech Labs</h1>
       <p class="ws-sub">Architecting High-Performance Digital Ecosystems • Scalable Web & Mobile Engineering</p>
       <div class="ws-bar"><div class="ws-bar-fill"></div></div>
-      <button class="ws-skip" id="wsSkipBtn">Skip Intro →</button>
+      <div class="ws-sound-row">
+        <button class="ws-sound-btn" id="wsSoundBtn">🎵 Start with Music</button>
+        <button class="ws-skip" id="wsSkipBtn">Skip Intro →</button>
+      </div>
     `;
     document.body.appendChild(splash);
   }
@@ -772,7 +801,7 @@
     }
   }
 
-  // 6 Realistic Moving SVG Faces (No Sound)
+  // 6 Realistic Moving SVG Faces
   const moods = [
     { name: 'smile', bubbleBg: '#bef264', bubbleColor: '#052e16', svg: `<circle cx="22" cy="26" r="4.5" fill="#052e16"/><circle cx="42" cy="26" r="4.5" fill="#052e16"/><path d="M16 38 Q32 54 48 38" stroke="#052e16" stroke-width="5.5" stroke-linecap="round" fill="none"/>` },
     { name: 'angry', bubbleBg: '#fca5a5', bubbleColor: '#450a0a', svg: `<path d="M14 20 L28 26" stroke="#450a0a" stroke-width="5" stroke-linecap="round"/><path d="M50 20 L36 26" stroke="#450a0a" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="30" r="3.8" fill="#450a0a"/><circle cx="42" cy="30" r="3.8" fill="#450a0a"/><path d="M18 47 Q32 37 46 47" stroke="#450a0a" stroke-width="5" stroke-linecap="round" fill="none"/>` },
@@ -909,7 +938,7 @@
 
   if (splash) {
     const finishSplash = () => { splash.classList.add('hide'); open3D(); };
-    const splashTimer = setTimeout(finishSplash, 2000);
+    const splashTimer = setTimeout(finishSplash, 2600);
     document.getElementById('wsSkipBtn').addEventListener('click', () => {
       clearTimeout(splashTimer); finishSplash();
     });
@@ -960,29 +989,84 @@
     }
   });
 
-  // Custom bgm.mp3 Loop Player
+  // Custom bgm.mp3 Loop Player (Welcome "Start with Music" + Auto-Play Fallback + Top-Right Toggle)
   const bgmAudio = new Audio('bgm.mp3');
   bgmAudio.loop = true;
   bgmAudio.volume = 0.3;
 
   const soundBtn = document.getElementById('a3dSoundBtn');
+  const wsSoundBtn = document.getElementById('wsSoundBtn');
   let isSoundOn = false;
 
-  soundBtn.addEventListener('click', () => {
-    isSoundOn = !isSoundOn;
-    if (isSoundOn) {
-      bgmAudio.play().then(() => {
-        soundBtn.classList.add('playing');
-        soundBtn.textContent = '🔊';
-      }).catch(() => {
-        isSoundOn = false;
-      });
-    } else {
-      bgmAudio.pause();
-      soundBtn.classList.remove('playing');
-      soundBtn.textContent = '🔇';
+  function updateSoundUI(playing) {
+    isSoundOn = playing;
+    if (soundBtn) {
+      soundBtn.classList.toggle('playing', playing);
+      soundBtn.textContent = playing ? '🔊' : '🔇';
     }
+    if (wsSoundBtn) {
+      wsSoundBtn.classList.toggle('playing', playing);
+      wsSoundBtn.textContent = playing ? '🔊 Music ON' : '🎵 Start with Music';
+    }
+  }
+
+  function unlockOnFirstInteraction() {
+    if (!isSoundOn) {
+      bgmAudio.play().then(() => {
+        updateSoundUI(true);
+        removeUnlockListeners();
+      }).catch(() => {});
+    }
+  }
+
+  function removeUnlockListeners() {
+    ['click', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
+      document.removeEventListener(evt, unlockOnFirstInteraction, true);
+    });
+  }
+
+  // Try autoplay on load; if blocked, unlock on first user interaction
+  bgmAudio.play().then(() => {
+    updateSoundUI(true);
+    removeUnlockListeners();
+  }).catch(() => {
+    updateSoundUI(false);
+    ['click', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
+      document.addEventListener(evt, unlockOnFirstInteraction, { capture: true });
+    });
   });
+
+  if (wsSoundBtn) {
+    wsSoundBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isSoundOn) {
+        bgmAudio.pause();
+        updateSoundUI(false);
+        removeUnlockListeners();
+      } else {
+        bgmAudio.play().then(() => {
+          updateSoundUI(true);
+          removeUnlockListeners();
+        }).catch(() => {});
+      }
+    });
+  }
+
+  if (soundBtn) {
+    soundBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isSoundOn) {
+        bgmAudio.pause();
+        updateSoundUI(false);
+        removeUnlockListeners();
+      } else {
+        bgmAudio.play().then(() => {
+          updateSoundUI(true);
+          removeUnlockListeners();
+        }).catch(() => {});
+      }
+    });
+  }
 
   // Subtle 3D Mouse Tilt on All 2D Cards
   const tiltTargets = document.querySelectorAll('.service-box, .why-card, .project-showcase-card, .process-card, .matrix-item, .insight-card, .testimonial-card');
