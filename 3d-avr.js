@@ -90,7 +90,7 @@
       cursor: pointer;
     }
 
-    /* 2. Full-Screen 3D Circle Orbit Overlay */
+    /* 2. Full-Screen 3D Orbit Circle Overlay */
     #avr3dOverlay {
       position: fixed;
       inset: 0;
@@ -123,16 +123,16 @@
       width: 540px; height: 540px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 225, 217, 0.14), rgba(56, 189, 248, 0.04) 45%, transparent 72%);
+      background: radial-gradient(circle, rgba(0, 225, 217, 0.16), rgba(56, 189, 248, 0.05) 45%, transparent 72%);
       filter: blur(85px);
       pointer-events: none;
       z-index: 1;
       animation: auroraDrift 11s ease-in-out infinite alternate;
     }
     @keyframes auroraDrift {
-      0% { transform: translate(-54%, -52%) scale(0.95); }
-      50% { transform: translate(-46%, -48%) scale(1.08); }
-      100% { transform: translate(-50%, -54%) scale(1); }
+      0% { transform: translate(-52%, -52%) scale(0.95); }
+      50% { transform: translate(-48%, -48%) scale(1.08); }
+      100% { transform: translate(-50%, -52%) scale(1); }
     }
 
     /* Subtle Dark Grid */
@@ -259,30 +259,12 @@
     }
     .a3d-mood-orb:active { transform: scale(0.9) !important; }
 
-    .a3d-mood-orb.mood-0 {
-      background: radial-gradient(circle at 32% 26%, #dcfce7 0%, #22c55e 42%, #052e16 95%);
-      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.55), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
-    }
-    .a3d-mood-orb.mood-1 {
-      background: radial-gradient(circle at 32% 26%, #fee2e2 0%, #ef4444 45%, #450a0a 95%);
-      box-shadow: 0 10px 28px rgba(239, 68, 68, 0.65), inset 0 4px 10px rgba(255,255,255,0.6), inset 0 -8px 14px rgba(0,0,0,0.55);
-    }
-    .a3d-mood-orb.mood-2 {
-      background: radial-gradient(circle at 32% 26%, #fce7f3 0%, #ec4899 45%, #500724 95%);
-      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.5);
-    }
-    .a3d-mood-orb.mood-3 {
-      background: radial-gradient(circle at 32% 26%, #cffafe 0%, #06b6d4 45%, #083344 95%);
-      box-shadow: 0 10px 28px rgba(6, 182, 212, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
-    }
-    .a3d-mood-orb.mood-4 {
-      background: radial-gradient(circle at 32% 26%, #fef3c7 0%, #f59e0b 45%, #451a03 95%);
-      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.6), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
-    }
-    .a3d-mood-orb.mood-5 {
-      background: radial-gradient(circle at 32% 26%, #ede9fe 0%, #8b5cf6 45%, #2e1065 95%);
-      box-shadow: 0 10px 28px rgba(139, 92, 246, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
-    }
+    .a3d-mood-orb.mood-0 { background: radial-gradient(circle at 32% 26%, #dcfce7 0%, #22c55e 42%, #052e16 95%); box-shadow: 0 10px 26px rgba(34, 197, 94, 0.55), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55); }
+    .a3d-mood-orb.mood-1 { background: radial-gradient(circle at 32% 26%, #fee2e2 0%, #ef4444 45%, #450a0a 95%); box-shadow: 0 10px 28px rgba(239, 68, 68, 0.65), inset 0 4px 10px rgba(255,255,255,0.6), inset 0 -8px 14px rgba(0,0,0,0.55); }
+    .a3d-mood-orb.mood-2 { background: radial-gradient(circle at 32% 26%, #fce7f3 0%, #ec4899 45%, #500724 95%); box-shadow: 0 10px 28px rgba(236, 72, 153, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.5); }
+    .a3d-mood-orb.mood-3 { background: radial-gradient(circle at 32% 26%, #cffafe 0%, #06b6d4 45%, #083344 95%); box-shadow: 0 10px 28px rgba(6, 182, 212, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55); }
+    .a3d-mood-orb.mood-4 { background: radial-gradient(circle at 32% 26%, #fef3c7 0%, #f59e0b 45%, #451a03 95%); box-shadow: 0 10px 28px rgba(245, 158, 11, 0.6), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55); }
+    .a3d-mood-orb.mood-5 { background: radial-gradient(circle at 32% 26%, #ede9fe 0%, #8b5cf6 45%, #2e1065 95%); box-shadow: 0 10px 28px rgba(139, 92, 246, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55); }
 
     .a3d-mood-svg {
       width: 30px; height: 30px;
@@ -350,11 +332,11 @@
       display: grid; place-items: center;
     }
 
-    /* 3D Circle / Orbit Ring Stage (Strictly Isolated Zone) */
+    /* 3D Orbit Circle Stage (Strictly Isolated Zone) */
     .a3d-stage {
       position: fixed;
-      top: 148px;
-      bottom: 132px;
+      top: 136px;
+      bottom: 122px;
       left: 0;
       right: 0;
       display: flex;
@@ -363,65 +345,98 @@
       cursor: grab;
       z-index: 5;
       overflow: hidden;
-      perspective: 1200px;
     }
     .a3d-stage:active { cursor: grabbing; }
 
-    /* Center Glowing Orbit Track & Core */
-    .a3d-orbit-track {
-      position: absolute;
-      width: 340px;
-      height: 120px;
+    /* Center Full Glowing Ring Track */
+    .a3d-orbit-ring {
+      position: relative;
+      width: 500px;
+      height: 500px;
       border-radius: 50%;
-      border: 1px dashed rgba(0, 225, 217, 0.25);
-      transform: rotateX(72deg);
-      pointer-events: none;
-      z-index: 1;
+      border: 1.5px dashed rgba(0, 225, 217, 0.35);
+      box-shadow: 0 0 60px rgba(0, 225, 217, 0.08), inset 0 0 60px rgba(0, 225, 217, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .a3d-orbit-core {
+    .a3d-orbit-ring::before {
+      content: "";
       position: absolute;
-      width: 68px;
-      height: 68px;
+      inset: 28px;
       border-radius: 50%;
-      background: radial-gradient(circle at center, rgba(0, 225, 217, 0.22), rgba(10, 18, 36, 0.85));
-      border: 1px solid rgba(0, 225, 217, 0.45);
-      box-shadow: 0 0 32px rgba(0, 225, 217, 0.3);
-      display: grid;
-      place-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 800;
-      color: #00E1D9;
-      letter-spacing: 1px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
       pointer-events: none;
-      z-index: 2;
-      animation: corePulse 3.5s ease-in-out infinite;
-    }
-    @keyframes corePulse {
-      0%, 100% { transform: scale(1); opacity: 0.75; }
-      50% { transform: scale(1.08); opacity: 1; }
     }
 
-    .a3d-carousel {
-      position: relative;
-      width: 245px;
-      height: 155px;
-      transform-style: preserve-3d;
-      z-index: 3;
+    /* Center AVR TECH LABS Core Badge */
+    .a3d-center-core {
+      position: absolute;
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #0f1f3d 0%, #060b16 72%);
+      border: 2px solid #00E1D9;
+      box-shadow:
+        0 0 38px rgba(0, 225, 217, 0.45),
+        inset 0 0 24px rgba(0, 225, 217, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 120;
+      padding: 12px;
+      pointer-events: none;
+      animation: corePulse 3.2s ease-in-out infinite;
     }
+    @keyframes corePulse {
+      0%, 100% { box-shadow: 0 0 34px rgba(0, 225, 217, 0.4), inset 0 0 20px rgba(0, 225, 217, 0.18); }
+      50% { box-shadow: 0 0 52px rgba(0, 225, 217, 0.68), inset 0 0 28px rgba(0, 225, 217, 0.32); }
+    }
+    .a3d-center-core img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 3px;
+      margin-bottom: 6px;
+    }
+    .a3d-core-title {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff 30%, #00E1D9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+    .a3d-core-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.5px;
+      color: #94a3b8;
+      letter-spacing: 1px;
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Orbiting Cards around the Full Circle */
     .a3d-card {
       position: absolute;
-      inset: 0;
-      border-radius: 16px;
-      padding: 15px 17px;
+      width: 152px;
+      height: 102px;
+      border-radius: 14px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       color: #f8fafc;
       text-decoration: none;
-      background: linear-gradient(155deg, rgba(24, 28, 38, 0.96), rgba(13, 15, 22, 0.96));
+      background: linear-gradient(155deg, rgba(22, 28, 42, 0.96), rgba(11, 14, 22, 0.96));
       border: 1px solid rgba(255,255,255,0.16);
-      box-shadow: 0 18px 42px rgba(0,0,0,0.85);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.8);
       overflow: hidden;
       cursor: pointer;
       will-change: transform, opacity;
@@ -431,33 +446,33 @@
       content: "";
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 3px;
+      height: 2.5px;
       background: var(--accent, #00E1D9);
     }
     .a3d-card.is-active {
-      background: linear-gradient(155deg, rgba(31, 36, 48, 0.99), rgba(17, 20, 28, 0.99));
+      background: linear-gradient(155deg, rgba(28, 36, 56, 0.99), rgba(14, 19, 30, 0.99));
       border-color: var(--accent, #00E1D9);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.95), 0 0 26px color-mix(in srgb, var(--accent, #00E1D9) 38%, transparent);
+      box-shadow: 0 18px 42px rgba(0,0,0,0.92), 0 0 24px color-mix(in srgb, var(--accent, #00E1D9) 45%, transparent);
     }
     .a3d-card-top { display: flex; justify-content: space-between; align-items: center; }
     .a3d-badge {
-      font-size: 8px; font-weight: 800; letter-spacing: 0.9px;
-      padding: 2.5px 8px; border-radius: 999px;
+      font-size: 7px; font-weight: 800; letter-spacing: 0.7px;
+      padding: 2px 6px; border-radius: 999px;
       background: rgba(255,255,255,0.08);
       color: var(--accent, #00E1D9);
     }
-    .a3d-num { font-size: 9.5px; font-weight: 700; color: rgba(255,255,255,0.4); }
-    .a3d-card h2 { font-size: 16.5px; font-weight: 800; margin: 0 0 4px 0; letter-spacing: -0.2px; }
-    .a3d-card p { font-size: 11px; color: #a1a1aa; margin: 0; line-height: 1.38; }
+    .a3d-num { font-size: 8.5px; font-weight: 700; color: rgba(255,255,255,0.4); }
+    .a3d-card h2 { font-size: 12px; font-weight: 800; margin: 0 0 2px 0; line-height: 1.2; }
+    .a3d-card p { font-size: 8.5px; color: #94a3b8; margin: 0; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .a3d-card-foot {
       display: flex; justify-content: space-between; align-items: center;
-      padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.09);
+      padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.08);
     }
     .a3d-metric {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 9.5px; color: var(--accent, #00E1D9); font-weight: 700;
+      font-size: 8px; color: var(--accent, #00E1D9); font-weight: 700;
     }
-    .a3d-open { font-size: 10.5px; font-weight: 700; color: #f8fafc; }
+    .a3d-open { font-size: 8.5px; font-weight: 700; color: #f8fafc; }
 
     /* Bottom-Left Controls Box */
     .a3d-controls-wrap {
@@ -508,31 +523,7 @@
       pointer-events: none;
     }
 
-    /* Pagination Dots (Bottom-Center) */
-    .a3d-dots {
-      position: fixed;
-      bottom: 78px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 7px;
-      z-index: 210;
-    }
-    .a3d-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.22);
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-    .a3d-dot.active {
-      width: 22px;
-      border-radius: 999px;
-      background: #00E1D9;
-      box-shadow: 0 0 10px rgba(0, 225, 217, 0.65);
-    }
-
+    /* Bottom Footer Info */
     .a3d-bottom {
       position: fixed; bottom: 14px; left: 16px; right: 16px;
       display: flex; justify-content: space-between; align-items: center; z-index: 200;
@@ -559,7 +550,6 @@
 
     @media (max-width: 720px) {
       .a3d-credit { display: none; }
-      .a3d-dots { display: none; }
       .a3d-dynamic-head {
         top: 66px;
         right: 12px;
@@ -567,24 +557,42 @@
         padding: 8px 12px;
       }
       .a3d-stage {
-        top: 150px;
-        bottom: 132px;
+        top: 138px;
+        bottom: 124px;
       }
-      .a3d-orbit-track {
-        width: 260px;
-        height: 92px;
+      .a3d-orbit-ring {
+        width: 280px;
+        height: 280px;
       }
-      .a3d-orbit-core {
-        width: 54px;
-        height: 54px;
-        font-size: 9px;
+      .a3d-center-core {
+        width: 110px;
+        height: 110px;
+        padding: 8px;
       }
+      .a3d-center-core img {
+        width: 26px;
+        height: 26px;
+        margin-bottom: 4px;
+      }
+      .a3d-core-title {
+        font-size: 10.5px;
+      }
+      .a3d-core-sub {
+        font-size: 6.2px;
+      }
+      .a3d-card {
+        width: 114px;
+        height: 78px;
+        padding: 7px 9px;
+        border-radius: 11px;
+      }
+      .a3d-card h2 { font-size: 9.8px; }
+      .a3d-card p { display: none; }
       .a3d-controls-wrap {
-        bottom: 62px;
+        bottom: 60px;
         left: 12px;
         padding: 7px 10px;
       }
-      .a3d-carousel { width: 224px; height: 142px; }
     }
   `;
   document.head.appendChild(style);
@@ -611,7 +619,7 @@
   const pauseIconSvg = `<svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>`;
   const playIconSvg = `<svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round"><polygon points="8,5 19,12 8,19" fill="#f8fafc"/></svg>`;
 
-  // 3D Circle Orbit Overlay HTML
+  // 3D Orbit Circle Overlay HTML
   const overlay = document.createElement('div');
   overlay.id = 'avr3dOverlay';
   overlay.innerHTML = `
@@ -647,15 +655,18 @@
           <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
       </div>
-      <p class="a3d-hint">SWIPE OR DRAG</p>
+      <p class="a3d-hint">ROTATE OR DRAG</p>
     </div>
 
-    <div class="a3d-dots" id="a3dDots"></div>
-
     <div class="a3d-stage" id="a3dStage">
-      <div class="a3d-orbit-track"></div>
-      <div class="a3d-orbit-core">AVR</div>
-      <div class="a3d-carousel" id="a3dCarousel"></div>
+      <div class="a3d-orbit-ring" id="a3dOrbitRing">
+        <div class="a3d-center-core">
+          <img src="avr-logo.png" alt="AVR Tech Labs" />
+          <div class="a3d-core-title">AVR<br/>TECH LABS</div>
+          <div class="a3d-core-sub">3D ECOSYSTEM</div>
+        </div>
+        <div id="a3dCarousel"></div>
+      </div>
     </div>
 
     <div class="a3d-bottom">
@@ -754,64 +765,48 @@
     navActions.prepend(nav3dBtn);
   }
 
-  // 7 Items for the 3D Circle Orbit Ring
+  // 7 Items for the Full Orbit Circle
   const items = [
     {
-      badge: "WEB APPS", title: "Full-Stack Web Apps", desc: "React.js, Node.js APIs & MongoDB cloud portals.",
-      metric: "2–3 Weeks", accent: "#00E1D9", link: "services.html#web",
+      badge: "WEB APPS", title: "Full-Stack Web", desc: "React.js, Node.js APIs & cloud portals.",
+      metric: "2–3 Wks", accent: "#00E1D9", link: "services.html#web",
       kicker: "CORE CAPABILITY", headline: "Web Engineering", subhead: "Scalable React.js, Node.js & REST API ecosystems."
     },
     {
-      badge: "SCHOOL ERP", title: "Sri Bharathi ERP", desc: "Attendance, fees, report cards & WhatsApp alerts.",
-      metric: "Live Portal", accent: "#A855F7", link: "https://sri-bharathi-em-school.netlify.app/",
-      kicker: "LIVE PROJECT", headline: "School Management ERP", subhead: "Digitizing attendance, fee ledgers & parent alerts."
-    },
-    {
-      badge: "MOBILE APPS", title: "React Native Mobile", desc: "Android & iOS apps built with Expo CLI.",
+      badge: "MOBILE", title: "React Native", desc: "Android & iOS apps built with Expo.",
       metric: "60 FPS", accent: "#38BDF8", link: "services.html#mobile",
       kicker: "CROSS-PLATFORM", headline: "Mobile App Development", subhead: "Native-feel Android & iOS apps from a single codebase."
     },
     {
-      badge: "CAREER HUB", title: "PSO Career Hub", desc: "Roadmaps, calculators & Firebase live updates.",
-      metric: "Live Portal", accent: "#10B981", link: "https://avr-tech-labs.github.io/PSO-ORG/",
+      badge: "ERP", title: "Sri Bharathi ERP", desc: "Attendance, fees & WhatsApp alerts.",
+      metric: "Live", accent: "#A855F7", link: "https://sri-bharathi-em-school.netlify.app/",
+      kicker: "LIVE PROJECT", headline: "School Management ERP", subhead: "Digitizing attendance, fee ledgers & parent alerts."
+    },
+    {
+      badge: "PORTAL", title: "PSO Career Hub", desc: "Roadmaps & Firebase live updates.",
+      metric: "Live", accent: "#10B981", link: "https://avr-tech-labs.github.io/PSO-ORG/",
       kicker: "LIVE PROJECT", headline: "Public Service Org Portal", subhead: "Bilingual student roadmaps & live Firebase guidance."
     },
     {
-      badge: "FINTECH", title: "FinCalc Hub", desc: "Zero-latency financial planning calculators.",
-      metric: "Live Tool", accent: "#F59E0B", link: "https://avr-tech-labs.github.io/fincalc-hub/",
+      badge: "FINTECH", title: "FinCalc Hub", desc: "Zero-latency financial calculators.",
+      metric: "Live", accent: "#F59E0B", link: "https://avr-tech-labs.github.io/fincalc-hub/",
       kicker: "LIVE UTILITY", headline: "FinTech Calculator Suite", subhead: "Instant browser-based financial planning tools."
     },
     {
-      badge: "UI/UX DESIGN", title: "UI/UX Re-Engineering", desc: "Dual themes & high-conversion interfaces.",
-      metric: "1–2 Weeks", accent: "#EC4899", link: "services.html#uiux",
+      badge: "UI/UX", title: "UI/UX Redesign", desc: "Dual themes & modern interfaces.",
+      metric: "1–2 Wks", accent: "#EC4899", link: "services.html#uiux",
       kicker: "DESIGN SYSTEM", headline: "Modern UI/UX Redesign", subhead: "Sleek dark/light interfaces built for conversions."
     },
     {
-      badge: "ESTIMATOR", title: "Cost Estimator", desc: "Instant timeline & budget quote calculator.",
-      metric: "Instant Quote", accent: "#F43F5E", link: "index.html#estimator",
+      badge: "TOOL", title: "Cost Estimator", desc: "Instant timeline & budget quote.",
+      metric: "Quote", accent: "#F43F5E", link: "index.html#estimator",
       kicker: "INTERACTIVE TOOL", headline: "Project Budget Estimator", subhead: "Get a quick timeline & ballpark cost estimate."
     }
   ];
 
   const carousel = document.getElementById('a3dCarousel');
-  const dotsWrap = document.getElementById('a3dDots');
   const stage = document.getElementById('a3dStage');
   let progress = 0, target = 0, isPaused = false, isDragging = false, moved = false, startX = 0, animId = null, lastIdx = -1;
-
-  // Pagination Dots
-  const dots = items.map((_, i) => {
-    const d = document.createElement('span');
-    d.className = 'a3d-dot';
-    d.addEventListener('click', () => {
-      const total = items.length;
-      let diff = i - ((Math.round(target) % total) + total) % total;
-      if (diff > total / 2) diff -= total;
-      if (diff < -total / 2) diff += total;
-      target = Math.round(target) + diff;
-    });
-    dotsWrap.appendChild(d);
-    return d;
-  });
 
   const cards = items.map((item, i) => {
     const el = document.createElement('a');
@@ -835,35 +830,26 @@
     `;
     el.addEventListener('click', (e) => {
       if (moved) { e.preventDefault(); return; }
-      const total = items.length;
-      const activeIdx = ((Math.round(progress) % total) + total) % total;
-      if (i !== activeIdx) {
-        // Click side/back card -> smoothly rotate to front first
-        e.preventDefault();
-        let diff = i - activeIdx;
-        if (diff > total / 2) diff -= total;
-        if (diff < -total / 2) diff += total;
-        target = Math.round(progress) + diff;
-        return;
-      }
       if (!item.link.startsWith('http')) close3D();
     });
     carousel.appendChild(el);
     return el;
   });
 
-  function updateOrbit() {
+  function updateCircle() {
     renderBg();
     if (!isPaused && !isDragging) target += 0.004;
     progress += (target - progress) * 0.09;
     const total = cards.length;
     const isMobile = window.innerWidth < 720;
 
+    // Responsive circle radius so FULL circle fits cleanly on screen
+    const radius = isMobile ? 132 : 230;
+
     const activeIdx = ((Math.round(progress) % total) + total) % total;
     if (activeIdx !== lastIdx) {
       lastIdx = activeIdx;
       cards.forEach((c, idx) => c.classList.toggle('is-active', idx === activeIdx));
-      dots.forEach((d, idx) => d.classList.toggle('active', idx === activeIdx));
 
       // Dynamic Headline & Subheadline update
       const activeItem = items[activeIdx];
@@ -884,35 +870,30 @@
       }
     }
 
-    // 3D Circular Orbit Math
-    const radiusX = isMobile ? 148 : 300;
-    const radiusZ = isMobile ? 115 : 220;
-    const stepAngle = (Math.PI * 2) / total;
-
     cards.forEach((card, i) => {
-      const angle = (i - progress) * stepAngle;
-      const x = Math.sin(angle) * radiusX;
-      const z = Math.cos(angle) * radiusZ;
-      const y = -Math.cos(angle) * (isMobile ? 22 : 34); // gentle ellipse tilt
+      // Position evenly around the full 360-degree circle
+      const angle = ((i - progress) / total) * Math.PI * 2 - Math.PI / 2;
+      const x = Math.cos(angle) * radius;
+      const y = Math.sin(angle) * radius;
 
-      // Normalize depth from 0 (back) to 1 (front)
-      const depth = (z + radiusZ) / (2 * radiusZ);
-      const scale = isMobile
-        ? 0.56 + depth * 0.44
-        : 0.58 + depth * 0.44;
-      const opacity = 0.25 + depth * 0.75;
+      // Active card is slightly larger at the top/front focus point
+      let offset = (i - progress) % total;
+      if (offset > total / 2) offset -= total;
+      if (offset < -total / 2) offset += total;
+      const isActive = Math.abs(offset) < 0.5;
+      const scale = isActive ? 1.12 : 0.96;
 
-      card.style.transform = `translate3d(${x}px, ${y}px, ${z}px) scale(${scale})`;
-      card.style.opacity = opacity;
-      card.style.zIndex = Math.round(depth * 100);
-      card.style.filter = depth < 0.35 ? `blur(${((0.35 - depth) * 4.5).toFixed(1)}px)` : 'none';
-      card.style.pointerEvents = depth > 0.18 ? 'auto' : 'none';
+      card.style.left = '50%';
+      card.style.top = '50%';
+      card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+      card.style.zIndex = isActive ? 100 : 40 + Math.round((Math.sin(angle) + 1) * 10);
+      card.style.opacity = isActive ? 1 : 0.92;
     });
 
-    animId = requestAnimationFrame(updateOrbit);
+    animId = requestAnimationFrame(updateCircle);
   }
 
-  function open3D() { overlay.classList.add('open'); if (!animId) updateOrbit(); }
+  function open3D() { overlay.classList.add('open'); if (!animId) updateCircle(); }
   function close3D() { overlay.classList.remove('open'); if (animId) { cancelAnimationFrame(animId); animId = null; } }
 
   if (splash) {
@@ -926,7 +907,6 @@
   document.getElementById('a3dCloseBtn').addEventListener('click', close3D);
   document.getElementById('a3dFullSiteBtn').addEventListener('click', close3D);
 
-  // Horizontal Wheel & Swipe Support
   overlay.addEventListener('wheel', (e) => {
     const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     target += delta * 0.0028;
@@ -941,7 +921,7 @@
     if (!isDragging) return;
     const dx = startX - e.clientX;
     if (Math.abs(dx) > 6) moved = true;
-    target += dx * 0.007;
+    target += dx * 0.0065;
     startX = e.clientX;
   });
   window.addEventListener('pointerup', () => {
