@@ -149,14 +149,14 @@
       z-index: 2;
     }
 
-    /* Dynamic Headline & Subheadline Glass Pill (Updated: No Overlap) */
+    /* Dynamic Headline & Subheadline Glass Pill (Cleared below top corners) */
     .a3d-dynamic-head {
       position: fixed;
-      top: 98px;
+      top: 126px;
       left: 50%;
       transform: translateX(-50%);
       text-align: center;
-      z-index: 250;
+      z-index: 230;
       pointer-events: none;
       width: 92%;
       max-width: 440px;
@@ -402,26 +402,59 @@
     }
     .a3d-open { font-size: 10.5px; font-weight: 700; color: #f8fafc; }
 
-    /* Bottom Controls (Clean White SVG Glass Buttons) */
+    /* Controls -> Moved to Top-Right Corner (under menu & close) */
     .a3d-controls-wrap {
-      position: fixed; bottom: 72px; left: 50%;
-      transform: translateX(-50%); text-align: center; z-index: 200;
-      padding: 7px 14px;
-      border-radius: 20px;
-      background: rgba(6, 6, 6, 0.62);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      position: fixed;
+      top: 64px;
+      right: 16px;
+      left: auto;
+      bottom: auto;
+      transform: none;
+      text-align: right;
+      z-index: 260;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(6, 6, 10, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .a3d-controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 6px; }
+    .a3d-controls {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+      margin-bottom: 0;
+    }
     .a3d-ctrl {
-      width: 36px; height: 36px; border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.08); color: #f8fafc;
+      background: rgba(255,255,255,0.08);
+      color: #f8fafc;
       cursor: pointer;
-      display: grid; place-items: center;
+      display: grid;
+      place-items: center;
     }
-    .a3d-ctrl svg { width: 14px; height: 14px; stroke: #f8fafc; fill: none; }
-    .a3d-hint { font-size: 8.5px; letter-spacing: 2px; color: rgba(255,255,255,0.68); margin: 0; white-space: nowrap; }
+    .a3d-ctrl svg { width: 13px; height: 13px; stroke: #f8fafc; fill: none; }
+
+    /* Scroll/Drag Hint -> Moved to Top-Left Corner (under click me!) */
+    .a3d-hint {
+      position: fixed;
+      top: 98px;
+      left: 16px;
+      font-size: 8px;
+      letter-spacing: 1.4px;
+      color: rgba(255, 255, 255, 0.78);
+      background: rgba(6, 6, 10, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin: 0;
+      white-space: nowrap;
+      z-index: 240;
+      pointer-events: none;
+    }
 
     .a3d-bottom {
       position: fixed; bottom: 16px; left: 18px; right: 18px;
@@ -450,8 +483,17 @@
     @media (max-width: 720px) {
       .a3d-credit { display: none; }
       .a3d-dynamic-head {
-        top: 108px;
+        top: 132px;
         padding: 8px 14px;
+      }
+      .a3d-controls-wrap {
+        top: 62px;
+        right: 14px;
+      }
+      .a3d-hint {
+        top: 98px;
+        left: 14px;
+        font-size: 7.5px;
       }
       .a3d-carousel { width: 250px; height: 150px; }
     }
@@ -487,6 +529,8 @@
     <canvas id="a3dBgCanvas"></canvas>
     <div id="a3dGlow"></div>
 
+    <p class="a3d-hint">SCROLL OR DRAG TO EXPLORE</p>
+
     <div class="a3d-dynamic-head" id="a3dDynamicHead">
       <span class="a3d-dh-kicker" id="a3dDhKicker">CORE CAPABILITY</span>
       <h2 class="a3d-dh-title" id="a3dDhTitle">Web Engineering</h2>
@@ -506,10 +550,6 @@
       </div>
     </div>
 
-    <div class="a3d-stage" id="a3dStage">
-      <div class="a3d-carousel" id="a3dCarousel"></div>
-    </div>
-
     <div class="a3d-controls-wrap">
       <div class="a3d-controls">
         <button class="a3d-ctrl" id="a3dPrev" aria-label="Previous">
@@ -520,7 +560,10 @@
           <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="18 13 12 19 6 13"/></svg>
         </button>
       </div>
-      <p class="a3d-hint">SCROLL OR DRAG TO EXPLORE</p>
+    </div>
+
+    <div class="a3d-stage" id="a3dStage">
+      <div class="a3d-carousel" id="a3dCarousel"></div>
     </div>
 
     <div class="a3d-bottom">
