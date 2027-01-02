@@ -39,7 +39,7 @@
     .ws-logo-inner {
       width: 100%; height: 100%;
       border-radius: 19px;
-      background: #ffffff;
+      background: #0a1224;
       display: grid; place-items: center;
       padding: 8px; overflow: hidden;
     }
@@ -76,7 +76,7 @@
     .ws-bar-fill {
       height: 100%; width: 0%;
       background: linear-gradient(90deg, #00E1D9, #38BDF8);
-      animation: wsLoad 1.9s ease forwards;
+      animation: wsLoad 1.8s ease forwards;
     }
     @keyframes wsLoad { to { width: 100%; } }
     .ws-skip {
@@ -90,23 +90,28 @@
       cursor: pointer;
     }
 
-    /* 2. Full-Screen 3D Spiral Overlay */
+    /* 2. Modern Interactive Bento Grid Overlay */
     #avr3dOverlay {
       position: fixed;
       inset: 0;
-      background: #050507;
+      background: #040710;
       color: #f8fafc;
       z-index: 10000;
       display: none;
-      overflow: hidden;
-      user-select: none;
-      touch-action: none;
+      overflow-y: auto;
+      overflow-x: hidden;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
-    #avr3dOverlay.open { display: block; animation: a3dFade 0.3s ease; }
-    @keyframes a3dFade { from { opacity: 0; } to { opacity: 1; } }
+    #avr3dOverlay.open {
+      display: block;
+      animation: bentoFade 0.28s ease;
+    }
+    @keyframes bentoFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    /* Live Starfield / Particle Canvas Background */
+    /* Subtle Starfield & Aurora Glow */
     #a3dBgCanvas {
       position: fixed;
       inset: 0;
@@ -114,368 +119,303 @@
       height: 100vh;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.65;
+      opacity: 0.5;
     }
-
-    /* Moving Ambient Aurora Spotlight */
     #a3dGlow {
-      position: fixed; top: 50%; left: 50%;
-      width: 540px; height: 540px;
-      transform: translate(-50%, -50%);
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      width: 680px;
+      height: 420px;
+      transform: translateX(-50%);
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 225, 217, 0.14), rgba(56, 189, 248, 0.04) 45%, transparent 72%);
+      background: radial-gradient(circle, rgba(0, 225, 217, 0.16), rgba(56, 189, 248, 0.05) 50%, transparent 75%);
       filter: blur(85px);
       pointer-events: none;
       z-index: 1;
-      animation: auroraDrift 11s ease-in-out infinite alternate;
     }
-    @keyframes auroraDrift {
-      0% { transform: translate(-54%, -52%) scale(0.95); }
-      50% { transform: translate(-46%, -48%) scale(1.08); }
-      100% { transform: translate(-50%, -54%) scale(1); }
-    }
-
-    /* Subtle Dark Grid */
     #avr3dOverlay::before {
       content: "";
-      position: fixed; inset: 0;
+      position: fixed;
+      inset: 0;
       background-image:
-        linear-gradient(rgba(255,255,255,0.032) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.032) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(circle at center, black 42%, transparent 92%);
-      -webkit-mask-image: radial-gradient(circle at center, black 42%, transparent 92%);
+        linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at top center, black 35%, transparent 90%);
+      -webkit-mask-image: radial-gradient(circle at top center, black 35%, transparent 90%);
       pointer-events: none;
-      z-index: 2;
+      z-index: 1;
     }
 
-    /* 1. Dynamic Headline & Subheadline -> Top-Right Compact Box (Isolated Zone) */
-    .a3d-dynamic-head {
-      position: fixed;
-      top: 66px;
-      right: 14px;
-      left: auto;
-      transform: none;
-      text-align: right;
-      z-index: 260;
-      pointer-events: none;
-      width: 64%;
-      max-width: 270px;
-      padding: 8px 12px;
-      border-radius: 14px;
-      background: rgba(5, 5, 10, 0.88);
+    /* Container */
+    .bento-shell {
+      position: relative;
+      z-index: 5;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 42px 18px;
+    }
+
+    /* Top Bar */
+    .bento-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: rgba(10, 16, 30, 0.72);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.09);
     }
-    .a3d-dynamic-head.swap {
-      opacity: 0;
-      transform: translateY(-6px);
+    .bento-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .a3d-dh-kicker {
-      display: inline-block;
+    .bento-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: contain;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(0, 225, 217, 0.35);
+      padding: 3px;
+    }
+    .bento-brand-text strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: #f8fafc;
+    }
+    .bento-brand-text span {
+      display: block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 8.5px;
-      font-weight: 800;
-      letter-spacing: 1.6px;
+      font-size: 0.65rem;
       color: #00E1D9;
-      text-transform: uppercase;
-      margin-bottom: 3px;
+      letter-spacing: 0.8px;
     }
-    .a3d-dh-title {
-      font-size: clamp(0.98rem, 3.4vw, 1.3rem);
-      font-weight: 900;
-      color: #f8fafc;
-      margin: 0 0 3px 0;
-      letter-spacing: -0.3px;
-      line-height: 1.15;
+    .bento-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .a3d-dh-sub {
-      font-size: 9.8px;
-      color: #94a3b8;
-      margin: 0;
-      line-height: 1.3;
-    }
-
-    /* Top Header */
-    .a3d-top {
-      position: fixed; top: 0; left: 0; width: 100%;
-      padding: 14px 16px;
-      display: flex; justify-content: space-between; align-items: center;
-      z-index: 200;
-    }
-
-    /* Live Moving 3D Mood Orb (6 Moods, No Sound) */
-    .a3d-brand-wrap {
-      display: flex; align-items: center; gap: 10px;
-      position: relative;
-    }
-    .a3d-mood-orb {
-      width: 50px; height: 50px;
-      border-radius: 50%;
-      display: grid; place-items: center;
-      cursor: pointer;
-      position: relative;
-      z-index: 2;
-      overflow: hidden;
-      background: radial-gradient(circle at 32% 26%, #dcfce7 0%, #22c55e 42%, #052e16 95%);
-      box-shadow:
-        0 10px 26px rgba(34, 197, 94, 0.5),
-        inset 0 4px 10px rgba(255,255,255,0.72),
-        inset 0 -8px 14px rgba(0,0,0,0.55);
-      animation: orbFloat 3.4s ease-in-out infinite;
-      transition: background 0.35s ease, box-shadow 0.35s ease;
-    }
-    @keyframes orbFloat {
-      0%, 100% { transform: translateY(0px) rotate(-6deg) scale(1); }
-      25% { transform: translateY(-4px) rotate(4deg) scale(1.04); }
-      50% { transform: translateY(1px) rotate(8deg) scale(0.98); }
-      75% { transform: translateY(-3px) rotate(-4deg) scale(1.03); }
-    }
-    .a3d-mood-orb::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,0.45) 50%, transparent 65%);
-      animation: orbShine 3.8s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes orbShine {
-      0% { transform: translateX(-80%) rotate(10deg); }
-      50%, 100% { transform: translateX(80%) rotate(10deg); }
-    }
-    .a3d-mood-orb::after {
-      content: "";
-      position: absolute;
-      top: 5px; left: 9px;
-      width: 22px; height: 10px;
-      border-radius: 50%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.1));
-      filter: blur(1px);
-      transform: rotate(-20deg);
-      pointer-events: none;
-    }
-    .a3d-mood-orb:active { transform: scale(0.9) !important; }
-
-    .a3d-mood-orb.mood-0 {
-      background: radial-gradient(circle at 32% 26%, #dcfce7 0%, #22c55e 42%, #052e16 95%);
-      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.55), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
-    }
-    .a3d-mood-orb.mood-1 {
-      background: radial-gradient(circle at 32% 26%, #fee2e2 0%, #ef4444 45%, #450a0a 95%);
-      box-shadow: 0 10px 28px rgba(239, 68, 68, 0.65), inset 0 4px 10px rgba(255,255,255,0.6), inset 0 -8px 14px rgba(0,0,0,0.55);
-    }
-    .a3d-mood-orb.mood-2 {
-      background: radial-gradient(circle at 32% 26%, #fce7f3 0%, #ec4899 45%, #500724 95%);
-      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.5);
-    }
-    .a3d-mood-orb.mood-3 {
-      background: radial-gradient(circle at 32% 26%, #cffafe 0%, #06b6d4 45%, #083344 95%);
-      box-shadow: 0 10px 28px rgba(6, 182, 212, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
-    }
-    .a3d-mood-orb.mood-4 {
-      background: radial-gradient(circle at 32% 26%, #fef3c7 0%, #f59e0b 45%, #451a03 95%);
-      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.6), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
-    }
-    .a3d-mood-orb.mood-5 {
-      background: radial-gradient(circle at 32% 26%, #ede9fe 0%, #8b5cf6 45%, #2e1065 95%);
-      box-shadow: 0 10px 28px rgba(139, 92, 246, 0.65), inset 0 4px 10px rgba(255,255,255,0.7), inset 0 -8px 14px rgba(0,0,0,0.55);
-    }
-
-    .a3d-mood-svg {
-      width: 30px; height: 30px;
-      pointer-events: none;
-      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35));
-      animation: faceLook 4.2s ease-in-out infinite;
-    }
-    @keyframes faceLook {
-      0%, 100% { transform: translate(0px, 0px); }
-      25% { transform: translate(2.5px, -1.5px); }
-      50% { transform: translate(0px, 1.5px); }
-      75% { transform: translate(-2.5px, -1px); }
-    }
-
-    .a3d-click-bubble {
-      position: absolute;
-      top: 56px;
-      left: 0;
-      background: #bef264;
-      color: #052e16;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(190, 242, 100, 0.35);
-      animation: a3dBounce 1.8s ease-in-out infinite;
-      pointer-events: none;
-      transition: background 0.3s ease, color 0.3s ease;
-    }
-    .a3d-click-bubble::before {
-      content: "";
-      position: absolute;
-      top: -4px;
-      left: 18px;
-      width: 8px;
-      height: 8px;
-      background: inherit;
-      transform: rotate(45deg);
-    }
-    @keyframes a3dBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
-    }
-
-    .a3d-top-actions { display: flex; gap: 8px; align-items: center; }
-    .a3d-menu-btn {
-      background: #f5f2e9;
-      color: #111111;
+    .bento-menu-btn {
+      background: #00E1D9;
+      color: #040812;
       border: none;
-      padding: 7px 15px;
+      padding: 8px 15px;
       border-radius: 999px;
-      font-weight: 700;
-      font-size: 12px;
+      font-weight: 800;
+      font-size: 0.78rem;
       cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .a3d-close {
-      background: rgba(255,255,255,0.08);
+    .bento-menu-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0, 225, 217, 0.35);
+    }
+    .bento-close-btn {
+      background: rgba(255,255,255,0.07);
       color: #f8fafc;
-      border: 1px solid rgba(255,255,255,0.16);
-      width: 34px; height: 34px;
+      border: 1px solid rgba(255,255,255,0.14);
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       font-size: 13px;
       cursor: pointer;
-      display: grid; place-items: center;
-    }
-
-    /* 2. Helical Spiral Stage -> Strictly Isolated between Top Headline & Bottom Controls */
-    .a3d-stage {
-      position: fixed;
-      top: 148px;
-      bottom: 132px;
-      left: 0;
-      right: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: grab;
-      z-index: 5;
-      overflow: hidden;
-    }
-    .a3d-stage:active { cursor: grabbing; }
-    .a3d-carousel {
-      position: relative;
-      width: 260px; height: 156px;
-    }
-    .a3d-card {
-      position: absolute; inset: 0;
-      border-radius: 15px;
-      padding: 15px 17px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      color: #f8fafc; text-decoration: none;
-      background: linear-gradient(155deg, rgba(26, 29, 36, 0.96), rgba(16, 17, 21, 0.96));
-      border: 1px solid rgba(255,255,255,0.16);
-      box-shadow: 0 18px 42px rgba(0,0,0,0.88);
-      overflow: hidden;
-      cursor: pointer;
-      will-change: transform, opacity;
-      transition: border-color 0.25s ease, background 0.25s ease;
-    }
-    .a3d-card::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2.5px;
-      background: var(--accent, #00E1D9);
-    }
-    .a3d-card.is-active {
-      background: linear-gradient(155deg, rgba(31, 35, 44, 0.98), rgba(19, 21, 26, 0.98));
-      border-color: rgba(255,255,255,0.34);
-      box-shadow: 0 26px 65px rgba(0,0,0,0.95);
-    }
-    .a3d-card-top { display: flex; justify-content: space-between; align-items: center; }
-    .a3d-badge {
-      font-size: 8px; font-weight: 800; letter-spacing: 0.8px;
-      padding: 2px 8px; border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-      color: var(--accent, #00E1D9);
-    }
-    .a3d-num { font-size: 9.5px; font-weight: 700; color: rgba(255,255,255,0.4); }
-    .a3d-card h2 { font-size: 16.5px; font-weight: 800; margin: 0 0 4px 0; letter-spacing: -0.2px; }
-    .a3d-card p { font-size: 11px; color: #a1a1aa; margin: 0; line-height: 1.38; }
-    .a3d-card-foot {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-top: 7px; border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    .a3d-metric {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9.5px; color: var(--accent, #00E1D9); font-weight: 700;
-    }
-    .a3d-open { font-size: 10.5px; font-weight: 700; color: #f8fafc; }
-
-    /* 3. Drag & Scroll Controls -> Bottom-Left Box (Isolated Zone) */
-    .a3d-controls-wrap {
-      position: fixed;
-      bottom: 64px;
-      left: 14px;
-      right: auto;
-      top: auto;
-      transform: none;
-      text-align: left;
-      z-index: 260;
-      padding: 8px 12px;
-      border-radius: 16px;
-      background: rgba(6, 6, 10, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-    }
-    .a3d-controls {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-start;
-      margin-bottom: 5px;
-    }
-    .a3d-ctrl {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.08);
-      color: #f8fafc;
-      cursor: pointer;
       display: grid;
       place-items: center;
+      transition: background 0.2s ease;
     }
-    .a3d-ctrl svg { width: 13px; height: 13px; stroke: #f8fafc; fill: none; }
+    .bento-close-btn:hover { background: rgba(255,255,255,0.15); }
 
-    /* Hint Text inside Bottom-Left Controls Box */
-    .a3d-hint {
-      position: static;
-      font-size: 7.5px;
-      letter-spacing: 1.2px;
-      color: rgba(255, 255, 255, 0.78);
-      background: transparent;
-      border: none;
-      padding: 0;
-      margin: 0;
-      white-space: nowrap;
-      pointer-events: none;
+    /* Hero Header inside Hub */
+    .bento-hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .bento-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: #10B981;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .bento-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 8px #10B981;
+    }
+    .bento-hero h1 {
+      font-size: clamp(1.55rem, 4.5vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      margin: 0 0 8px 0;
+      background: linear-gradient(135deg, #ffffff 35%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .bento-hero p {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      max-width: 560px;
+      margin: 0 auto 18px auto;
     }
 
-    .a3d-bottom {
-      position: fixed; bottom: 14px; left: 16px; right: 16px;
-      display: flex; justify-content: space-between; align-items: center; z-index: 200;
+    /* Filter Tabs */
+    .bento-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
     }
-    .a3d-bio { display: flex; align-items: center; gap: 10px; }
-    .a3d-bio img {
-      width: 34px; height: 34px; border-radius: 50%;
-      object-fit: contain; background: #fff; padding: 3px;
+    .bento-filter-btn {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #94a3b8;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .a3d-bio small { display: block; font-size: 8px; color: #71717a; letter-spacing: 1px; font-weight: 700; }
-    .a3d-bio strong { display: block; font-size: 11.5px; color: #f4f4f5; }
-    .a3d-credit { font-size: 10px; color: #52525b; font-weight: 600; }
+    .bento-filter-btn:hover {
+      border-color: rgba(0, 225, 217, 0.45);
+      color: #f8fafc;
+    }
+    .bento-filter-btn.active {
+      background: rgba(0, 225, 217, 0.14);
+      border-color: #00E1D9;
+      color: #00E1D9;
+      box-shadow: 0 0 18px rgba(0, 225, 217, 0.22);
+    }
 
+    /* Responsive Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .bento-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #f8fafc;
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(16, 24, 42, 0.84), rgba(9, 13, 24, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow: hidden;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+      min-height: 165px;
+    }
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent, #00E1D9), transparent);
+      opacity: 0.7;
+    }
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent, #00E1D9);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 225, 217, 0.14);
+    }
+    .bento-card.span-8 { grid-column: span 8; }
+    .bento-card.span-6 { grid-column: span 6; }
+    .bento-card.span-4 { grid-column: span 4; }
+    .bento-card.hidden { display: none; }
+
+    .bento-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .bento-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      color: var(--accent, #00E1D9);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .bento-arrow {
+      font-size: 0.9rem;
+      color: #64748b;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .bento-card:hover .bento-arrow {
+      color: var(--accent, #00E1D9);
+      transform: translate(2px, -2px);
+    }
+    .bento-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0 0 6px 0;
+      letter-spacing: -0.3px;
+    }
+    .bento-card p {
+      font-size: 0.84rem;
+      color: #94a3b8;
+      margin: 0 0 14px 0;
+      line-height: 1.48;
+    }
+    .bento-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      font-size: 0.74rem;
+    }
+    .bento-metric {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--accent, #00E1D9);
+    }
+    .bento-cta {
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+
+    /* Footer Row */
+    .bento-foot {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+
+    /* Navbar Trigger Pill */
     .nav-3d-pill {
       background: rgba(0, 225, 217, 0.14);
       color: #00E1D9;
@@ -487,24 +427,25 @@
       cursor: pointer;
     }
 
-    @media (max-width: 720px) {
-      .a3d-credit { display: none; }
-      .a3d-dynamic-head {
-        top: 66px;
-        right: 12px;
-        width: 63%;
-        padding: 8px 12px;
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .bento-card.span-8,
+      .bento-card.span-6,
+      .bento-card.span-4 {
+        grid-column: span 6;
       }
-      .a3d-stage {
-        top: 150px;
-        bottom: 132px;
+    }
+    @media (max-width: 600px) {
+      .bento-shell { padding: 14px 12px 36px 12px; }
+      .bento-top { padding: 10px 12px; margin-bottom: 18px; }
+      .bento-grid { grid-template-columns: 1fr; gap: 12px; }
+      .bento-card.span-8,
+      .bento-card.span-6,
+      .bento-card.span-4 {
+        grid-column: span 1;
+        min-height: 145px;
+        padding: 16px;
       }
-      .a3d-controls-wrap {
-        bottom: 62px;
-        left: 12px;
-        padding: 7px 10px;
-      }
-      .a3d-carousel { width: 246px; height: 148px; }
     }
   `;
   document.head.appendChild(style);
@@ -519,78 +460,159 @@
       <div class="ws-logo-ring">
         <div class="ws-logo-inner"><img src="avr-logo.png" alt="AVR Tech Labs" /></div>
       </div>
-      <div class="ws-kicker">INITIALIZING EXPERIENCE</div>
+      <div class="ws-kicker">AVR TECH LABS</div>
       <h1 class="ws-title">Welcome to AVR Tech Labs</h1>
-      <p class="ws-sub">Architecting High-Performance Digital Ecosystems • Scalable Web & Mobile Engineering</p>
+      <p class="ws-sub">Scalable Web Platforms, Mobile Apps & Custom Institutional ERP Systems</p>
       <div class="ws-bar"><div class="ws-bar-fill"></div></div>
-      <button class="ws-skip" id="wsSkipBtn">Skip Intro →</button>
+      <button class="ws-skip" id="wsSkipBtn">Enter Hub →</button>
     `;
     document.body.appendChild(splash);
   }
 
-  const pauseIconSvg = `<svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>`;
-  const playIconSvg = `<svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round"><polygon points="8,5 19,12 8,19" fill="#f8fafc"/></svg>`;
+  // Bento Grid Data (Business-Focused)
+  const items = [
+    {
+      cat: "services", span: "span-8", badge: "CORE SERVICE",
+      title: "Full-Stack Web Engineering",
+      desc: "High-speed React.js portals, Node.js REST APIs, and scalable MongoDB cloud architectures built for modern businesses.",
+      metric: "2–3 Weeks Delivery", cta: "Explore Specs", accent: "#00E1D9", link: "services.html#web"
+    },
+    {
+      cat: "services", span: "span-4", badge: "MOBILE APPS",
+      title: "React Native Mobile",
+      desc: "Cross-platform Android & iOS applications engineered with Expo CLI for 60 FPS fluidity.",
+      metric: "Android + iOS", cta: "View Details", accent: "#38BDF8", link: "services.html#mobile"
+    },
+    {
+      cat: "projects", span: "span-6", badge: "LIVE PROJECT • ERP",
+      title: "Sri Bharathi EM School ERP",
+      desc: "Complete institutional management: student attendance, automated WhatsApp absent alerts, fee ledgers, and report cards.",
+      metric: "Live on Netlify", cta: "Open Portal", accent: "#A855F7", link: "https://sri-bharathi-em-school.netlify.app/"
+    },
+    {
+      cat: "projects", span: "span-6", badge: "LIVE PROJECT • PORTAL",
+      title: "PSO Career Hub",
+      desc: "Bilingual Telugu & English student guidance platform with A-to-Z roadmaps, calculators, and Firebase real-time updates.",
+      metric: "Live Portal", accent: "#10B981", cta: "Open Portal", link: "https://avr-tech-labs.github.io/PSO-ORG/"
+    },
+    {
+      cat: "tools", span: "span-4", badge: "FINTECH UTILITY",
+      title: "FinCalc Hub",
+      desc: "Zero-latency financial planning and daily utility calculators running smoothly in the browser.",
+      metric: "Live Tool", cta: "Launch Tool", accent: "#F59E0B", link: "https://avr-tech-labs.github.io/fincalc-hub/"
+    },
+    {
+      cat: "services", span: "span-4", badge: "DESIGN SYSTEM",
+      title: "UI/UX Re-Engineering",
+      desc: "Dark/light dual-theme redesigns with modern glassmorphism focused on client trust and conversions.",
+      metric: "1–2 Weeks", cta: "View Specs", accent: "#EC4899", link: "services.html#uiux"
+    },
+    {
+      cat: "tools", span: "span-4", badge: "INTERACTIVE TOOL",
+      title: "Project Cost Estimator",
+      desc: "Calculate your ballpark investment and sprint timeline instantly before booking a consultation.",
+      metric: "Instant Quote", cta: "Calculate", accent: "#F43F5E", link: "index.html#estimator"
+    }
+  ];
 
-  // 3D Spiral Overlay HTML
+  // Overlay HTML
   const overlay = document.createElement('div');
   overlay.id = 'avr3dOverlay';
   overlay.innerHTML = `
     <canvas id="a3dBgCanvas"></canvas>
     <div id="a3dGlow"></div>
 
-    <div class="a3d-dynamic-head" id="a3dDynamicHead">
-      <span class="a3d-dh-kicker" id="a3dDhKicker">CORE CAPABILITY</span>
-      <h2 class="a3d-dh-title" id="a3dDhTitle">Web Engineering</h2>
-      <p class="a3d-dh-sub" id="a3dDhSub">Scalable React.js, Node.js & REST API ecosystems.</p>
-    </div>
-
-    <div class="a3d-top">
-      <div class="a3d-brand-wrap">
-        <div class="a3d-mood-orb mood-0" id="a3dMoodOrb" title="Click me!">
-          <svg class="a3d-mood-svg" id="a3dMoodSvg" viewBox="0 0 64 64"></svg>
+    <div class="bento-shell">
+      <div class="bento-top">
+        <div class="bento-brand">
+          <img src="avr-logo.png" alt="AVR Tech Labs" />
+          <div class="bento-brand-text">
+            <strong>AVR TECH LABS</strong>
+            <span>SOLUTIONS & LIVE HUB</span>
+          </div>
         </div>
-        <div class="a3d-click-bubble" id="a3dClickBubble">click me!</div>
-      </div>
-      <div class="a3d-top-actions">
-        <button class="a3d-menu-btn" id="a3dFullSiteBtn">menu &bull;</button>
-        <button class="a3d-close" id="a3dCloseBtn">✕</button>
-      </div>
-    </div>
-
-    <div class="a3d-controls-wrap">
-      <div class="a3d-controls">
-        <button class="a3d-ctrl" id="a3dPrev" aria-label="Previous">
-          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></svg>
-        </button>
-        <button class="a3d-ctrl" id="a3dPause" aria-label="Pause or Play">${pauseIconSvg}</button>
-        <button class="a3d-ctrl" id="a3dNext" aria-label="Next">
-          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="18 13 12 19 6 13"/></svg>
-        </button>
-      </div>
-      <p class="a3d-hint">SCROLL OR DRAG</p>
-    </div>
-
-    <div class="a3d-stage" id="a3dStage">
-      <div class="a3d-carousel" id="a3dCarousel"></div>
-    </div>
-
-    <div class="a3d-bottom">
-      <div class="a3d-bio">
-        <img src="avr-logo.png" alt="AVR Tech Labs" />
-        <div>
-          <small>AVR TECH LABS</small>
-          <strong>Web, Mobile & ERP Engineering.</strong>
+        <div class="bento-top-actions">
+          <button class="bento-menu-btn" id="bentoFullSiteBtn">Full Website →</button>
+          <button class="bento-close-btn" id="bentoCloseBtn" aria-label="Close">✕</button>
         </div>
       </div>
-      <div class="a3d-credit">© 2026 AVR TECH LABS</div>
+
+      <div class="bento-hero">
+        <div class="bento-status"><span class="bento-dot"></span> Accepting New Projects • 99.9% Uptime Architecture</div>
+        <h1>Digital Products Built to Scale</h1>
+        <p>Browse our core engineering services, live deployed portals, and interactive tools in one clean hub.</p>
+      </div>
+
+      <div class="bento-filters" id="bentoFilters">
+        <button class="bento-filter-btn active" data-filter="all">All (7)</button>
+        <button class="bento-filter-btn" data-filter="services">Services (3)</button>
+        <button class="bento-filter-btn" data-filter="projects">Live Projects (2)</button>
+        <button class="bento-filter-btn" data-filter="tools">Tools (2)</button>
+      </div>
+
+      <div class="bento-grid" id="bentoGrid"></div>
+
+      <div class="bento-foot">
+        <span>© 2027 AVR Tech Labs • Anantapur, Andhra Pradesh</span>
+        <span>Web • Mobile • Institutional ERP</span>
+      </div>
     </div>
   `;
   document.body.appendChild(overlay);
 
-  // Live Ambient Starfield Background Canvas
+  // Render Bento Cards
+  const grid = document.getElementById('bentoGrid');
+  items.forEach((item) => {
+    const card = document.createElement('a');
+    card.className = `bento-card ${item.span}`;
+    card.setAttribute('data-cat', item.cat);
+    card.href = item.link;
+    if (item.link.startsWith('http')) {
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+    } else {
+      card.addEventListener('click', closeHub);
+    }
+    card.style.setProperty('--accent', item.accent);
+    card.innerHTML = `
+      <div>
+        <div class="bento-card-top">
+          <span class="bento-badge">${item.badge}</span>
+          <span class="bento-arrow">↗</span>
+        </div>
+        <h3>${item.title}</h3>
+        <p>${item.desc}</p>
+      </div>
+      <div class="bento-card-foot">
+        <span class="bento-metric">${item.metric}</span>
+        <span class="bento-cta">${item.cta} →</span>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // Filter Logic
+  const filterBtns = overlay.querySelectorAll('.bento-filter-btn');
+  const cards = overlay.querySelectorAll('.bento-card');
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.getAttribute('data-filter');
+      cards.forEach((c) => {
+        if (f === 'all' || c.getAttribute('data-cat') === f) {
+          c.classList.remove('hidden');
+        } else {
+          c.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Subtle Ambient Particle Background
   const bgCanvas = document.getElementById('a3dBgCanvas');
   const bgCtx = bgCanvas.getContext('2d');
-  let bgParticles = [];
+  let bgParticles = [], animId = null;
 
   function resizeBg() {
     bgCanvas.width = window.innerWidth;
@@ -599,15 +621,15 @@
   resizeBg();
   window.addEventListener('resize', resizeBg);
 
-  const particleCount = window.innerWidth < 720 ? 34 : 58;
-  for (let i = 0; i < particleCount; i++) {
+  const count = window.innerWidth < 720 ? 28 : 48;
+  for (let i = 0; i < count; i++) {
     bgParticles.push({
       x: Math.random() * bgCanvas.width,
       y: Math.random() * bgCanvas.height,
-      r: Math.random() * 1.6 + 0.5,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: (Math.random() - 0.5) * 0.28,
-      alpha: Math.random() * 0.55 + 0.2,
+      r: Math.random() * 1.4 + 0.4,
+      vx: (Math.random() - 0.5) * 0.22,
+      vy: (Math.random() - 0.5) * 0.22,
+      alpha: Math.random() * 0.45 + 0.15,
       color: i % 3 === 0 ? 'rgba(0, 225, 217,' : 'rgba(255, 255, 255,'
     });
   }
@@ -622,241 +644,49 @@
       if (p.x > bgCanvas.width) p.x = 0;
       if (p.y < 0) p.y = bgCanvas.height;
       if (p.y > bgCanvas.height) p.y = 0;
-
       bgCtx.beginPath();
       bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       bgCtx.fillStyle = `${p.color} ${p.alpha})`;
       bgCtx.fill();
     }
+    animId = requestAnimationFrame(renderBg);
   }
 
-  // 6 Realistic Moving SVG Faces (No Sound)
-  const moods = [
-    { name: 'smile', bubbleBg: '#bef264', bubbleColor: '#052e16', svg: `<circle cx="22" cy="26" r="4.5" fill="#052e16"/><circle cx="42" cy="26" r="4.5" fill="#052e16"/><path d="M16 38 Q32 54 48 38" stroke="#052e16" stroke-width="5.5" stroke-linecap="round" fill="none"/>` },
-    { name: 'angry', bubbleBg: '#fca5a5', bubbleColor: '#450a0a', svg: `<path d="M14 20 L28 26" stroke="#450a0a" stroke-width="5" stroke-linecap="round"/><path d="M50 20 L36 26" stroke="#450a0a" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="30" r="3.8" fill="#450a0a"/><circle cx="42" cy="30" r="3.8" fill="#450a0a"/><path d="M18 47 Q32 37 46 47" stroke="#450a0a" stroke-width="5" stroke-linecap="round" fill="none"/>` },
-    { name: 'love', bubbleBg: '#fbcfe8', bubbleColor: '#500724', svg: `<path d="M22 31 C22 25 14 21 14 16 C14 12 18 11 22 15 C26 11 30 12 30 16 C30 21 22 25 22 31 Z" fill="#881337"/><path d="M42 31 C42 25 34 21 34 16 C34 12 38 11 42 15 C46 11 50 12 50 16 C50 21 42 25 42 31 Z" fill="#881337"/><path d="M18 40 Q32 52 46 40" stroke="#500724" stroke-width="5" stroke-linecap="round" fill="none"/>` },
-    { name: 'cool', bubbleBg: '#a5f3fc', bubbleColor: '#083344', svg: `<rect x="11" y="21" width="18" height="12" rx="4" fill="#083344"/><rect x="35" y="21" width="18" height="12" rx="4" fill="#083344"/><line x1="29" y1="26" x2="35" y2="26" stroke="#083344" stroke-width="4"/><path d="M20 44 Q32 50 44 42" stroke="#083344" stroke-width="4.5" stroke-linecap="round" fill="none"/>` },
-    { name: 'wink', bubbleBg: '#fde68a', bubbleColor: '#451a03', svg: `<circle cx="22" cy="26" r="4.5" fill="#451a03"/><path d="M36 27 Q42 20 48 27" stroke="#451a03" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M18 40 Q32 52 46 40" stroke="#451a03" stroke-width="5" stroke-linecap="round" fill="none"/>` },
-    { name: 'shock', bubbleBg: '#ddd6fe', bubbleColor: '#2e1065', svg: `<circle cx="22" cy="25" r="5.5" fill="#2e1065"/><circle cx="42" cy="25" r="5.5" fill="#2e1065"/><ellipse cx="32" cy="44" rx="7" ry="9" fill="#2e1065"/>` }
-  ];
-
-  let moodIdx = 0;
-  const moodOrb = document.getElementById('a3dMoodOrb');
-  const moodSvg = document.getElementById('a3dMoodSvg');
-  const clickBubble = document.getElementById('a3dClickBubble');
-
-  function applyMood(idx) {
-    const m = moods[idx];
-    moodOrb.className = `a3d-mood-orb mood-${idx}`;
-    moodSvg.innerHTML = m.svg;
-    clickBubble.style.background = m.bubbleBg;
-    clickBubble.style.color = m.bubbleColor;
-    clickBubble.textContent = idx === 0 ? 'click me!' : m.name + '!';
+  function openHub() {
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (!animId) renderBg();
   }
-  applyMood(0);
-  moodOrb.addEventListener('click', () => {
-    moodIdx = (moodIdx + 1) % moods.length;
-    applyMood(moodIdx);
-  });
+  function closeHub() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    if (animId) { cancelAnimationFrame(animId); animId = null; }
+  }
 
-  // Add subtle 3D pill in 2D Navbar
+  // Add Hub pill in Navbar
   const navActions = document.querySelector('.nav-actions');
   if (navActions) {
-    const nav3dBtn = document.createElement('button');
-    nav3dBtn.className = 'nav-3d-pill';
-    nav3dBtn.textContent = '3D';
-    nav3dBtn.title = 'Open 3D Showcase';
-    nav3dBtn.addEventListener('click', open3D);
-    navActions.prepend(nav3dBtn);
+    const hubBtn = document.createElement('button');
+    hubBtn.className = 'nav-3d-pill';
+    hubBtn.textContent = 'Hub';
+    hubBtn.title = 'Open Solutions Bento Hub';
+    hubBtn.addEventListener('click', openHub);
+    navActions.prepend(hubBtn);
   }
-
-  // 7 Items for the full helical spiral with dynamic Headlines & Subheadlines
-  const items = [
-    {
-      badge: "WEB APPS", title: "Full-Stack Web Apps", desc: "React.js, Node.js APIs & MongoDB cloud portals.",
-      metric: "2–3 Weeks", accent: "#00E1D9", link: "services.html#web",
-      kicker: "CORE CAPABILITY", headline: "Web Engineering", subhead: "Scalable React.js, Node.js & REST API ecosystems."
-    },
-    {
-      badge: "MOBILE APPS", title: "React Native Mobile", desc: "Android & iOS apps built with Expo CLI.",
-      metric: "60 FPS", accent: "#38BDF8", link: "services.html#mobile",
-      kicker: "CROSS-PLATFORM", headline: "Mobile App Development", subhead: "Native-feel Android & iOS apps from a single codebase."
-    },
-    {
-      badge: "SCHOOL ERP", title: "Sri Bharathi ERP", desc: "Attendance, fees, report cards & WhatsApp alerts.",
-      metric: "Live Portal", accent: "#A855F7", link: "https://sri-bharathi-em-school.netlify.app/",
-      kicker: "LIVE PROJECT", headline: "School Management ERP", subhead: "Digitizing attendance, fee ledgers & parent alerts."
-    },
-    {
-      badge: "CAREER HUB", title: "PSO Career Hub", desc: "Roadmaps, calculators & Firebase live updates.",
-      metric: "Live Portal", accent: "#10B981", link: "https://avr-tech-labs.github.io/PSO-ORG/",
-      kicker: "LIVE PROJECT", headline: "Public Service Org Portal", subhead: "Bilingual student roadmaps & live Firebase guidance."
-    },
-    {
-      badge: "FINTECH", title: "FinCalc Hub", desc: "Zero-latency financial planning calculators.",
-      metric: "Live Tool", accent: "#F59E0B", link: "https://avr-tech-labs.github.io/fincalc-hub/",
-      kicker: "LIVE UTILITY", headline: "FinTech Calculator Suite", subhead: "Instant browser-based financial planning tools."
-    },
-    {
-      badge: "UI/UX DESIGN", title: "UI/UX Re-Engineering", desc: "Dual themes & high-conversion interfaces.",
-      metric: "1–2 Weeks", accent: "#EC4899", link: "services.html#uiux",
-      kicker: "DESIGN SYSTEM", headline: "Modern UI/UX Redesign", subhead: "Sleek dark/light interfaces built for conversions."
-    },
-    {
-      badge: "ESTIMATOR", title: "Cost Estimator", desc: "Instant timeline & budget quote calculator.",
-      metric: "Instant Quote", accent: "#F43F5E", link: "index.html#estimator",
-      kicker: "INTERACTIVE TOOL", headline: "Project Budget Estimator", subhead: "Get a quick timeline & ballpark cost estimate."
-    }
-  ];
-
-  const carousel = document.getElementById('a3dCarousel');
-  const stage = document.getElementById('a3dStage');
-  let progress = 0, target = 0, isPaused = false, isDragging = false, moved = false, startY = 0, animId = null, lastIdx = -1;
-
-  const cards = items.map((item, i) => {
-    const el = document.createElement('a');
-    el.className = 'a3d-card';
-    el.href = item.link;
-    if (item.link.startsWith('http')) { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
-    el.style.setProperty('--accent', item.accent);
-    el.innerHTML = `
-      <div class="a3d-card-top">
-        <span class="a3d-badge">${item.badge}</span>
-        <span class="a3d-num">${String(i + 1).padStart(2, '0')}</span>
-      </div>
-      <div>
-        <h2>${item.title}</h2>
-        <p>${item.desc}</p>
-      </div>
-      <div class="a3d-card-foot">
-        <span class="a3d-metric">${item.metric}</span>
-        <span class="a3d-open">Open ↗</span>
-      </div>
-    `;
-    el.addEventListener('click', (e) => {
-      if (moved) { e.preventDefault(); return; }
-      if (!item.link.startsWith('http')) close3D();
-    });
-    carousel.appendChild(el);
-    return el;
-  });
-
-  function updateSpiral() {
-    renderBg();
-    if (!isPaused && !isDragging) target += 0.0055;
-    progress += (target - progress) * 0.09;
-    const total = cards.length;
-    const isMobile = window.innerWidth < 720;
-
-    const activeIdx = ((Math.round(progress) % total) + total) % total;
-    if (activeIdx !== lastIdx) {
-      lastIdx = activeIdx;
-      cards.forEach((c, idx) => c.classList.toggle('is-active', idx === activeIdx));
-
-      // Dynamic Headline & Subheadline update
-      const activeItem = items[activeIdx];
-      const headWrap = document.getElementById('a3dDynamicHead');
-      const kickerEl = document.getElementById('a3dDhKicker');
-      const titleEl = document.getElementById('a3dDhTitle');
-      const subEl = document.getElementById('a3dDhSub');
-
-      if (headWrap && activeItem) {
-        headWrap.classList.add('swap');
-        setTimeout(() => {
-          kickerEl.textContent = activeItem.kicker;
-          kickerEl.style.color = activeItem.accent;
-          titleEl.textContent = activeItem.headline;
-          subEl.textContent = activeItem.subhead;
-          headWrap.classList.remove('swap');
-        }, 160);
-      }
-    }
-
-    cards.forEach((card, i) => {
-      let offset = (i - progress) % total;
-      if (offset > total / 2) offset -= total;
-      if (offset < -total / 2) offset += total;
-
-      const dist = Math.abs(offset);
-      const theta = offset * (isMobile ? 0.92 : 0.85);
-      const radiusX = isMobile ? 140 : 290;
-      const x = Math.sin(theta) * radiusX;
-      const depth = Math.cos(theta);
-      const y = offset * (isMobile ? 96 : 118);
-
-      const scale = isMobile
-        ? 0.48 + (depth + 1) * 0.24
-        : 0.52 + (depth + 1) * 0.25;
-
-      const rotY = -Math.sin(theta) * (isMobile ? 34 : 38);
-      const rotZ = offset * (isMobile ? 3.2 : 2.2);
-
-      card.style.transform = `perspective(900px) translate3d(${x}px, ${y}px, 0px) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
-      card.style.opacity = Math.max(0.24, 0.34 + (depth + 1) * 0.35);
-      card.style.zIndex = Math.round(50 + depth * 45);
-      card.style.filter = depth < 0.35 ? `blur(${Math.min(2.2, (0.35 - depth) * 2.2)}px)` : 'none';
-      card.style.pointerEvents = dist > 2.8 ? 'none' : 'auto';
-    });
-    animId = requestAnimationFrame(updateSpiral);
-  }
-
-  function open3D() { overlay.classList.add('open'); if (!animId) updateSpiral(); }
-  function close3D() { overlay.classList.remove('open'); if (animId) { cancelAnimationFrame(animId); animId = null; } }
 
   if (splash) {
-    const finishSplash = () => { splash.classList.add('hide'); open3D(); };
-    const splashTimer = setTimeout(finishSplash, 2000);
+    const finishSplash = () => { splash.classList.add('hide'); openHub(); };
+    const splashTimer = setTimeout(finishSplash, 1900);
     document.getElementById('wsSkipBtn').addEventListener('click', () => {
-      clearTimeout(splashTimer); finishSplash();
+      clearTimeout(splashTimer);
+      finishSplash();
     });
   }
 
-  document.getElementById('a3dCloseBtn').addEventListener('click', close3D);
-  document.getElementById('a3dFullSiteBtn').addEventListener('click', close3D);
-
-  overlay.addEventListener('wheel', (e) => { target += e.deltaY * 0.0025; });
-  stage.addEventListener('pointerdown', (e) => { isDragging = true; moved = false; startY = e.clientY; });
-  window.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-    if (Math.abs(startY - e.clientY) > 6) moved = true;
-    target += (startY - e.clientY) * 0.006;
-    startY = e.clientY;
-  });
-  window.addEventListener('pointerup', () => {
-    if (!isDragging) return;
-    isDragging = false;
-    target = Math.round(target);
-  });
-
-  const pauseBtn = document.getElementById('a3dPause');
-  document.getElementById('a3dPrev').addEventListener('click', () => target = Math.round(target) - 1);
-  document.getElementById('a3dNext').addEventListener('click', () => target = Math.round(target) + 1);
-  pauseBtn.addEventListener('click', () => {
-    isPaused = !isPaused;
-    pauseBtn.innerHTML = isPaused ? playIconSvg : pauseIconSvg;
-  });
+  document.getElementById('bentoCloseBtn').addEventListener('click', closeHub);
+  document.getElementById('bentoFullSiteBtn').addEventListener('click', closeHub);
 
   window.addEventListener('keydown', (e) => {
-    if (!overlay.classList.contains('open')) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') target = Math.round(target) + 1;
-    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') target = Math.round(target) - 1;
-    else if (e.key === ' ') {
-      e.preventDefault();
-      isPaused = !isPaused;
-      pauseBtn.innerHTML = isPaused ? playIconSvg : pauseIconSvg;
-    }
-    else if (e.key === 'Escape') close3D();
-  });
-
-  // Subtle 3D Mouse Tilt on All 2D Cards
-  const tiltTargets = document.querySelectorAll('.service-box, .why-card, .project-showcase-card, .process-card, .matrix-item, .insight-card, .testimonial-card');
-  tiltTargets.forEach((el) => {
-    el.addEventListener('mousemove', (e) => {
-      const rect = el.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      el.style.transform = `perspective(900px) rotateX(${y * -6}deg) rotateY(${x * 6}deg) translateY(-6px)`;
-    });
-    el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeHub();
   });
 })();
