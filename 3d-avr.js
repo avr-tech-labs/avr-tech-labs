@@ -632,11 +632,6 @@
       badge: "BROWSER GAME", title: "Memory Card Game", desc: "Smooth flip animations, move tracking & responsive UI.",
       metric: "Interactive", accent: "#00E1D9", link: "https://avr-tech-labs.github.io/Matching-card-game/",
       kicker: "PROOF PROJECT 06", headline: "Memory Matching Game", subhead: "CSS 3D card flip game with move counter."
-    },
-    {
-      badge: "ARCADE GAME", title: "Bricks Game", desc: "Classic brick-breaker physics & live score tracking.",
-      metric: "Interactive", accent: "#F43F5E", link: "https://avr-tech-labs.github.io/bricks-game/",
-      kicker: "PROOF PROJECT 07", headline: "Bricks Arcade Game", subhead: "Smooth HTML5 game loop & collision physics."
     }
   ];
 
