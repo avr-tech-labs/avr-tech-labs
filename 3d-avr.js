@@ -149,17 +149,24 @@
       z-index: 2;
     }
 
-    /* Dynamic Headline & Subheadline for Active Card */
+    /* Dynamic Headline & Subheadline Glass Pill (Updated: No Overlap) */
     .a3d-dynamic-head {
       position: fixed;
-      top: 76px;
+      top: 98px;
       left: 50%;
       transform: translateX(-50%);
       text-align: center;
-      z-index: 150;
+      z-index: 250;
       pointer-events: none;
-      width: 90%;
-      max-width: 480px;
+      width: 92%;
+      max-width: 440px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: rgba(5, 5, 10, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .a3d-dynamic-head.swap {
@@ -442,7 +449,10 @@
 
     @media (max-width: 720px) {
       .a3d-credit { display: none; }
-      .a3d-dynamic-head { top: 72px; }
+      .a3d-dynamic-head {
+        top: 108px;
+        padding: 8px 14px;
+      }
       .a3d-carousel { width: 250px; height: 150px; }
     }
   `;
