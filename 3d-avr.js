@@ -311,6 +311,24 @@
     }
 
     .a3d-top-actions { display: flex; gap: 8px; align-items: center; }
+    .a3d-sound-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 13px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.25s ease;
+    }
+    .a3d-sound-btn.playing {
+      border-color: #00E1D9;
+      color: #00E1D9;
+      box-shadow: 0 0 14px rgba(0, 225, 217, 0.45);
+    }
     .a3d-menu-btn {
       background: #f5f2e9;
       color: #111111;
@@ -586,7 +604,7 @@
     },
     {
       badge: "PORTFOLIO", title: "Work", desc: "Explore all live portals, apps & browser games.",
-      metric: "7 Live", accent: "#EC4899", link: "index.html#portfolio",
+      metric: "8 Live", accent: "#EC4899", link: "index.html#portfolio",
       kicker: "PROOF OF WORK", headline: "Featured Projects", subhead: "Explore PSO Hub, School ERP, FinCalc & more."
     },
     {
@@ -601,7 +619,7 @@
     }
   ];
 
-  // 7 Proof of Projects (Live Deployed Apps & Games)
+  // 8 Proof of Projects (Live Deployed Apps, Utilities & Games)
   const projectItems = [
     {
       badge: "CAREER PORTAL", title: "PSO Career Hub", desc: "Bilingual roadmaps, calculators & Firebase live updates.",
@@ -634,13 +652,18 @@
       kicker: "PROOF PROJECT 06", headline: "Memory Matching Game", subhead: "CSS 3D card flip game with move counter."
     },
     {
+      badge: "ARCADE GAME", title: "Bricks Game", desc: "Classic brick-breaker physics & live score tracking.",
+      metric: "Interactive", accent: "#F43F5E", link: "https://avr-tech-labs.github.io/bricks-game/",
+      kicker: "PROOF PROJECT 07", headline: "Bricks Arcade Game", subhead: "Smooth HTML5 game loop & collision physics."
+    },
+    {
       badge: "PDF & IMAGE", title: "Image & PDF Tools", desc: "Client-side image & PDF utility tools suite.",
       metric: "Live Suite", accent: "#06B6D4", link: "https://avr-tech-labs.github.io/image-and-pdf-tools/",
       kicker: "PROOF PROJECT 08", headline: "Image & PDF Tools", subhead: "Fast browser-based image & PDF utility hub."
-     }
+    }
   ];
 
-  // Combine all 15 cards into the 3D Spiral
+  // Combine all 16 cards into the 3D Spiral
   const items = [...navItems, ...projectItems];
 
   // 3D Spiral Overlay HTML
@@ -664,6 +687,7 @@
         <div class="a3d-click-bubble" id="a3dClickBubble">click me!</div>
       </div>
       <div class="a3d-top-actions">
+        <button class="a3d-sound-btn" id="a3dSoundBtn" title="Toggle BGM">🔇</button>
         <button class="a3d-menu-btn" id="a3dFullSiteBtn">menu &bull;</button>
         <button class="a3d-close" id="a3dCloseBtn">✕</button>
       </div>
@@ -933,6 +957,30 @@
     else if (e.key === 'Escape') {
       if (menuDrawer.classList.contains('open')) menuDrawer.classList.remove('open');
       else close3D();
+    }
+  });
+
+  // Custom bgm.mp3 Loop Player
+  const bgmAudio = new Audio('bgm.mp3');
+  bgmAudio.loop = true;
+  bgmAudio.volume = 0.3;
+
+  const soundBtn = document.getElementById('a3dSoundBtn');
+  let isSoundOn = false;
+
+  soundBtn.addEventListener('click', () => {
+    isSoundOn = !isSoundOn;
+    if (isSoundOn) {
+      bgmAudio.play().then(() => {
+        soundBtn.classList.add('playing');
+        soundBtn.textContent = '🔊';
+      }).catch(() => {
+        isSoundOn = false;
+      });
+    } else {
+      bgmAudio.pause();
+      soundBtn.classList.remove('playing');
+      soundBtn.textContent = '🔇';
     }
   });
 
