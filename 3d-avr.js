@@ -106,7 +106,7 @@
     #avr3dOverlay.open { display: block; animation: a3dFade 0.3s ease; }
     @keyframes a3dFade { from { opacity: 0; } to { opacity: 1; } }
 
-    /* New Live Starfield / Particle Canvas Background */
+    /* Live Starfield / Particle Canvas Background */
     #a3dBgCanvas {
       position: fixed;
       inset: 0;
@@ -147,6 +147,46 @@
       -webkit-mask-image: radial-gradient(circle at center, black 42%, transparent 92%);
       pointer-events: none;
       z-index: 2;
+    }
+
+    /* Dynamic Headline & Subheadline for Active Card */
+    .a3d-dynamic-head {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 150;
+      pointer-events: none;
+      width: 90%;
+      max-width: 480px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .a3d-dynamic-head.swap {
+      opacity: 0;
+      transform: translate(-50%, -6px);
+    }
+    .a3d-dh-kicker {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #00E1D9;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .a3d-dh-title {
+      font-size: clamp(1.15rem, 3.8vw, 1.55rem);
+      font-weight: 900;
+      color: #f8fafc;
+      margin: 0 0 3px 0;
+      letter-spacing: -0.4px;
+    }
+    .a3d-dh-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      margin: 0;
     }
 
     /* Top Header */
@@ -278,13 +318,6 @@
       50% { transform: translateY(4px); }
     }
 
-    .a3d-top-center {
-      font-size: 11px;
-      color: rgba(255,255,255,0.45);
-      letter-spacing: 0.6px;
-      font-weight: 600;
-    }
-
     .a3d-top-actions { display: flex; gap: 8px; align-items: center; }
     .a3d-menu-btn {
       background: #f5f2e9;
@@ -408,7 +441,8 @@
     }
 
     @media (max-width: 720px) {
-      .a3d-top-center, .a3d-credit { display: none; }
+      .a3d-credit { display: none; }
+      .a3d-dynamic-head { top: 72px; }
       .a3d-carousel { width: 250px; height: 150px; }
     }
   `;
@@ -443,6 +477,12 @@
     <canvas id="a3dBgCanvas"></canvas>
     <div id="a3dGlow"></div>
 
+    <div class="a3d-dynamic-head" id="a3dDynamicHead">
+      <span class="a3d-dh-kicker" id="a3dDhKicker">CORE CAPABILITY</span>
+      <h2 class="a3d-dh-title" id="a3dDhTitle">Web Engineering</h2>
+      <p class="a3d-dh-sub" id="a3dDhSub">Scalable React.js, Node.js & REST API ecosystems.</p>
+    </div>
+
     <div class="a3d-top">
       <div class="a3d-brand-wrap">
         <div class="a3d-mood-orb mood-0" id="a3dMoodOrb" title="Click me!">
@@ -450,7 +490,6 @@
         </div>
         <div class="a3d-click-bubble" id="a3dClickBubble">click me!</div>
       </div>
-      <div class="a3d-top-center">selected work</div>
       <div class="a3d-top-actions">
         <button class="a3d-menu-btn" id="a3dFullSiteBtn">menu &bull;</button>
         <button class="a3d-close" id="a3dCloseBtn">✕</button>
@@ -570,15 +609,43 @@
     navActions.prepend(nav3dBtn);
   }
 
-  // 7 Items for the full helical spiral
+  // 7 Items for the full helical spiral with dynamic Headlines & Subheadlines
   const items = [
-    { badge: "WEB APPS", title: "Full-Stack Web Apps", desc: "React.js, Node.js APIs & MongoDB cloud portals.", metric: "2–3 Weeks", accent: "#00E1D9", link: "services.html#web" },
-    { badge: "MOBILE APPS", title: "React Native Mobile", desc: "Android & iOS apps built with Expo CLI.", metric: "60 FPS", accent: "#38BDF8", link: "services.html#mobile" },
-    { badge: "SCHOOL ERP", title: "Sri Bharathi ERP", desc: "Attendance, fees, report cards & WhatsApp alerts.", metric: "Live Portal", accent: "#A855F7", link: "https://sri-bharathi-em-school.netlify.app/" },
-    { badge: "CAREER HUB", title: "PSO Career Hub", desc: "Roadmaps, calculators & Firebase live updates.", metric: "Live Portal", accent: "#10B981", link: "https://avr-tech-labs.github.io/PSO-ORG/" },
-    { badge: "FINTECH", title: "FinCalc Hub", desc: "Zero-latency financial planning calculators.", metric: "Live Tool", accent: "#F59E0B", link: "https://avr-tech-labs.github.io/fincalc-hub/" },
-    { badge: "UI/UX DESIGN", title: "UI/UX Re-Engineering", desc: "Dual themes & high-conversion interfaces.", metric: "1–2 Weeks", accent: "#EC4899", link: "services.html#uiux" },
-    { badge: "ESTIMATOR", title: "Cost Estimator", desc: "Instant timeline & budget quote calculator.", metric: "Instant Quote", accent: "#F43F5E", link: "index.html#estimator" }
+    {
+      badge: "WEB APPS", title: "Full-Stack Web Apps", desc: "React.js, Node.js APIs & MongoDB cloud portals.",
+      metric: "2–3 Weeks", accent: "#00E1D9", link: "services.html#web",
+      kicker: "CORE CAPABILITY", headline: "Web Engineering", subhead: "Scalable React.js, Node.js & REST API ecosystems."
+    },
+    {
+      badge: "MOBILE APPS", title: "React Native Mobile", desc: "Android & iOS apps built with Expo CLI.",
+      metric: "60 FPS", accent: "#38BDF8", link: "services.html#mobile",
+      kicker: "CROSS-PLATFORM", headline: "Mobile App Development", subhead: "Native-feel Android & iOS apps from a single codebase."
+    },
+    {
+      badge: "SCHOOL ERP", title: "Sri Bharathi ERP", desc: "Attendance, fees, report cards & WhatsApp alerts.",
+      metric: "Live Portal", accent: "#A855F7", link: "https://sri-bharathi-em-school.netlify.app/",
+      kicker: "LIVE PROJECT", headline: "School Management ERP", subhead: "Digitizing attendance, fee ledgers & parent alerts."
+    },
+    {
+      badge: "CAREER HUB", title: "PSO Career Hub", desc: "Roadmaps, calculators & Firebase live updates.",
+      metric: "Live Portal", accent: "#10B981", link: "https://avr-tech-labs.github.io/PSO-ORG/",
+      kicker: "LIVE PROJECT", headline: "Public Service Org Portal", subhead: "Bilingual student roadmaps & live Firebase guidance."
+    },
+    {
+      badge: "FINTECH", title: "FinCalc Hub", desc: "Zero-latency financial planning calculators.",
+      metric: "Live Tool", accent: "#F59E0B", link: "https://avr-tech-labs.github.io/fincalc-hub/",
+      kicker: "LIVE UTILITY", headline: "FinTech Calculator Suite", subhead: "Instant browser-based financial planning tools."
+    },
+    {
+      badge: "UI/UX DESIGN", title: "UI/UX Re-Engineering", desc: "Dual themes & high-conversion interfaces.",
+      metric: "1–2 Weeks", accent: "#EC4899", link: "services.html#uiux",
+      kicker: "DESIGN SYSTEM", headline: "Modern UI/UX Redesign", subhead: "Sleek dark/light interfaces built for conversions."
+    },
+    {
+      badge: "ESTIMATOR", title: "Cost Estimator", desc: "Instant timeline & budget quote calculator.",
+      metric: "Instant Quote", accent: "#F43F5E", link: "index.html#estimator",
+      kicker: "INTERACTIVE TOOL", headline: "Project Budget Estimator", subhead: "Get a quick timeline & ballpark cost estimate."
+    }
   ];
 
   const carousel = document.getElementById('a3dCarousel');
@@ -624,6 +691,24 @@
     if (activeIdx !== lastIdx) {
       lastIdx = activeIdx;
       cards.forEach((c, idx) => c.classList.toggle('is-active', idx === activeIdx));
+
+      // Dynamic Headline & Subheadline update
+      const activeItem = items[activeIdx];
+      const headWrap = document.getElementById('a3dDynamicHead');
+      const kickerEl = document.getElementById('a3dDhKicker');
+      const titleEl = document.getElementById('a3dDhTitle');
+      const subEl = document.getElementById('a3dDhSub');
+
+      if (headWrap && activeItem) {
+        headWrap.classList.add('swap');
+        setTimeout(() => {
+          kickerEl.textContent = activeItem.kicker;
+          kickerEl.style.color = activeItem.accent;
+          titleEl.textContent = activeItem.headline;
+          subEl.textContent = activeItem.subhead;
+          headWrap.classList.remove('swap');
+        }, 160);
+      }
     }
 
     cards.forEach((card, i) => {
