@@ -344,8 +344,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 10px;
       padding: 24px;
+      overflow-y: auto;
     }
     #a3dMenuDrawer.open { display: flex; animation: a3dFade 0.25s ease; }
     .a3d-drawer-close {
@@ -364,11 +365,11 @@
       place-items: center;
     }
     .a3d-drawer-link {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: #cbd5e1;
       text-decoration: none;
-      padding: 6px 20px;
+      padding: 5px 18px;
       border-radius: 12px;
       transition: all 0.2s ease;
     }
@@ -556,8 +557,8 @@
   const pauseIconSvg = `<svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>`;
   const playIconSvg = `<svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round"><polygon points="8,5 19,12 8,19" fill="#f8fafc"/></svg>`;
 
-  // All 8 Navigation Items + Featured Proof Projects in 3D Spiral Mode
-  const items = [
+  // 8 Navigation Sections for the Menu Drawer
+  const navItems = [
     {
       badge: "HOME", title: "Home", desc: "Welcome to AVR Tech Labs digital ecosystem.",
       metric: "Hero", accent: "#00E1D9", link: "index.html#hero",
@@ -600,6 +601,48 @@
     }
   ];
 
+  // 7 Proof of Projects (Live Deployed Apps & Games)
+  const projectItems = [
+    {
+      badge: "CAREER PORTAL", title: "PSO Career Hub", desc: "Bilingual roadmaps, calculators & Firebase live updates.",
+      metric: "Live Portal", accent: "#10B981", link: "https://avr-tech-labs.github.io/PSO-ORG/",
+      kicker: "PROOF PROJECT 01", headline: "PSO Career Hub", subhead: "Bilingual student roadmaps & live Firebase guidance."
+    },
+    {
+      badge: "SCHOOL ERP", title: "Sri Bharathi ERP", desc: "Attendance, absent alerts, fees & printable reports.",
+      metric: "Netlify Live", accent: "#A855F7", link: "https://sri-bharathi-em-school.netlify.app/",
+      kicker: "PROOF PROJECT 02", headline: "Sri Bharathi EM School ERP", subhead: "Full-stack MERN school management portal."
+    },
+    {
+      badge: "FINTECH", title: "FinCalc Hub", desc: "Zero-latency financial planning & analytical calculators.",
+      metric: "Live Utility", accent: "#F59E0B", link: "https://avr-tech-labs.github.io/fincalc-hub/",
+      kicker: "PROOF PROJECT 03", headline: "FinCalc Hub", subhead: "Instant browser-based financial planning suite."
+    },
+    {
+      badge: "WEB UTILITY", title: "Photo Pro Edits", desc: "Client-side image adjustments & quick photo editing.",
+      metric: "Live App", accent: "#38BDF8", link: "https://avr-tech-labs.github.io/photo-pro-edits/",
+      kicker: "PROOF PROJECT 04", headline: "Photo Pro Edits", subhead: "Fast Canvas-powered browser photo editor."
+    },
+    {
+      badge: "CREATIVE TOOL", title: "Sketch Drawing Pad", desc: "Smooth touch & pointer digital sketching canvas.",
+      metric: "Live App", accent: "#EC4899", link: "https://avr-tech-labs.github.io/pro-Sketch-Draw-pad/",
+      kicker: "PROOF PROJECT 05", headline: "Sketch Drawing Pad", subhead: "Responsive HTML5 Canvas drawing app."
+    },
+    {
+      badge: "BROWSER GAME", title: "Memory Card Game", desc: "Smooth flip animations, move tracking & responsive UI.",
+      metric: "Interactive", accent: "#00E1D9", link: "https://avr-tech-labs.github.io/Matching-card-game/",
+      kicker: "PROOF PROJECT 06", headline: "Memory Matching Game", subhead: "CSS 3D card flip game with move counter."
+    },
+    {
+      badge: "ARCADE GAME", title: "Bricks Game", desc: "Classic brick-breaker physics & live score tracking.",
+      metric: "Interactive", accent: "#F43F5E", link: "https://avr-tech-labs.github.io/bricks-game/",
+      kicker: "PROOF PROJECT 07", headline: "Bricks Arcade Game", subhead: "Smooth HTML5 game loop & collision physics."
+    }
+  ];
+
+  // Combine all 15 cards into the 3D Spiral
+  const items = [...navItems, ...projectItems];
+
   // 3D Spiral Overlay HTML
   const overlay = document.createElement('div');
   overlay.id = 'avr3dOverlay';
@@ -628,8 +671,8 @@
 
     <div id="a3dMenuDrawer">
       <button class="a3d-drawer-close" id="a3dDrawerClose">✕</button>
-      ${items.map((item, idx) => `<a href="${item.link}" class="a3d-drawer-link${idx === 0 ? ' active' : ''}">${item.title}</a>`).join('')}
-      <button class="nav-3d-pill" id="a3dDrawerBackBtn" style="margin-top: 8px; padding: 8px 20px;">3D View</button>
+      ${navItems.map((item, idx) => `<a href="${item.link}" class="a3d-drawer-link${idx === 0 ? ' active' : ''}">${item.title}</a>`).join('')}
+      <button class="nav-3d-pill" id="a3dDrawerBackBtn" style="margin-top: 10px; padding: 8px 20px;">3D View</button>
     </div>
 
     <div class="a3d-controls-wrap">
