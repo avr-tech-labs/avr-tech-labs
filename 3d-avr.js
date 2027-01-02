@@ -632,7 +632,12 @@
       badge: "BROWSER GAME", title: "Memory Card Game", desc: "Smooth flip animations, move tracking & responsive UI.",
       metric: "Interactive", accent: "#00E1D9", link: "https://avr-tech-labs.github.io/Matching-card-game/",
       kicker: "PROOF PROJECT 06", headline: "Memory Matching Game", subhead: "CSS 3D card flip game with move counter."
-    }
+    },
+    {
+      badge: "PDF & IMAGE", title: "Image & PDF Tools", desc: "Client-side image & PDF utility tools suite.",
+      metric: "Live Suite", accent: "#06B6D4", link: "https://avr-tech-labs.github.io/image-and-pdf-tools/",
+      kicker: "PROOF PROJECT 08", headline: "Image & PDF Tools", subhead: "Fast browser-based image & PDF utility hub."
+     }
   ];
 
   // Combine all 15 cards into the 3D Spiral
