@@ -149,25 +149,25 @@
       z-index: 2;
     }
 
-    /* 1. Dynamic Headline & Subheadline -> Top-Right Box */
+    /* 1. Dynamic Headline & Subheadline -> Top-Right Compact Box (Isolated Zone) */
     .a3d-dynamic-head {
       position: fixed;
-      top: 76px;
-      right: 16px;
+      top: 66px;
+      right: 14px;
       left: auto;
       transform: none;
       text-align: right;
-      z-index: 230;
+      z-index: 260;
       pointer-events: none;
       width: 64%;
-      max-width: 280px;
-      padding: 10px 14px;
-      border-radius: 16px;
-      background: rgba(5, 5, 10, 0.8);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      max-width: 270px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: rgba(5, 5, 10, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .a3d-dynamic-head.swap {
@@ -185,7 +185,7 @@
       margin-bottom: 3px;
     }
     .a3d-dh-title {
-      font-size: clamp(1rem, 3.6vw, 1.35rem);
+      font-size: clamp(0.98rem, 3.4vw, 1.3rem);
       font-weight: 900;
       color: #f8fafc;
       margin: 0 0 3px 0;
@@ -193,7 +193,7 @@
       line-height: 1.15;
     }
     .a3d-dh-sub {
-      font-size: 10px;
+      font-size: 9.8px;
       color: #94a3b8;
       margin: 0;
       line-height: 1.3;
@@ -202,7 +202,7 @@
     /* Top Header */
     .a3d-top {
       position: fixed; top: 0; left: 0; width: 100%;
-      padding: 16px 18px;
+      padding: 14px 16px;
       display: flex; justify-content: space-between; align-items: center;
       z-index: 200;
     }
@@ -213,7 +213,7 @@
       position: relative;
     }
     .a3d-mood-orb {
-      width: 52px; height: 52px;
+      width: 50px; height: 50px;
       border-radius: 50%;
       display: grid; place-items: center;
       cursor: pointer;
@@ -285,7 +285,7 @@
     }
 
     .a3d-mood-svg {
-      width: 32px; height: 32px;
+      width: 30px; height: 30px;
       pointer-events: none;
       filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35));
       animation: faceLook 4.2s ease-in-out infinite;
@@ -299,7 +299,7 @@
 
     .a3d-click-bubble {
       position: absolute;
-      top: 58px;
+      top: 56px;
       left: 0;
       background: #bef264;
       color: #052e16;
@@ -333,7 +333,7 @@
       background: #f5f2e9;
       color: #111111;
       border: none;
-      padding: 8px 16px;
+      padding: 7px 15px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 12px;
@@ -350,11 +350,18 @@
       display: grid; place-items: center;
     }
 
-    /* Helical Spiral Stage */
+    /* 2. Helical Spiral Stage -> Strictly Isolated between Top Headline & Bottom Controls */
     .a3d-stage {
-      position: fixed; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      cursor: grab; z-index: 5;
+      position: fixed;
+      top: 148px;
+      bottom: 132px;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      z-index: 5;
       overflow: hidden;
     }
     .a3d-stage:active { cursor: grabbing; }
@@ -405,11 +412,11 @@
     }
     .a3d-open { font-size: 10.5px; font-weight: 700; color: #f8fafc; }
 
-    /* 2. Drag & Scroll Controls -> Bottom-Left Box */
+    /* 3. Drag & Scroll Controls -> Bottom-Left Box (Isolated Zone) */
     .a3d-controls-wrap {
       position: fixed;
-      bottom: 72px;
-      left: 16px;
+      bottom: 64px;
+      left: 14px;
       right: auto;
       top: auto;
       transform: none;
@@ -417,9 +424,9 @@
       z-index: 260;
       padding: 8px 12px;
       border-radius: 16px;
-      background: rgba(6, 6, 10, 0.78);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(6, 6, 10, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
     }
@@ -457,7 +464,7 @@
     }
 
     .a3d-bottom {
-      position: fixed; bottom: 16px; left: 18px; right: 18px;
+      position: fixed; bottom: 14px; left: 16px; right: 16px;
       display: flex; justify-content: space-between; align-items: center; z-index: 200;
     }
     .a3d-bio { display: flex; align-items: center; gap: 10px; }
@@ -483,17 +490,21 @@
     @media (max-width: 720px) {
       .a3d-credit { display: none; }
       .a3d-dynamic-head {
-        top: 72px;
-        right: 14px;
-        width: 62%;
+        top: 66px;
+        right: 12px;
+        width: 63%;
         padding: 8px 12px;
       }
+      .a3d-stage {
+        top: 150px;
+        bottom: 132px;
+      }
       .a3d-controls-wrap {
-        bottom: 68px;
-        left: 14px;
+        bottom: 62px;
+        left: 12px;
         padding: 7px 10px;
       }
-      .a3d-carousel { width: 250px; height: 150px; }
+      .a3d-carousel { width: 246px; height: 148px; }
     }
   `;
   document.head.appendChild(style);
@@ -768,10 +779,10 @@
 
       const dist = Math.abs(offset);
       const theta = offset * (isMobile ? 0.92 : 0.85);
-      const radiusX = isMobile ? 142 : 290;
+      const radiusX = isMobile ? 140 : 290;
       const x = Math.sin(theta) * radiusX;
       const depth = Math.cos(theta);
-      const y = offset * (isMobile ? 118 : 132);
+      const y = offset * (isMobile ? 96 : 118);
 
       const scale = isMobile
         ? 0.48 + (depth + 1) * 0.24
